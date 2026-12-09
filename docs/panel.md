@@ -123,7 +123,7 @@ El panel usa las utilidades `panel-*` de `resources/css/app.css`:
 
 La identidad es la misma del sitio público: navy `#202986`, verde `#079833` y Inter. El panel cambia la escala y la densidad, no la marca.
 
-El sidebar usa un navy más profundo (`#111a52`) y la marca del árbol (`logo-mark-white.webp`) sin recuadro, con el nombre “IST Sucúa” como texto separado. El logo completo queda para el sitio público y la página de información.
+El sidebar usa un navy más profundo (`#111a52`) y el favicon como marca, aclarado con CSS sobre fondos oscuros, con el nombre “IST Sucúa” como texto separado. El logo completo queda para el sitio público y la página de información.
 
 ## Reglas
 

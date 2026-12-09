@@ -128,7 +128,6 @@ function InfoField({
                 label={info.label}
                 currentUrl={typeof info.formatted === 'string' ? info.formatted : undefined}
                 value={info.value instanceof File ? info.value : null}
-                tone={info.field.endsWith('_dark') ? 'dark' : 'light'}
                 error={error}
                 disabled={disabled}
                 onChange={(file) => onChange(file ?? '')}

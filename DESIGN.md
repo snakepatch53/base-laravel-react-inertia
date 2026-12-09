@@ -146,7 +146,7 @@ El panel es la otra cara del mismo manual: una **mesa de control** con sidebar n
 
 - Radio de tarjetas: `24px`; contenedores grandes `32px`; inputs `12px`; botones pill.
 - El panel usa esquinas de `2px` en hojas, inputs, botones y tablas; es una hoja técnica, no una tarjeta de marketing.
-- En el sidebar se usa la **marca del árbol** (`logo-mark-white.webp`) sin fondo, a 40px, con el nombre como texto separado. No se usa el lockup completo dentro de un recuadro.
+- En el sidebar se usa el **favicon** como marca, a 40px y aclarado con CSS sobre el navy. El nombre va como texto separado; no se usa el lockup completo dentro de un recuadro.
 - La hoja del logo se repite como marca de agua en heroes y footer.
 - Las ilustraciones del blog son vectoriales, geométricas y con la paleta de marca.
 

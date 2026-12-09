@@ -45,9 +45,6 @@
     @isset($info['favicon'])
         <link rel="icon" href="{{ $info['favicon'] }}" type="image/webp" media="(prefers-color-scheme: light)">
     @endisset
-    @isset($info['favicon_dark'])
-        <link rel="icon" href="{{ $info['favicon_dark'] }}" type="image/webp" media="(prefers-color-scheme: dark)">
-    @endisset
 
     @routes
     @viteReactRefresh
