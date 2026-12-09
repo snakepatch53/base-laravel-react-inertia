@@ -122,6 +122,12 @@ declare module 'ziggy-js' {
             "name": "path",
             "required": true
         }
+    ],
+    "storage.local.upload": [
+        {
+            "name": "path",
+            "required": true
+        }
     ]
 }
 }

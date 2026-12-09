@@ -23,7 +23,7 @@ const mainItems: Item[] = [
 ];
 
 const systemItems: Item[] = [
-    { label: 'Componentes', href: route('auth.components' as any), icon: Blocks },
+    { label: 'Componentes', href: route('auth.components'), icon: Blocks },
     { label: 'Mi perfil', href: route('auth.profile.edit'), icon: Settings },
 ];
 
