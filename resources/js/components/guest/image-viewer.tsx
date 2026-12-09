@@ -76,7 +76,7 @@ export default function ImageViewer() {
                                     <div
                                         key={`thumb-${img.id}-${idx}`}
                                         className={cn('size-16 flex-shrink-0 cursor-pointer overflow-hidden rounded-md border-2 transition-all', {
-                                            'border-c2 scale-110': selectedImage.url === img.url,
+                                            'border-brand scale-110': selectedImage.url === img.url,
                                             'border-transparent opacity-60 hover:opacity-100': img.url !== selectedImage.url,
                                         })}
                                         onClick={() => handleSelectImage(img)}

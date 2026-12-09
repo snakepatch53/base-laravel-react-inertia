@@ -44,6 +44,10 @@ class HandleInertiaRequests extends Middleware
             'locale' => fn() => app()->getLocale(),
             'info' => $info,
             'guest' => $this->getGuest(),
+            'flash' => [
+                'success' => fn (): ?string => $request->session()->get('success'),
+                'error' => fn (): ?string => $request->session()->get('error'),
+            ],
             'ghl' => [
                 'form_enabled' => config('ghl.form_enabled'),
                 'chat_enabled' => config('ghl.chat_enabled'),

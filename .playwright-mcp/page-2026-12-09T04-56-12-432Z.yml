@@ -1,0 +1,133 @@
+- generic [ref=f37e3]:
+  - banner [ref=f37e4]:
+    - generic [ref=f37e5]:
+      - link [ref=f37e6] [cursor=pointer]:
+        - /url: http://127.0.0.1:8131/
+        - img "Instituto Superior Tecnológico Sucúa" [ref=f37e7]
+        - generic [ref=f37e8]: DocumentaciónBase Laravel + React
+      - navigation [ref=f37e9]:
+        - link "Documentación" [ref=f37e10] [cursor=pointer]:
+          - /url: http://127.0.0.1:8131/docs
+        - link "Blog" [ref=f37e11] [cursor=pointer]:
+          - /url: http://127.0.0.1:8131/blog
+      - generic [ref=f37e12]:
+        - button "Cambiar a modo oscuro" [ref=f37e13] [cursor=pointer]
+        - link "Empezar" [ref=f37e16] [cursor=pointer]:
+          - /url: http://127.0.0.1:8131/docs/introduccion
+  - main [ref=f37e20]:
+    - article [ref=f37e21]:
+      - link "Volver al blog" [ref=f37e22] [cursor=pointer]:
+        - /url: http://127.0.0.1:8131/blog
+      - paragraph [ref=f37e25]: base
+      - heading "Empezá a usar la base" [level=1] [ref=f37e26]
+      - paragraph [ref=f37e27]: Equipo de la base
+      - img "Ilustración de inicio" [ref=f37e28]
+      - generic [ref=f37e29]:
+        - heading "Una base lista para empezar" [level=2] [ref=f37e30]
+        - paragraph [ref=f37e31]: Esta base combina Laravel 12, Inertia 2, React 19, TypeScript y Tailwind CSS 4. Incluye autenticación, un sitio de documentación, un blog de ejemplo y seeders para arrancar con datos.
+        - heading "Primer paso" [level=3] [ref=f37e32]
+        - list [ref=f37e33]:
+          - listitem [ref=f37e34]:
+            - text: Instalá las dependencias con
+            - code [ref=f37e35]: "`composer install`"
+            - text: "y"
+            - code [ref=f37e36]: "`npm install`"
+            - text: .
+          - listitem [ref=f37e37]:
+            - text: Configurá la base de datos en
+            - code [ref=f37e38]: "`.env`"
+            - text: .
+          - listitem [ref=f37e39]:
+            - text: Ejecutá
+            - code [ref=f37e40]: "`php artisan migrate --seed`"
+            - text: .
+          - listitem [ref=f37e41]:
+            - text: Levantá el entorno con
+            - code [ref=f37e42]: "`composer dev`"
+            - text: .
+        - paragraph [ref=f37e43]:
+          - text: La guía completa está en
+          - link "Instalación" [ref=f37e44] [cursor=pointer]:
+            - /url: /docs/instalacion
+          - text: .
+        - heading "Qué podés tocar" [level=3] [ref=f37e45]
+        - list [ref=f37e46]:
+          - listitem [ref=f37e47]:
+            - code [ref=f37e48]: "`resources/js/pages`"
+            - text: ": las páginas de Inertia."
+          - listitem [ref=f37e49]:
+            - code [ref=f37e50]: "`app/Http/Controllers`"
+            - text: ": los controladores."
+          - listitem [ref=f37e51]:
+            - code [ref=f37e52]: "`docs/*.md`"
+            - text: ": la documentación que ves en este sitio."
+          - listitem [ref=f37e53]:
+            - code [ref=f37e54]: "`database/seeders`"
+            - text: ": los datos de ejemplo."
+        - paragraph [ref=f37e55]: La idea es que puedas empezar por una página y crecer sin reordenar la arquitectura.
+    - generic [ref=f37e57]:
+      - heading "Seguí leyendo" [level=2] [ref=f37e58]
+      - generic [ref=f37e59]:
+        - link [ref=f37e60] [cursor=pointer]:
+          - /url: http://127.0.0.1:8131/blog/entende-los-ambitos
+          - img "Ilustración de componentes" [ref=f37e62]
+          - generic [ref=f37e63]:
+            - paragraph [ref=f37e64]: arquitectura
+            - 'heading "Entendé los ámbitos: guest, session y common" [level=3] [ref=f37e65]'
+            - paragraph [ref=f37e66]: "La regla que ordena todo el proyecto: primero el ámbito de acceso, después la capa."
+            - generic [ref=f37e67]: Leer
+        - link [ref=f37e71] [cursor=pointer]:
+          - /url: http://127.0.0.1:8131/blog/formularios-con-inertia
+          - img "Ilustración de código" [ref=f37e73]
+          - generic [ref=f37e74]:
+            - paragraph [ref=f37e75]: inertia
+            - heading "Formularios con Inertia y useForm" [level=3] [ref=f37e76]
+            - paragraph [ref=f37e77]: Cómo validar en el servidor y manejar el estado del formulario en React.
+            - generic [ref=f37e78]: Leer
+        - link [ref=f37e82] [cursor=pointer]:
+          - /url: http://127.0.0.1:8131/blog/base-de-datos-migraciones-y-seeders
+          - img "Ilustración de datos" [ref=f37e84]
+          - generic [ref=f37e85]:
+            - paragraph [ref=f37e86]: base-de-datos
+            - heading "Base de datos, migraciones y seeders" [level=3] [ref=f37e87]
+            - paragraph [ref=f37e88]: El esquema, los modelos y los datos de ejemplo del proyecto.
+            - generic [ref=f37e89]: Leer
+  - contentinfo [ref=f37e93]:
+    - generic [ref=f37e94]:
+      - generic [ref=f37e95]:
+        - generic [ref=f37e96]:
+          - img "Instituto Superior Tecnológico Sucúa" [ref=f37e97]
+          - paragraph [ref=f37e98]: Documentación de la base Laravel + React + Inertia del Instituto Superior Tecnológico Sucúa.
+        - generic [ref=f37e99]:
+          - heading "Documentación" [level=2] [ref=f37e100]
+          - list [ref=f37e101]:
+            - listitem [ref=f37e102]:
+              - link "Todas las guías" [ref=f37e103] [cursor=pointer]:
+                - /url: http://127.0.0.1:8131/docs
+            - listitem [ref=f37e104]:
+              - link "Introducción" [ref=f37e105] [cursor=pointer]:
+                - /url: http://127.0.0.1:8131/docs/introduccion
+            - listitem [ref=f37e106]:
+              - link "Instalación" [ref=f37e107] [cursor=pointer]:
+                - /url: http://127.0.0.1:8131/docs/instalacion
+            - listitem [ref=f37e108]:
+              - link "Arquitectura" [ref=f37e109] [cursor=pointer]:
+                - /url: http://127.0.0.1:8131/docs/arquitectura
+        - generic [ref=f37e110]:
+          - heading "Proyecto" [level=2] [ref=f37e111]
+          - list [ref=f37e112]:
+            - listitem [ref=f37e113]:
+              - link "Blog" [ref=f37e114] [cursor=pointer]:
+                - /url: http://127.0.0.1:8131/blog
+            - listitem [ref=f37e115]:
+              - link "Sitio del IST" [ref=f37e116] [cursor=pointer]:
+                - /url: https://istsucua.edu.ec
+            - listitem [ref=f37e117]:
+              - link "Laravel" [ref=f37e118] [cursor=pointer]:
+                - /url: https://laravel.com/docs
+            - listitem [ref=f37e119]:
+              - link "Inertia" [ref=f37e120] [cursor=pointer]:
+                - /url: https://inertiajs.com
+      - generic [ref=f37e121]:
+        - paragraph [ref=f37e122]: © 2026 Instituto Superior Tecnológico Sucúa. Documentación de la base.
+        - paragraph [ref=f37e123]: Sucúa · Morona Santiago · Ecuador

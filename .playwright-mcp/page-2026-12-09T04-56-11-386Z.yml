@@ -1,0 +1,112 @@
+- generic [ref=f36e3]:
+  - banner [ref=f36e4]:
+    - generic [ref=f36e5]:
+      - link [ref=f36e6] [cursor=pointer]:
+        - /url: http://127.0.0.1:8131/
+        - img "Instituto Superior Tecnológico Sucúa" [ref=f36e7]
+        - generic [ref=f36e8]: DocumentaciónBase Laravel + React
+      - navigation [ref=f36e9]:
+        - link "Documentación" [ref=f36e10] [cursor=pointer]:
+          - /url: http://127.0.0.1:8131/docs
+        - link "Blog" [ref=f36e11] [cursor=pointer]:
+          - /url: http://127.0.0.1:8131/blog
+      - generic [ref=f36e12]:
+        - button "Cambiar a modo oscuro" [ref=f36e13] [cursor=pointer]
+        - link "Empezar" [ref=f36e16] [cursor=pointer]:
+          - /url: http://127.0.0.1:8131/docs/introduccion
+  - main [ref=f36e20]:
+    - generic [ref=f36e22]:
+      - paragraph [ref=f36e23]:
+        - link "Inicio" [ref=f36e24] [cursor=pointer]:
+          - /url: http://127.0.0.1:8131/
+        - text: / Blog
+      - heading "Notas y ejemplos de la base." [level=1] [ref=f36e25]
+      - paragraph [ref=f36e26]: Artículos sobre la arquitectura, los formularios, la base de datos y el flujo de trabajo del proyecto.
+    - generic [ref=f36e28]:
+      - link [ref=f36e29] [cursor=pointer]:
+        - /url: http://127.0.0.1:8131/blog/empeza-a-usar-la-base
+        - img "Ilustración de inicio" [ref=f36e31]
+        - generic [ref=f36e32]:
+          - paragraph [ref=f36e33]: base
+          - heading "Empezá a usar la base" [level=3] [ref=f36e34]
+          - paragraph [ref=f36e35]: Qué incluye la base, cómo instalarla y cuáles son los primeros pasos para construir tu proyecto.
+          - generic [ref=f36e36]: Leer
+      - link [ref=f36e40] [cursor=pointer]:
+        - /url: http://127.0.0.1:8131/blog/entende-los-ambitos
+        - img "Ilustración de componentes" [ref=f36e42]
+        - generic [ref=f36e43]:
+          - paragraph [ref=f36e44]: arquitectura
+          - 'heading "Entendé los ámbitos: guest, session y common" [level=3] [ref=f36e45]'
+          - paragraph [ref=f36e46]: "La regla que ordena todo el proyecto: primero el ámbito de acceso, después la capa."
+          - generic [ref=f36e47]: Leer
+      - link [ref=f36e51] [cursor=pointer]:
+        - /url: http://127.0.0.1:8131/blog/formularios-con-inertia
+        - img "Ilustración de código" [ref=f36e53]
+        - generic [ref=f36e54]:
+          - paragraph [ref=f36e55]: inertia
+          - heading "Formularios con Inertia y useForm" [level=3] [ref=f36e56]
+          - paragraph [ref=f36e57]: Cómo validar en el servidor y manejar el estado del formulario en React.
+          - generic [ref=f36e58]: Leer
+      - link [ref=f36e62] [cursor=pointer]:
+        - /url: http://127.0.0.1:8131/blog/base-de-datos-migraciones-y-seeders
+        - img "Ilustración de datos" [ref=f36e64]
+        - generic [ref=f36e65]:
+          - paragraph [ref=f36e66]: base-de-datos
+          - heading "Base de datos, migraciones y seeders" [level=3] [ref=f36e67]
+          - paragraph [ref=f36e68]: El esquema, los modelos y los datos de ejemplo del proyecto.
+          - generic [ref=f36e69]: Leer
+      - link [ref=f36e73] [cursor=pointer]:
+        - /url: http://127.0.0.1:8131/blog/tests-con-phpunit
+        - img "Ilustración de documentación" [ref=f36e75]
+        - generic [ref=f36e76]:
+          - paragraph [ref=f36e77]: testing
+          - heading "Tests con PHPUnit e Inertia" [level=3] [ref=f36e78]
+          - paragraph [ref=f36e79]: Cómo probar rutas, validación y respuestas de Inertia.
+          - generic [ref=f36e80]: Leer
+      - link [ref=f36e84] [cursor=pointer]:
+        - /url: http://127.0.0.1:8131/blog/como-se-arma-una-pagina-nueva
+        - img "Ilustración de código" [ref=f36e86]
+        - generic [ref=f36e87]:
+          - paragraph [ref=f36e88]: paginas
+          - heading "Cómo se arma una página nueva" [level=3] [ref=f36e89]
+          - paragraph [ref=f36e90]: Ruta, controlador, página y, si hay formulario, un Request.
+          - generic [ref=f36e91]: Leer
+  - contentinfo [ref=f36e95]:
+    - generic [ref=f36e96]:
+      - generic [ref=f36e97]:
+        - generic [ref=f36e98]:
+          - img "Instituto Superior Tecnológico Sucúa" [ref=f36e99]
+          - paragraph [ref=f36e100]: Documentación de la base Laravel + React + Inertia del Instituto Superior Tecnológico Sucúa.
+        - generic [ref=f36e101]:
+          - heading "Documentación" [level=2] [ref=f36e102]
+          - list [ref=f36e103]:
+            - listitem [ref=f36e104]:
+              - link "Todas las guías" [ref=f36e105] [cursor=pointer]:
+                - /url: http://127.0.0.1:8131/docs
+            - listitem [ref=f36e106]:
+              - link "Introducción" [ref=f36e107] [cursor=pointer]:
+                - /url: http://127.0.0.1:8131/docs/introduccion
+            - listitem [ref=f36e108]:
+              - link "Instalación" [ref=f36e109] [cursor=pointer]:
+                - /url: http://127.0.0.1:8131/docs/instalacion
+            - listitem [ref=f36e110]:
+              - link "Arquitectura" [ref=f36e111] [cursor=pointer]:
+                - /url: http://127.0.0.1:8131/docs/arquitectura
+        - generic [ref=f36e112]:
+          - heading "Proyecto" [level=2] [ref=f36e113]
+          - list [ref=f36e114]:
+            - listitem [ref=f36e115]:
+              - link "Blog" [ref=f36e116] [cursor=pointer]:
+                - /url: http://127.0.0.1:8131/blog
+            - listitem [ref=f36e117]:
+              - link "Sitio del IST" [ref=f36e118] [cursor=pointer]:
+                - /url: https://istsucua.edu.ec
+            - listitem [ref=f36e119]:
+              - link "Laravel" [ref=f36e120] [cursor=pointer]:
+                - /url: https://laravel.com/docs
+            - listitem [ref=f36e121]:
+              - link "Inertia" [ref=f36e122] [cursor=pointer]:
+                - /url: https://inertiajs.com
+      - generic [ref=f36e123]:
+        - paragraph [ref=f36e124]: © 2026 Instituto Superior Tecnológico Sucúa. Documentación de la base.
+        - paragraph [ref=f36e125]: Sucúa · Morona Santiago · Ecuador

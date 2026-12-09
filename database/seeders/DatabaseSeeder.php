@@ -11,20 +11,12 @@ class DatabaseSeeder extends Seeder
         $this->call([
             UserSeeder::class,
             InfoSeeder::class,
-            ScriptSeeder::class,
             ImageSeeder::class,
-            PostSeeder::class,
-            SlideSeeder::class,
-            SocialSeeder::class,
-            EmailSeeder::class,
             ServiceSeeder::class,
-            PartnerSeeder::class,
+            PostSeeder::class,
+            SocialSeeder::class,
             ScheduleSeeder::class,
-            MilestoneSeeder::class,
-            ServiceAreaSeeder::class,
-            ProjectSeeder::class,
-
-            StorageSeeder::class, // este se encarga de copiar los archivos de /database/seeders/assets a /storage/app/public/
+            StorageSeeder::class,
         ]);
     }
 }

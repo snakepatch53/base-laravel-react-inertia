@@ -1,0 +1,186 @@
+- generic [ref=f1e3]:
+  - banner [ref=f1e4]:
+    - generic [ref=f1e5]:
+      - link [ref=f1e6] [cursor=pointer]:
+        - /url: http://127.0.0.1:8131/
+        - img "Instituto Superior Tecnológico Sucúa" [ref=f1e7]
+        - generic [ref=f1e8]: DocumentaciónBase Laravel + React
+      - navigation [ref=f1e9]:
+        - link "Documentación" [ref=f1e10] [cursor=pointer]:
+          - /url: http://127.0.0.1:8131/docs
+        - link "Blog" [ref=f1e11] [cursor=pointer]:
+          - /url: http://127.0.0.1:8131/blog
+      - generic [ref=f1e12]:
+        - button "Cambiar a modo oscuro" [ref=f1e13] [cursor=pointer]
+        - link "Empezar" [ref=f1e16] [cursor=pointer]:
+          - /url: http://127.0.0.1:8131/docs/introduccion
+  - main [ref=f1e20]:
+    - generic [ref=f1e22]:
+      - generic [ref=f1e23]:
+        - paragraph [ref=f1e24]: Documentación · Instituto Superior Tecnológico Sucúa
+        - heading "La base, explicada de punta a punta." [level=1] [ref=f1e26]
+        - paragraph [ref=f1e27]: Laravel, Inertia, React y Tailwind con una arquitectura por ámbitos, un blog de ejemplo y guías para construir sobre la base sin empezar de cero.
+        - generic [ref=f1e28]:
+          - link "Empezar por la introducción" [ref=f1e29] [cursor=pointer]:
+            - /url: http://127.0.0.1:8131/docs/introduccion
+          - link "Ver el blog" [ref=f1e33] [cursor=pointer]:
+            - /url: http://127.0.0.1:8131/blog
+        - list [ref=f1e34]:
+          - listitem [ref=f1e35]: Laravel 12
+          - listitem [ref=f1e36]: Inertia 2
+          - listitem [ref=f1e37]: React 19
+          - listitem [ref=f1e38]: Tailwind 4
+          - listitem [ref=f1e39]: TypeScript
+          - listitem [ref=f1e40]: MySQL
+      - generic [ref=f1e41]:
+        - generic [ref=f1e42]:
+          - generic [ref=f1e43]:
+            - generic [ref=f1e47]: DocsController.php
+            - generic [ref=f1e48]: PHP
+          - generic [ref=f1e49]:
+            - generic [aria-hidden] [ref=f1e50]:
+              - generic [ref=f1e51]: "1"
+              - generic [ref=f1e52]: "2"
+              - generic [ref=f1e53]: "3"
+              - generic [ref=f1e54]: "4"
+              - generic [ref=f1e55]: "5"
+              - generic [ref=f1e56]: "6"
+              - generic [ref=f1e57]: "7"
+              - generic [ref=f1e58]: "8"
+              - generic [ref=f1e59]: "9"
+            - code [ref=f1e61]:
+              - generic [ref=f1e62]: "public function show(string $slug): Response"
+              - generic [ref=f1e63]: "{"
+              - generic [ref=f1e64]: $doc = $this->docs->find($slug);
+              - generic [ref=f1e66]: return Inertia::render('guest/docs/show', [
+              - generic [ref=f1e67]: "'doc' => $doc,"
+              - generic [ref=f1e68]: "'groups' => $this->docs->grouped(),"
+              - generic [ref=f1e69]: "]);"
+              - generic [ref=f1e70]: "}"
+          - generic [ref=f1e71]:
+            - generic [ref=f1e72]: PHP · UTF-8
+            - generic [ref=f1e73]: Ln 9, Col 1
+        - generic [ref=f1e74]:
+          - img "Logo del IST Sucúa" [ref=f1e75]
+          - paragraph [ref=f1e76]: Una base para aprender construyendo.
+    - generic [ref=f1e77]:
+      - generic [ref=f1e78]:
+        - generic [ref=f1e79]:
+          - paragraph [ref=f1e80]: Guías
+          - heading "Empezá por acá." [level=2] [ref=f1e81]
+        - link "Todas las guías" [ref=f1e82] [cursor=pointer]:
+          - /url: http://127.0.0.1:8131/docs
+      - generic [ref=f1e86]:
+        - generic [ref=f1e87]:
+          - paragraph [ref=f1e88]: Empezar
+          - list [ref=f1e89]:
+            - listitem [ref=f1e90]:
+              - link "Introducción" [ref=f1e91] [cursor=pointer]:
+                - /url: http://127.0.0.1:8131/docs/introduccion
+            - listitem [ref=f1e92]:
+              - link "Instalación" [ref=f1e93] [cursor=pointer]:
+                - /url: http://127.0.0.1:8131/docs/instalacion
+        - generic [ref=f1e94]:
+          - paragraph [ref=f1e95]: Arquitectura
+          - list [ref=f1e96]:
+            - listitem [ref=f1e97]:
+              - link "Arquitectura" [ref=f1e98] [cursor=pointer]:
+                - /url: http://127.0.0.1:8131/docs/arquitectura
+            - listitem [ref=f1e99]:
+              - link "Páginas" [ref=f1e100] [cursor=pointer]:
+                - /url: http://127.0.0.1:8131/docs/paginas
+            - listitem [ref=f1e101]:
+              - link "Estilos" [ref=f1e102] [cursor=pointer]:
+                - /url: http://127.0.0.1:8131/docs/estilos
+            - listitem [ref=f1e103]:
+              - link "Estado" [ref=f1e104] [cursor=pointer]:
+                - /url: http://127.0.0.1:8131/docs/estado
+            - listitem [ref=f1e105]:
+              - link "Base de datos" [ref=f1e106] [cursor=pointer]:
+                - /url: http://127.0.0.1:8131/docs/base-de-datos
+        - generic [ref=f1e107]:
+          - paragraph [ref=f1e108]: Calidad
+          - list [ref=f1e109]:
+            - listitem [ref=f1e110]:
+              - link "Testing" [ref=f1e111] [cursor=pointer]:
+                - /url: http://127.0.0.1:8131/docs/testing
+            - listitem [ref=f1e112]:
+              - link "Despliegue" [ref=f1e113] [cursor=pointer]:
+                - /url: http://127.0.0.1:8131/docs/despliegue
+        - generic [ref=f1e114]:
+          - paragraph [ref=f1e115]: Ejemplo
+          - list [ref=f1e116]:
+            - listitem [ref=f1e117]:
+              - link "Blog" [ref=f1e118] [cursor=pointer]:
+                - /url: http://127.0.0.1:8131/docs/blog
+    - generic [ref=f1e120]:
+      - generic [ref=f1e121]:
+        - generic [ref=f1e122]:
+          - paragraph [ref=f1e123]: Blog
+          - heading "Notas y ejemplos de la base." [level=2] [ref=f1e124]
+        - link "Ver el blog" [ref=f1e125] [cursor=pointer]:
+          - /url: http://127.0.0.1:8131/blog
+      - generic [ref=f1e129]:
+        - link [ref=f1e130] [cursor=pointer]:
+          - /url: http://127.0.0.1:8131/blog/empeza-a-usar-la-base
+          - img "Ilustración de inicio" [ref=f1e132]
+          - generic [ref=f1e133]:
+            - paragraph [ref=f1e134]: base
+            - heading "Empezá a usar la base" [level=3] [ref=f1e135]
+            - paragraph [ref=f1e136]: Qué incluye la base, cómo instalarla y cuáles son los primeros pasos para construir tu proyecto.
+            - generic [ref=f1e137]: Leer
+        - link [ref=f1e141] [cursor=pointer]:
+          - /url: http://127.0.0.1:8131/blog/entende-los-ambitos
+          - img "Ilustración de componentes" [ref=f1e143]
+          - generic [ref=f1e144]:
+            - paragraph [ref=f1e145]: arquitectura
+            - 'heading "Entendé los ámbitos: guest, session y common" [level=3] [ref=f1e146]'
+            - paragraph [ref=f1e147]: "La regla que ordena todo el proyecto: primero el ámbito de acceso, después la capa."
+            - generic [ref=f1e148]: Leer
+        - link [ref=f1e152] [cursor=pointer]:
+          - /url: http://127.0.0.1:8131/blog/formularios-con-inertia
+          - img "Ilustración de código" [ref=f1e154]
+          - generic [ref=f1e155]:
+            - paragraph [ref=f1e156]: inertia
+            - heading "Formularios con Inertia y useForm" [level=3] [ref=f1e157]
+            - paragraph [ref=f1e158]: Cómo validar en el servidor y manejar el estado del formulario en React.
+            - generic [ref=f1e159]: Leer
+  - contentinfo [ref=f1e163]:
+    - generic [ref=f1e164]:
+      - generic [ref=f1e165]:
+        - generic [ref=f1e166]:
+          - img "Instituto Superior Tecnológico Sucúa" [ref=f1e167]
+          - paragraph [ref=f1e168]: Documentación de la base Laravel + React + Inertia del Instituto Superior Tecnológico Sucúa.
+        - generic [ref=f1e169]:
+          - heading "Documentación" [level=2] [ref=f1e170]
+          - list [ref=f1e171]:
+            - listitem [ref=f1e172]:
+              - link "Todas las guías" [ref=f1e173] [cursor=pointer]:
+                - /url: http://127.0.0.1:8131/docs
+            - listitem [ref=f1e174]:
+              - link "Introducción" [ref=f1e175] [cursor=pointer]:
+                - /url: http://127.0.0.1:8131/docs/introduccion
+            - listitem [ref=f1e176]:
+              - link "Instalación" [ref=f1e177] [cursor=pointer]:
+                - /url: http://127.0.0.1:8131/docs/instalacion
+            - listitem [ref=f1e178]:
+              - link "Arquitectura" [ref=f1e179] [cursor=pointer]:
+                - /url: http://127.0.0.1:8131/docs/arquitectura
+        - generic [ref=f1e180]:
+          - heading "Proyecto" [level=2] [ref=f1e181]
+          - list [ref=f1e182]:
+            - listitem [ref=f1e183]:
+              - link "Blog" [ref=f1e184] [cursor=pointer]:
+                - /url: http://127.0.0.1:8131/blog
+            - listitem [ref=f1e185]:
+              - link "Sitio del IST" [ref=f1e186] [cursor=pointer]:
+                - /url: https://istsucua.edu.ec
+            - listitem [ref=f1e187]:
+              - link "Laravel" [ref=f1e188] [cursor=pointer]:
+                - /url: https://laravel.com/docs
+            - listitem [ref=f1e189]:
+              - link "Inertia" [ref=f1e190] [cursor=pointer]:
+                - /url: https://inertiajs.com
+      - generic [ref=f1e191]:
+        - paragraph [ref=f1e192]: © 2026 Instituto Superior Tecnológico Sucúa. Documentación de la base.
+        - paragraph [ref=f1e193]: Sucúa · Morona Santiago · Ecuador

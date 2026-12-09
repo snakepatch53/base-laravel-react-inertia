@@ -1,0 +1,256 @@
+- generic [ref=f31e3]:
+  - banner [ref=f31e4]:
+    - generic [ref=f31e5]:
+      - link [ref=f31e6] [cursor=pointer]:
+        - /url: http://127.0.0.1:8131/
+        - img "Instituto Superior Tecnológico Sucúa" [ref=f31e7]
+        - generic [ref=f31e8]: DocumentaciónBase Laravel + React
+      - navigation [ref=f31e9]:
+        - link "Documentación" [ref=f31e10] [cursor=pointer]:
+          - /url: http://127.0.0.1:8131/docs
+        - link "Blog" [ref=f31e11] [cursor=pointer]:
+          - /url: http://127.0.0.1:8131/blog
+      - generic [ref=f31e12]:
+        - button "Cambiar a modo oscuro" [ref=f31e13] [cursor=pointer]
+        - link "Empezar" [ref=f31e16] [cursor=pointer]:
+          - /url: http://127.0.0.1:8131/docs/introduccion
+  - main [ref=f31e20]:
+    - generic [ref=f31e21]:
+      - complementary [ref=f31e22]:
+        - navigation [ref=f31e23]:
+          - generic [ref=f31e24]:
+            - paragraph [ref=f31e25]: Empezar
+            - list [ref=f31e26]:
+              - listitem [ref=f31e27]:
+                - link "Introducción" [ref=f31e28] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8131/docs/introduccion
+              - listitem [ref=f31e29]:
+                - link "Instalación" [ref=f31e30] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8131/docs/instalacion
+          - generic [ref=f31e31]:
+            - paragraph [ref=f31e32]: Arquitectura
+            - list [ref=f31e33]:
+              - listitem [ref=f31e34]:
+                - link "Arquitectura" [ref=f31e35] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8131/docs/arquitectura
+              - listitem [ref=f31e36]:
+                - link "Páginas" [ref=f31e37] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8131/docs/paginas
+              - listitem [ref=f31e38]:
+                - link "Estilos" [ref=f31e39] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8131/docs/estilos
+              - listitem [ref=f31e40]:
+                - link "Estado" [ref=f31e41] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8131/docs/estado
+              - listitem [ref=f31e42]:
+                - link "Base de datos" [ref=f31e43] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8131/docs/base-de-datos
+          - generic [ref=f31e44]:
+            - paragraph [ref=f31e45]: Calidad
+            - list [ref=f31e46]:
+              - listitem [ref=f31e47]:
+                - link "Testing" [ref=f31e48] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8131/docs/testing
+              - listitem [ref=f31e49]:
+                - link "Despliegue" [ref=f31e50] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8131/docs/despliegue
+          - generic [ref=f31e51]:
+            - paragraph [ref=f31e52]: Ejemplo
+            - list [ref=f31e53]:
+              - listitem [ref=f31e54]:
+                - link "Blog" [ref=f31e55] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8131/docs/blog
+      - article [ref=f31e56]:
+        - paragraph [ref=f31e57]: Arquitectura
+        - generic [ref=f31e58]:
+          - heading "Arquitectura" [level=1] [ref=f31e59]
+          - paragraph [ref=f31e60]: "La base se organiza con dos ejes:"
+          - list [ref=f31e61]:
+            - listitem [ref=f31e62]:
+              - strong [ref=f31e63]: "Ámbito de acceso:"
+              - code [ref=f31e64]: "`guest`"
+              - text: ","
+              - code [ref=f31e65]: "`session`"
+              - text: o
+              - code [ref=f31e66]: "`common`"
+              - text: .
+            - listitem [ref=f31e67]:
+              - strong [ref=f31e68]: "Capa técnica:"
+              - code [ref=f31e69]: "`pages`"
+              - text: ","
+              - code [ref=f31e70]: "`layouts`"
+              - text: ","
+              - code [ref=f31e71]: "`components`"
+              - text: ","
+              - code [ref=f31e72]: "`hooks`"
+              - text: ","
+              - code [ref=f31e73]: "`features`"
+              - text: ","
+              - code [ref=f31e74]: "`Controllers`"
+              - text: ","
+              - code [ref=f31e75]: "`Requests`"
+              - text: ","
+              - code [ref=f31e76]: "`Services`"
+              - text: .
+          - paragraph [ref=f31e77]:
+            - text: "La regla es:"
+            - strong [ref=f31e78]: primero el ámbito de acceso, después la capa
+            - text: . Se aplica igual en el backend y en el frontend.
+          - heading "Ámbitos" [level=2] [ref=f31e79]
+          - list [ref=f31e80]:
+            - listitem [ref=f31e81]:
+              - strong [ref=f31e82]:
+                - code [ref=f31e83]: "`guest`"
+              - text: "— todo lo que se puede ver sin iniciar sesión: el sitio de documentación y el blog."
+            - listitem [ref=f31e84]:
+              - strong [ref=f31e85]:
+                - code [ref=f31e86]: "`session`"
+              - text: "— lo que requiere una sesión: el panel de administración."
+            - listitem [ref=f31e87]:
+              - strong [ref=f31e88]:
+                - code [ref=f31e89]: "`common`"
+              - text: "— lo que se comparte entre ambos: primitivos visuales, utilidades y servicios compartidos."
+          - heading "Backend" [level=2] [ref=f31e90]
+          - generic [ref=f31e91]:
+            - button "Copiar" [ref=f31e92] [cursor=pointer]
+            - code [ref=f31e94]: "app/ ├── Http/ │ ├── Controllers/ │ │ ├── Guest/ DocsController, BlogController │ │ ├── Session/ panel de administración │ │ └── Common/ controladores compartidos │ ├── Requests/ validación de formularios │ └── Middleware/ infraestructura ├── Models/ global: User, Post, Image, Info, Service… ├── Services/ │ ├── Guest/ DocsService │ ├── Session/ lógica del panel │ └── Common/ lógica compartida └── Support/ utilidades puras"
+          - paragraph [ref=f31e95]:
+            - text: Las rutas viven en
+            - code [ref=f31e96]: "`routes/guest.php`"
+            - text: ","
+            - code [ref=f31e97]: "`routes/session.php`"
+            - text: "y"
+            - code [ref=f31e98]: "`routes/common.php`"
+            - text: .
+          - heading "Frontend" [level=2] [ref=f31e99]
+          - generic [ref=f31e100]:
+            - button "Copiar" [ref=f31e101] [cursor=pointer]
+            - code [ref=f31e103]: resources/js/ ├── pages/guest/ home, docs, blog ├── pages/session/ panel ├── layouts/guest/ site-layout, docs-layout ├── components/guest/ header, footer, blog-card, markdown ├── components/common/ primitivos compartidos ├── components/ui/ shadcn (legado, en retirada) ├── hooks/ common y session ├── lib/ utilidades puras └── types/ tipos compartidos
+          - heading "Cómo decidir dónde va un archivo" [level=2] [ref=f31e104]
+          - list [ref=f31e105]:
+            - listitem [ref=f31e106]:
+              - text: ¿Es una ruta/página? →
+              - code [ref=f31e107]: "`pages/<ámbito>`"
+              - text: + controlador
+              - code [ref=f31e108]: "`<ámbito>`"
+              - text: .
+            - listitem [ref=f31e109]:
+              - text: ¿Es validación? →
+              - code [ref=f31e110]: "`Requests/<ámbito>`"
+              - text: .
+            - listitem [ref=f31e111]:
+              - text: ¿Es lógica de negocio? →
+              - code [ref=f31e112]: "`Services/<ámbito>`"
+              - text: .
+            - listitem [ref=f31e113]:
+              - text: ¿Es estructura de pantalla? →
+              - code [ref=f31e114]: "`layouts/<ámbito>`"
+              - text: .
+            - listitem [ref=f31e115]:
+              - text: ¿Es un componente reutilizable? →
+              - code [ref=f31e116]: "`components/<ámbito>`"
+              - text: o
+              - code [ref=f31e117]: "`components/common`"
+              - text: .
+            - listitem [ref=f31e118]:
+              - text: ¿Solo lo usa una página? →
+              - code [ref=f31e119]: "`features/<ámbito>/<ruta>`"
+              - text: .
+            - listitem [ref=f31e120]: ¿Es un modelo, migración o policy? → global.
+          - heading "La documentación como ejemplo" [level=2] [ref=f31e121]
+          - paragraph [ref=f31e122]:
+            - text: "El sitio de docs no duplica contenido:"
+            - code [ref=f31e123]: "`Services/Guest/DocsService`"
+            - text: lee
+            - code [ref=f31e124]: "`docs/*.md`"
+            - text: ", ordena por frontmatter y extrae los títulos para el índice lateral. El controlador solo pasa esos datos a Inertia."
+          - paragraph [ref=f31e125]:
+            - text: El blog usa el modelo
+            - code [ref=f31e126]: "`Post`"
+            - text: y demuestra el flujo de contenido administrable. El panel de administración se reestructura en una etapa aparte.
+          - heading "Reglas de oro" [level=2] [ref=f31e127]
+          - list [ref=f31e128]:
+            - listitem [ref=f31e129]:
+              - text: Las páginas no consultan la base ni llaman
+              - code [ref=f31e130]: "`fetch`"
+              - text: ": reciben props."
+            - listitem [ref=f31e131]:
+              - text: La validación va en
+              - code [ref=f31e132]: "`Requests`"
+              - text: .
+            - listitem [ref=f31e133]:
+              - text: La lógica de negocio va en
+              - code [ref=f31e134]: "`Services`"
+              - text: .
+            - listitem [ref=f31e135]: Los modelos son globales.
+            - listitem [ref=f31e136]:
+              - text: Si algo se usa en los dos ámbitos, va a
+              - code [ref=f31e137]: "`common`"
+              - text: .
+            - listitem [ref=f31e138]: Dentro de cada ámbito, los archivos van planos hasta que el ámbito crezca.
+        - navigation [ref=f31e139]:
+          - link "Instalación" [ref=f31e140] [cursor=pointer]:
+            - /url: http://127.0.0.1:8131/docs/instalacion
+          - link "Páginas" [ref=f31e143] [cursor=pointer]:
+            - /url: http://127.0.0.1:8131/docs/paginas
+      - complementary [ref=f31e146]:
+        - generic [ref=f31e147]:
+          - paragraph [ref=f31e148]: En esta página
+          - list [ref=f31e149]:
+            - listitem [ref=f31e150]:
+              - link "Ámbitos" [ref=f31e151] [cursor=pointer]:
+                - /url: "#ambitos"
+            - listitem [ref=f31e152]:
+              - link "Backend" [ref=f31e153] [cursor=pointer]:
+                - /url: "#backend"
+            - listitem [ref=f31e154]:
+              - link "Frontend" [ref=f31e155] [cursor=pointer]:
+                - /url: "#frontend"
+            - listitem [ref=f31e156]:
+              - link "Cómo decidir dónde va un archivo" [ref=f31e157] [cursor=pointer]:
+                - /url: "#como-decidir-donde-va-un-archivo"
+            - listitem [ref=f31e158]:
+              - link "La documentación como ejemplo" [ref=f31e159] [cursor=pointer]:
+                - /url: "#la-documentacion-como-ejemplo"
+            - listitem [ref=f31e160]:
+              - link "Reglas de oro" [ref=f31e161] [cursor=pointer]:
+                - /url: "#reglas-de-oro"
+  - contentinfo [ref=f31e162]:
+    - generic [ref=f31e163]:
+      - generic [ref=f31e164]:
+        - generic [ref=f31e165]:
+          - img "Instituto Superior Tecnológico Sucúa" [ref=f31e166]
+          - paragraph [ref=f31e167]: Documentación de la base Laravel + React + Inertia del Instituto Superior Tecnológico Sucúa.
+        - generic [ref=f31e168]:
+          - heading "Documentación" [level=2] [ref=f31e169]
+          - list [ref=f31e170]:
+            - listitem [ref=f31e171]:
+              - link "Todas las guías" [ref=f31e172] [cursor=pointer]:
+                - /url: http://127.0.0.1:8131/docs
+            - listitem [ref=f31e173]:
+              - link "Introducción" [ref=f31e174] [cursor=pointer]:
+                - /url: http://127.0.0.1:8131/docs/introduccion
+            - listitem [ref=f31e175]:
+              - link "Instalación" [ref=f31e176] [cursor=pointer]:
+                - /url: http://127.0.0.1:8131/docs/instalacion
+            - listitem [ref=f31e177]:
+              - link "Arquitectura" [ref=f31e178] [cursor=pointer]:
+                - /url: http://127.0.0.1:8131/docs/arquitectura
+        - generic [ref=f31e179]:
+          - heading "Proyecto" [level=2] [ref=f31e180]
+          - list [ref=f31e181]:
+            - listitem [ref=f31e182]:
+              - link "Blog" [ref=f31e183] [cursor=pointer]:
+                - /url: http://127.0.0.1:8131/blog
+            - listitem [ref=f31e184]:
+              - link "Sitio del IST" [ref=f31e185] [cursor=pointer]:
+                - /url: https://istsucua.edu.ec
+            - listitem [ref=f31e186]:
+              - link "Laravel" [ref=f31e187] [cursor=pointer]:
+                - /url: https://laravel.com/docs
+            - listitem [ref=f31e188]:
+              - link "Inertia" [ref=f31e189] [cursor=pointer]:
+                - /url: https://inertiajs.com
+      - generic [ref=f31e190]:
+        - paragraph [ref=f31e191]: © 2026 Instituto Superior Tecnológico Sucúa. Documentación de la base.
+        - paragraph [ref=f31e192]: Sucúa · Morona Santiago · Ecuador

@@ -11,11 +11,14 @@ class SocialSeeder extends Seeder
     {
         foreach (
             [
-                ['name' => 'Facebook', 'icon' => 'faFacebook', 'link' => 'https://www.facebook.com/profile.php?id=61570000661295'],
-                ['name' => 'Youtube', 'icon' => 'faYoutube', 'link' => 'https://www.youtube.com/@toproofingsolutions'],
-                ['name' => 'Instagram', 'icon' => 'faInstagram', 'link' => 'https://www.instagram.com/top.roofing.solutions?igsh=MWhvMDRtZ3RsNWdwdA%3D%3D'],
-                ['name' => 'Google', 'icon' => 'faGoogle', 'link' => 'https://maps.app.goo.gl/7G2TtPbzksyaEStZ7'],
+                ['name' => 'Facebook', 'icon' => 'faFacebook', 'link' => 'https://www.facebook.com/profile.php?id=61571969525536'],
+                ['name' => 'Instagram', 'icon' => 'faInstagram', 'link' => 'https://instagram.com/istsucua'],
+                ['name' => 'TikTok', 'icon' => 'faTiktok', 'link' => 'https://www.tiktok.com/@ist_sucua'],
+                ['name' => 'YouTube', 'icon' => 'faYoutube', 'link' => 'https://www.youtube.com/@istsucua'],
+                ['name' => 'WhatsApp', 'icon' => 'faWhatsapp', 'link' => 'https://chat.whatsapp.com/DpBz7BKBL7sEPwXpJ1xnnb'],
             ] as $social
-        ) Social::create($social);
+        ) {
+            Social::create($social);
+        }
     }
 }

@@ -39,7 +39,7 @@ export default function Scripts({ scripts }: { scripts: ScriptT[] }) {
                                         onClick={() => router.put(route('auth.scripts.update', item.id), { ...item, is_active: !item.is_active })}
                                     >
                                         <span
-                                            className={cn('bg-c1 block size-4 rounded-full transition-colors duration-300', {
+                                            className={cn('bg-brand-accent block size-4 rounded-full transition-colors duration-300', {
                                                 'bg-gray-400': !item.is_active,
                                             })}
                                         />

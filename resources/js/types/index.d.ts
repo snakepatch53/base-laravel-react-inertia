@@ -1,9 +1,10 @@
 export * from './customs';
+export * from './institute';
 export * from './models';
-export * from './tikets';
 
 import { LucideIcon } from 'lucide-react';
 import type { Config } from 'ziggy-js';
+import type { InstituteInfo } from './institute';
 
 export interface Auth {
     user: User;
@@ -32,6 +33,11 @@ export interface SharedData {
     auth: Auth;
     ziggy: Config & { location: string };
     sidebarOpen: boolean;
+    info?: InstituteInfo;
+    flash?: {
+        success?: string | null;
+        error?: string | null;
+    };
     [key: string]: unknown;
 }
 

@@ -1,0 +1,385 @@
+- generic [ref=f5e3]:
+  - banner [ref=f5e4]:
+    - generic [ref=f5e5]:
+      - link [ref=f5e6] [cursor=pointer]:
+        - /url: http://127.0.0.1:8131/
+        - img "Instituto Superior Tecnológico Sucúa" [ref=f5e7]
+        - generic [ref=f5e8]: DocumentaciónBase Laravel + React
+      - navigation [ref=f5e9]:
+        - link "Documentación" [ref=f5e10] [cursor=pointer]:
+          - /url: http://127.0.0.1:8131/docs
+        - link "Blog" [ref=f5e11] [cursor=pointer]:
+          - /url: http://127.0.0.1:8131/blog
+      - generic [ref=f5e12]:
+        - button "Cambiar a modo oscuro" [ref=f5e13] [cursor=pointer]
+        - link "Empezar" [ref=f5e16] [cursor=pointer]:
+          - /url: http://127.0.0.1:8131/docs/introduccion
+  - main [ref=f5e20]:
+    - generic [ref=f5e21]:
+      - complementary [ref=f5e23]:
+        - navigation [ref=f5e24]:
+          - generic [ref=f5e25]:
+            - paragraph [ref=f5e26]: Empezar
+            - list [ref=f5e27]:
+              - listitem [ref=f5e28]:
+                - link "Introducción" [ref=f5e29] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8131/docs/introduccion
+              - listitem [ref=f5e30]:
+                - link "Instalación" [ref=f5e31] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8131/docs/instalacion
+          - generic [ref=f5e32]:
+            - paragraph [ref=f5e33]: Arquitectura
+            - list [ref=f5e34]:
+              - listitem [ref=f5e35]:
+                - link "Arquitectura" [ref=f5e36] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8131/docs/arquitectura
+              - listitem [ref=f5e37]:
+                - link "Páginas" [ref=f5e38] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8131/docs/paginas
+              - listitem [ref=f5e39]:
+                - link "Estilos" [ref=f5e40] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8131/docs/estilos
+              - listitem [ref=f5e41]:
+                - link "Estado" [ref=f5e42] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8131/docs/estado
+              - listitem [ref=f5e43]:
+                - link "Base de datos" [ref=f5e44] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8131/docs/base-de-datos
+          - generic [ref=f5e45]:
+            - paragraph [ref=f5e46]: Calidad
+            - list [ref=f5e47]:
+              - listitem [ref=f5e48]:
+                - link "Testing" [ref=f5e49] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8131/docs/testing
+              - listitem [ref=f5e50]:
+                - link "Despliegue" [ref=f5e51] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8131/docs/despliegue
+          - generic [ref=f5e52]:
+            - paragraph [ref=f5e53]: Ejemplo
+            - list [ref=f5e54]:
+              - listitem [ref=f5e55]:
+                - link "Blog" [ref=f5e56] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8131/docs/blog
+      - article [ref=f5e57]:
+        - paragraph [ref=f5e58]: Calidad
+        - generic [ref=f5e59]:
+          - heading "Despliegue" [level=1] [ref=f5e60]
+          - paragraph [ref=f5e61]:
+            - text: Esta base está pensada para un
+            - strong [ref=f5e62]: hosting compartido
+            - text: ". No necesita SSH ni un servidor propio: GitHub Actions compila el proyecto y lo sube por FTP, y la base de datos se migra de forma remota con"
+            - code [ref=f5e63]: "`php artisan migrate:prod`"
+            - text: usando las credenciales
+            - code [ref=f5e64]: "`PROD_DB_*`"
+            - text: .
+          - heading "Cómo funciona" [level=2] [ref=f5e65]
+          - table [ref=f5e66]:
+            - rowgroup [ref=f5e67]:
+              - row [ref=f5e68]:
+                - columnheader "Etapa" [ref=f5e69]
+                - columnheader "Dónde se ejecuta" [ref=f5e70]
+                - columnheader "Qué pasa" [ref=f5e71]
+            - rowgroup [ref=f5e72]:
+              - row [ref=f5e73]:
+                - cell "Build y subida" [ref=f5e74]
+                - cell "GitHub Actions" [ref=f5e75]
+                - cell "Instala dependencias, compila los assets y sube el proyecto por FTP." [ref=f5e76]
+              - row [ref=f5e77]:
+                - cell "Archivos" [ref=f5e78]
+                - cell [ref=f5e79]:
+                  - code [ref=f5e80]: "`public_html`"
+                  - text: del hosting
+                - cell [ref=f5e81]:
+                  - text: El
+                  - code [ref=f5e82]: "`.htaccess`"
+                  - text: de la raíz redirige las solicitudes a
+                  - code [ref=f5e83]: "`public/`"
+                  - text: .
+              - row [ref=f5e84]:
+                - cell "Base de datos" [ref=f5e85]
+                - cell "MySQL del hosting" [ref=f5e86]
+                - cell [ref=f5e87]:
+                  - text: Se migra desde tu entorno local con
+                  - code [ref=f5e88]: "`migrate:prod`"
+                  - text: .
+              - row [ref=f5e89]:
+                - cell [ref=f5e90]:
+                  - code [ref=f5e91]: "`storage/`"
+                - cell "Hosting" [ref=f5e92]
+                - cell "No se versiona y se conserva entre despliegues." [ref=f5e93]
+          - heading "1. Configurar GitHub" [level=2] [ref=f5e94]
+          - paragraph [ref=f5e95]:
+            - text: En el repositorio, andá a
+            - strong [ref=f5e96]: Settings → Secrets and variables → Actions
+            - text: "y creá estos secretos:"
+          - table [ref=f5e97]:
+            - rowgroup [ref=f5e98]:
+              - row [ref=f5e99]:
+                - columnheader "Secreto" [ref=f5e100]
+                - columnheader "Contenido" [ref=f5e101]
+            - rowgroup [ref=f5e102]:
+              - row [ref=f5e103]:
+                - cell [ref=f5e104]:
+                  - code [ref=f5e105]: "`FTP_HOST`"
+                - cell "Host FTP del hosting." [ref=f5e106]
+              - row [ref=f5e107]:
+                - cell [ref=f5e108]:
+                  - code [ref=f5e109]: "`FTP_USER`"
+                - cell "Usuario FTP." [ref=f5e110]
+              - row [ref=f5e111]:
+                - cell [ref=f5e112]:
+                  - code [ref=f5e113]: "`FTP_PASS`"
+                - cell "Contraseña FTP." [ref=f5e114]
+              - row [ref=f5e115]:
+                - cell [ref=f5e116]:
+                  - code [ref=f5e117]: "`DB_NAME`"
+                - cell "Nombre de la base de datos de producción." [ref=f5e118]
+              - row [ref=f5e119]:
+                - cell [ref=f5e120]:
+                  - code [ref=f5e121]: "`DB_USER`"
+                - cell "Usuario de la base de datos." [ref=f5e122]
+              - row [ref=f5e123]:
+                - cell [ref=f5e124]:
+                  - code [ref=f5e125]: "`DB_PASS`"
+                - cell "Contraseña de la base de datos." [ref=f5e126]
+          - paragraph [ref=f5e127]:
+            - text: Después ajustá
+            - code [ref=f5e128]: "`.github/workflows/deploy.yml`"
+            - text: ":"
+          - generic [ref=f5e129]:
+            - button "Copiar" [ref=f5e130] [cursor=pointer]
+            - code [ref=f5e132]: "on: push: branches: - main # la rama que elijas para desplegar env: APP_DOMAIN: 'mi-dominio.com' SERVER_DIR: '/domains/mi-dominio.com/public_html'"
+          - list [ref=f5e133]:
+            - listitem [ref=f5e134]:
+              - code [ref=f5e135]: "`branches`"
+              - text: define qué rama dispara el deploy. Elegila cuando el proyecto esté listo para publicarse.
+            - listitem [ref=f5e136]:
+              - code [ref=f5e137]: "`APP_DOMAIN`"
+              - text: "y"
+              - code [ref=f5e138]: "`SERVER_DIR`"
+              - text: deben apuntar al dominio y al directorio reales del hosting.
+            - listitem [ref=f5e139]: "El workflow trae valores de ejemplo: reemplazalos antes del primer despliegue."
+          - heading "2. Variables de entorno" [level=2] [ref=f5e140]
+          - paragraph [ref=f5e141]:
+            - text: El workflow crea el
+            - code [ref=f5e142]: "`.env`"
+            - text: del servidor a partir de
+            - code [ref=f5e143]: "`.env.example`"
+            - text: y le agrega
+            - code [ref=f5e144]: "`APP_URL`"
+            - text: y las credenciales
+            - code [ref=f5e145]: "`DB_*`"
+            - text: de los secretos.
+          - paragraph [ref=f5e146]: "Antes del primer deploy, verificá que el entorno generado quede así:"
+          - generic [ref=f5e147]:
+            - button "Copiar" [ref=f5e148] [cursor=pointer]
+            - code [ref=f5e150]: APP_ENV=production APP_DEBUG=false APP_URL=https://mi-dominio.com
+          - paragraph [ref=f5e151]:
+            - text: La
+            - code [ref=f5e152]: "`APP_KEY`"
+            - text: se genera durante el workflow con
+            - code [ref=f5e153]: "`php artisan key:generate`"
+            - text: .
+          - paragraph [ref=f5e154]:
+            - text: Para migrar la base desde tu máquina, agregá las credenciales de producción en tu
+            - code [ref=f5e155]: "`.env`"
+            - text: "local (nunca las subas al repositorio):"
+          - generic [ref=f5e156]:
+            - button "Copiar" [ref=f5e157] [cursor=pointer]
+            - code [ref=f5e159]: PROD_DB_HOST=tu-host-mysql-remoto PROD_DB_PORT=3306 PROD_DB_DATABASE=base_laravel_react_inertia PROD_DB_USERNAME=tu_usuario PROD_DB_PASSWORD=tu_contraseña
+          - heading "3. Migración remota" [level=2] [ref=f5e160]
+          - heading "Habilitar el acceso remoto" [level=3] [ref=f5e161]
+          - paragraph [ref=f5e162]: "En el panel del hosting (cPanel o equivalente):"
+          - list [ref=f5e163]:
+            - listitem [ref=f5e164]:
+              - text: Abrí
+              - strong [ref=f5e165]: Remote MySQL
+              - text: .
+            - listitem [ref=f5e166]: Agregá la IP desde la que vas a ejecutar las migraciones. Si tu IP cambia, actualizala.
+            - listitem [ref=f5e167]:
+              - text: Verificá que la base y el usuario de
+              - code [ref=f5e168]: "`PROD_DB_*`"
+              - text: tengan permisos sobre esa base.
+          - heading "Ejecutar las migraciones" [level=3] [ref=f5e169]
+          - paragraph [ref=f5e170]: "La primera puesta en marcha:"
+          - generic [ref=f5e171]:
+            - button "Copiar" [ref=f5e172] [cursor=pointer]
+            - code [ref=f5e174]: php artisan migrate:prod --fresh
+          - paragraph [ref=f5e175]: "Las migraciones posteriores:"
+          - generic [ref=f5e176]:
+            - button "Copiar" [ref=f5e177] [cursor=pointer]
+            - code [ref=f5e179]: php artisan migrate:prod
+          - paragraph [ref=f5e180]:
+            - code [ref=f5e181]: "`migrate:prod`"
+            - text: toma las credenciales
+            - code [ref=f5e182]: "`PROD_DB_*`"
+            - text: y ejecuta las migraciones con seeders contra la base remota.
+          - blockquote [ref=f5e183]:
+            - paragraph [ref=f5e184]:
+              - strong [ref=f5e185]: "Importante:"
+              - code [ref=f5e186]: "`--fresh`"
+              - text: "borra todas las tablas y vuelve a crearlas. Usalo solo en la primera instalación o cuando puedas perder el contenido. Además, el comando corre los seeders en cada ejecución: los seeders de posts e imágenes insertan datos nuevos, así que no lo repitas sobre una base que ya tiene contenido sin revisar antes qué se va a sembrar."
+          - heading "4. Desplegar" [level=2] [ref=f5e187]
+          - paragraph [ref=f5e188]: "Con la rama y los secretos configurados, hacé push a la rama de deploy. GitHub Actions se encarga de:"
+          - list [ref=f5e189]:
+            - listitem [ref=f5e190]:
+              - text: Copiar
+              - code [ref=f5e191]: "`.env.example`"
+              - text: a
+              - code [ref=f5e192]: "`.env`"
+              - text: y agregar la configuración del servidor.
+            - listitem [ref=f5e193]: Instalar las dependencias de Composer y Node.
+            - listitem [ref=f5e194]:
+              - text: Generar la
+              - code [ref=f5e195]: "`APP_KEY`"
+              - text: y compilar los assets con
+              - code [ref=f5e196]: "`npm run build`"
+              - text: .
+            - listitem [ref=f5e197]:
+              - text: Subir el proyecto por FTP a
+              - code [ref=f5e198]: "`SERVER_DIR`"
+              - text: .
+          - paragraph [ref=f5e199]:
+            - text: El
+            - code [ref=f5e200]: "`.htaccess`"
+            - text: de la raíz se encarga de redirigir todo a
+            - code [ref=f5e201]: "`public/`"
+            - text: ", así que no hace falta configurar un document root distinto."
+          - heading "5. Archivos e imágenes" [level=2] [ref=f5e202]
+          - paragraph [ref=f5e203]:
+            - text: Los archivos de ejemplo viven en
+            - code [ref=f5e204]: "`database/seeders/assets`"
+            - text: . Al ejecutar los seeders,
+            - code [ref=f5e205]: "`StorageSeeder`"
+            - text: los copia a
+            - code [ref=f5e206]: "`storage/app/public`"
+            - text: .
+          - list [ref=f5e207]:
+            - listitem [ref=f5e208]:
+              - code [ref=f5e209]: "`storage/`"
+              - text: está en
+              - code [ref=f5e210]: "`.gitignore`"
+              - text: ", así que el repositorio no versiona los archivos subidos."
+            - listitem [ref=f5e211]:
+              - text: "En el hosting, esa carpeta es persistente: el deploy por FTP no la borra (salvo que actives"
+              - code [ref=f5e212]: "`dangerous-clean-slate`"
+              - text: ).
+            - listitem [ref=f5e213]:
+              - text: Las imágenes se sirven desde
+              - code [ref=f5e214]: "`/storage/...`"
+              - text: ", por lo que el hosting debe exponer"
+              - code [ref=f5e215]: "`storage/app/public`"
+              - text: en esa ruta. Si no lo hace, creá el enlace o la carpeta equivalente una sola vez desde el panel del hosting.
+          - heading "6. Colas y tareas programadas" [level=2] [ref=f5e216]
+          - paragraph [ref=f5e217]: "El sitio público no necesita un worker de colas. Si más adelante usás colas o tareas programadas en el hosting compartido, configurá un cron que ejecute:"
+          - generic [ref=f5e218]:
+            - button "Copiar" [ref=f5e219] [cursor=pointer]
+            - code [ref=f5e221]: php artisan schedule:run
+          - heading "Checklist" [level=2] [ref=f5e222]
+          - list [ref=f5e223]:
+            - listitem [ref=f5e224]:
+              - text: Rama de deploy elegida en
+              - code [ref=f5e225]: "`deploy.yml`"
+              - text: .
+            - listitem [ref=f5e226]:
+              - code [ref=f5e227]: "`APP_DOMAIN`"
+              - text: "y"
+              - code [ref=f5e228]: "`SERVER_DIR`"
+              - text: con el dominio y directorio reales.
+            - listitem [ref=f5e229]: Secretos de FTP y base de datos cargados en GitHub.
+            - listitem [ref=f5e230]:
+              - code [ref=f5e231]: "`APP_ENV=production`"
+              - text: ","
+              - code [ref=f5e232]: "`APP_DEBUG=false`"
+              - text: "y"
+              - code [ref=f5e233]: "`APP_URL`"
+              - text: correcta.
+            - listitem [ref=f5e234]: MySQL remoto habilitado y la IP local autorizada.
+            - listitem [ref=f5e235]:
+              - code [ref=f5e236]: "`php artisan migrate:prod --fresh`"
+              - text: ejecutado la primera vez.
+            - listitem [ref=f5e237]: Assets compilados y subidos por GitHub Actions.
+            - listitem [ref=f5e238]:
+              - code [ref=f5e239]: "`storage/`"
+              - text: persistente y accesible desde
+              - code [ref=f5e240]: "`/storage/...`"
+              - text: .
+            - listitem [ref=f5e241]: HTTPS activo en el dominio.
+        - navigation [ref=f5e242]:
+          - link "Testing" [ref=f5e243] [cursor=pointer]:
+            - /url: http://127.0.0.1:8131/docs/testing
+          - link "Blog" [ref=f5e246] [cursor=pointer]:
+            - /url: http://127.0.0.1:8131/docs/blog
+      - complementary [ref=f5e249]:
+        - generic [ref=f5e250]:
+          - paragraph [ref=f5e251]: En esta página
+          - list [ref=f5e252]:
+            - listitem [ref=f5e253]:
+              - link "Cómo funciona" [ref=f5e254] [cursor=pointer]:
+                - /url: "#como-funciona"
+            - listitem [ref=f5e255]:
+              - link "1. Configurar GitHub" [ref=f5e256] [cursor=pointer]:
+                - /url: "#1-configurar-github"
+            - listitem [ref=f5e257]:
+              - link "2. Variables de entorno" [ref=f5e258] [cursor=pointer]:
+                - /url: "#2-variables-de-entorno"
+            - listitem [ref=f5e259]:
+              - link "3. Migración remota" [ref=f5e260] [cursor=pointer]:
+                - /url: "#3-migracion-remota"
+            - listitem [ref=f5e261]:
+              - link "Habilitar el acceso remoto" [ref=f5e262] [cursor=pointer]:
+                - /url: "#habilitar-el-acceso-remoto"
+            - listitem [ref=f5e263]:
+              - link "Ejecutar las migraciones" [ref=f5e264] [cursor=pointer]:
+                - /url: "#ejecutar-las-migraciones"
+            - listitem [ref=f5e265]:
+              - link "4. Desplegar" [ref=f5e266] [cursor=pointer]:
+                - /url: "#4-desplegar"
+            - listitem [ref=f5e267]:
+              - link "5. Archivos e imágenes" [ref=f5e268] [cursor=pointer]:
+                - /url: "#5-archivos-e-imagenes"
+            - listitem [ref=f5e269]:
+              - link "6. Colas y tareas programadas" [ref=f5e270] [cursor=pointer]:
+                - /url: "#6-colas-y-tareas-programadas"
+            - listitem [ref=f5e271]:
+              - link "Checklist" [ref=f5e272] [cursor=pointer]:
+                - /url: "#checklist"
+  - contentinfo [ref=f5e273]:
+    - generic [ref=f5e274]:
+      - generic [ref=f5e275]:
+        - generic [ref=f5e276]:
+          - img "Instituto Superior Tecnológico Sucúa" [ref=f5e277]
+          - paragraph [ref=f5e278]: Documentación de la base Laravel + React + Inertia del Instituto Superior Tecnológico Sucúa.
+        - generic [ref=f5e279]:
+          - heading "Documentación" [level=2] [ref=f5e280]
+          - list [ref=f5e281]:
+            - listitem [ref=f5e282]:
+              - link "Todas las guías" [ref=f5e283] [cursor=pointer]:
+                - /url: http://127.0.0.1:8131/docs
+            - listitem [ref=f5e284]:
+              - link "Introducción" [ref=f5e285] [cursor=pointer]:
+                - /url: http://127.0.0.1:8131/docs/introduccion
+            - listitem [ref=f5e286]:
+              - link "Instalación" [ref=f5e287] [cursor=pointer]:
+                - /url: http://127.0.0.1:8131/docs/instalacion
+            - listitem [ref=f5e288]:
+              - link "Arquitectura" [ref=f5e289] [cursor=pointer]:
+                - /url: http://127.0.0.1:8131/docs/arquitectura
+        - generic [ref=f5e290]:
+          - heading "Proyecto" [level=2] [ref=f5e291]
+          - list [ref=f5e292]:
+            - listitem [ref=f5e293]:
+              - link "Blog" [ref=f5e294] [cursor=pointer]:
+                - /url: http://127.0.0.1:8131/blog
+            - listitem [ref=f5e295]:
+              - link "Sitio del IST" [ref=f5e296] [cursor=pointer]:
+                - /url: https://istsucua.edu.ec
+            - listitem [ref=f5e297]:
+              - link "Laravel" [ref=f5e298] [cursor=pointer]:
+                - /url: https://laravel.com/docs
+            - listitem [ref=f5e299]:
+              - link "Inertia" [ref=f5e300] [cursor=pointer]:
+                - /url: https://inertiajs.com
+      - generic [ref=f5e301]:
+        - paragraph [ref=f5e302]: © 2026 Instituto Superior Tecnológico Sucúa. Documentación de la base.
+        - paragraph [ref=f5e303]: Sucúa · Morona Santiago · Ecuador

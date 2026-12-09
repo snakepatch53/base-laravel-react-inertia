@@ -1,0 +1,201 @@
+- generic [ref=f32e3]:
+  - banner [ref=f32e4]:
+    - generic [ref=f32e5]:
+      - link [ref=f32e6] [cursor=pointer]:
+        - /url: http://127.0.0.1:8131/
+        - img "Instituto Superior Tecnológico Sucúa" [ref=f32e7]
+        - generic [ref=f32e8]: DocumentaciónBase Laravel + React
+      - navigation [ref=f32e9]:
+        - link "Documentación" [ref=f32e10] [cursor=pointer]:
+          - /url: http://127.0.0.1:8131/docs
+        - link "Blog" [ref=f32e11] [cursor=pointer]:
+          - /url: http://127.0.0.1:8131/blog
+      - generic [ref=f32e12]:
+        - button "Cambiar a modo oscuro" [ref=f32e13] [cursor=pointer]
+        - link "Empezar" [ref=f32e16] [cursor=pointer]:
+          - /url: http://127.0.0.1:8131/docs/introduccion
+  - main [ref=f32e20]:
+    - generic [ref=f32e21]:
+      - complementary [ref=f32e22]:
+        - navigation [ref=f32e23]:
+          - generic [ref=f32e24]:
+            - paragraph [ref=f32e25]: Empezar
+            - list [ref=f32e26]:
+              - listitem [ref=f32e27]:
+                - link "Introducción" [ref=f32e28] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8131/docs/introduccion
+              - listitem [ref=f32e29]:
+                - link "Instalación" [ref=f32e30] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8131/docs/instalacion
+          - generic [ref=f32e31]:
+            - paragraph [ref=f32e32]: Arquitectura
+            - list [ref=f32e33]:
+              - listitem [ref=f32e34]:
+                - link "Arquitectura" [ref=f32e35] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8131/docs/arquitectura
+              - listitem [ref=f32e36]:
+                - link "Páginas" [ref=f32e37] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8131/docs/paginas
+              - listitem [ref=f32e38]:
+                - link "Estilos" [ref=f32e39] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8131/docs/estilos
+              - listitem [ref=f32e40]:
+                - link "Estado" [ref=f32e41] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8131/docs/estado
+              - listitem [ref=f32e42]:
+                - link "Base de datos" [ref=f32e43] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8131/docs/base-de-datos
+          - generic [ref=f32e44]:
+            - paragraph [ref=f32e45]: Calidad
+            - list [ref=f32e46]:
+              - listitem [ref=f32e47]:
+                - link "Testing" [ref=f32e48] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8131/docs/testing
+              - listitem [ref=f32e49]:
+                - link "Despliegue" [ref=f32e50] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8131/docs/despliegue
+          - generic [ref=f32e51]:
+            - paragraph [ref=f32e52]: Ejemplo
+            - list [ref=f32e53]:
+              - listitem [ref=f32e54]:
+                - link "Blog" [ref=f32e55] [cursor=pointer]:
+                  - /url: http://127.0.0.1:8131/docs/blog
+      - article [ref=f32e56]:
+        - paragraph [ref=f32e57]: Empezar
+        - generic [ref=f32e58]:
+          - heading "Instalación" [level=1] [ref=f32e59]
+          - heading "Requisitos" [level=2] [ref=f32e60]
+          - list [ref=f32e61]:
+            - listitem [ref=f32e62]: PHP 8.3 con las extensiones habituales de Laravel.
+            - listitem [ref=f32e63]: Composer 2.
+            - listitem [ref=f32e64]: Node.js 24 y npm.
+            - listitem [ref=f32e65]: MySQL 8 (o MariaDB compatible).
+          - heading "Pasos" [level=2] [ref=f32e66]
+          - generic [ref=f32e67]:
+            - button "Copiar" [ref=f32e68] [cursor=pointer]
+            - code [ref=f32e70]: git clone <tu-repositorio> mi-proyecto cd mi-proyecto composer install npm install cp .env.example .env php artisan key:generate
+          - paragraph [ref=f32e71]:
+            - text: Configurá la base de datos en
+            - code [ref=f32e72]: "`.env`"
+            - text: ":"
+          - generic [ref=f32e73]:
+            - button "Copiar" [ref=f32e74] [cursor=pointer]
+            - code [ref=f32e76]: DB_CONNECTION=mysql DB_HOST=127.0.0.1 DB_PORT=3306 DB_DATABASE=base_laravel_react_inertia DB_USERNAME=root DB_PASSWORD=
+          - paragraph [ref=f32e77]: "Creá la base en MySQL y ejecutá las migraciones con los datos de ejemplo:"
+          - generic [ref=f32e78]:
+            - button "Copiar" [ref=f32e79] [cursor=pointer]
+            - code [ref=f32e81]: php artisan migrate --seed
+          - heading "Ejecutar" [level=2] [ref=f32e82]
+          - generic [ref=f32e83]:
+            - button "Copiar" [ref=f32e84] [cursor=pointer]
+            - code [ref=f32e86]: composer dev
+          - paragraph [ref=f32e87]: "Ese comando levanta el servidor de Laravel, la cola, Vite y Ziggy. Si preferís hacerlo por separado:"
+          - generic [ref=f32e88]:
+            - button "Copiar" [ref=f32e89] [cursor=pointer]
+            - code [ref=f32e91]: php artisan serve npm run dev
+          - paragraph [ref=f32e92]:
+            - text: El sitio queda en
+            - code [ref=f32e93]: "`http://localhost:8000`"
+            - text: .
+          - heading "Cuenta de acceso" [level=2] [ref=f32e94]
+          - paragraph [ref=f32e95]: "El seeder crea una cuenta de administración:"
+          - table [ref=f32e96]:
+            - rowgroup [ref=f32e97]:
+              - row [ref=f32e98]:
+                - columnheader "Correo" [ref=f32e99]
+                - columnheader "Contraseña" [ref=f32e100]
+            - rowgroup [ref=f32e101]:
+              - row [ref=f32e102]:
+                - cell [ref=f32e103]:
+                  - code [ref=f32e104]: "`admin@admin.com`"
+                - cell [ref=f32e105]:
+                  - code [ref=f32e106]: "`admin`"
+          - heading "Comandos útiles" [level=2] [ref=f32e107]
+          - generic [ref=f32e108]:
+            - button "Copiar" [ref=f32e109] [cursor=pointer]
+            - code [ref=f32e111]: "npm run types # TypeScript npm run lint # ESLint npm run format # Prettier npm run build # build de producción composer test # PHPUnit php artisan test # PHPUnit (alternativa)"
+          - heading "Problemas frecuentes" [level=2] [ref=f32e112]
+          - list [ref=f32e113]:
+            - listitem [ref=f32e114]:
+              - strong [ref=f32e115]: "No carga la base:"
+              - text: revisá
+              - code [ref=f32e116]: "`DB_DATABASE`"
+              - text: y que MySQL esté corriendo.
+            - listitem [ref=f32e117]:
+              - strong [ref=f32e118]: "Cambios que no aparecen:"
+              - text: Vite debe estar activo (
+              - code [ref=f32e119]: "`npm run dev`"
+              - text: ) o haber corrido
+              - code [ref=f32e120]: "`npm run build`"
+              - text: .
+            - listitem [ref=f32e121]:
+              - strong [ref=f32e122]: "Rutas nuevas sin tipos:"
+              - text: regenerá Ziggy con
+              - code [ref=f32e123]: "`php artisan ziggy:generate --types`"
+              - text: .
+        - navigation [ref=f32e124]:
+          - link "Introducción" [ref=f32e125] [cursor=pointer]:
+            - /url: http://127.0.0.1:8131/docs/introduccion
+          - link "Arquitectura" [ref=f32e128] [cursor=pointer]:
+            - /url: http://127.0.0.1:8131/docs/arquitectura
+      - complementary [ref=f32e131]:
+        - generic [ref=f32e132]:
+          - paragraph [ref=f32e133]: En esta página
+          - list [ref=f32e134]:
+            - listitem [ref=f32e135]:
+              - link "Requisitos" [ref=f32e136] [cursor=pointer]:
+                - /url: "#requisitos"
+            - listitem [ref=f32e137]:
+              - link "Pasos" [ref=f32e138] [cursor=pointer]:
+                - /url: "#pasos"
+            - listitem [ref=f32e139]:
+              - link "Ejecutar" [ref=f32e140] [cursor=pointer]:
+                - /url: "#ejecutar"
+            - listitem [ref=f32e141]:
+              - link "Cuenta de acceso" [ref=f32e142] [cursor=pointer]:
+                - /url: "#cuenta-de-acceso"
+            - listitem [ref=f32e143]:
+              - link "Comandos útiles" [ref=f32e144] [cursor=pointer]:
+                - /url: "#comandos-utiles"
+            - listitem [ref=f32e145]:
+              - link "Problemas frecuentes" [ref=f32e146] [cursor=pointer]:
+                - /url: "#problemas-frecuentes"
+  - contentinfo [ref=f32e147]:
+    - generic [ref=f32e148]:
+      - generic [ref=f32e149]:
+        - generic [ref=f32e150]:
+          - img "Instituto Superior Tecnológico Sucúa" [ref=f32e151]
+          - paragraph [ref=f32e152]: Documentación de la base Laravel + React + Inertia del Instituto Superior Tecnológico Sucúa.
+        - generic [ref=f32e153]:
+          - heading "Documentación" [level=2] [ref=f32e154]
+          - list [ref=f32e155]:
+            - listitem [ref=f32e156]:
+              - link "Todas las guías" [ref=f32e157] [cursor=pointer]:
+                - /url: http://127.0.0.1:8131/docs
+            - listitem [ref=f32e158]:
+              - link "Introducción" [ref=f32e159] [cursor=pointer]:
+                - /url: http://127.0.0.1:8131/docs/introduccion
+            - listitem [ref=f32e160]:
+              - link "Instalación" [ref=f32e161] [cursor=pointer]:
+                - /url: http://127.0.0.1:8131/docs/instalacion
+            - listitem [ref=f32e162]:
+              - link "Arquitectura" [ref=f32e163] [cursor=pointer]:
+                - /url: http://127.0.0.1:8131/docs/arquitectura
+        - generic [ref=f32e164]:
+          - heading "Proyecto" [level=2] [ref=f32e165]
+          - list [ref=f32e166]:
+            - listitem [ref=f32e167]:
+              - link "Blog" [ref=f32e168] [cursor=pointer]:
+                - /url: http://127.0.0.1:8131/blog
+            - listitem [ref=f32e169]:
+              - link "Sitio del IST" [ref=f32e170] [cursor=pointer]:
+                - /url: https://istsucua.edu.ec
+            - listitem [ref=f32e171]:
+              - link "Laravel" [ref=f32e172] [cursor=pointer]:
+                - /url: https://laravel.com/docs
+            - listitem [ref=f32e173]:
+              - link "Inertia" [ref=f32e174] [cursor=pointer]:
+                - /url: https://inertiajs.com
+      - generic [ref=f32e175]:
+        - paragraph [ref=f32e176]: © 2026 Instituto Superior Tecnológico Sucúa. Documentación de la base.
+        - paragraph [ref=f32e177]: Sucúa · Morona Santiago · Ecuador

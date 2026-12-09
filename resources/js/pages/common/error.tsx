@@ -1,41 +1,40 @@
-import Button from '@/components/guest/button';
-import { DefaultLayout } from '@/layouts/guest';
+import { LeafMark } from '@/components/guest/ist/leaf-mark';
 import { Link } from '@inertiajs/react';
-import { Home } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 
-export default function Error({ status }) {
-    const title = {
-        503: 'Service Unavailable',
-        500: 'Server Error',
-        404: 'Page Not Found',
-        403: 'Forbidden',
-    }[status];
-    const description = {
-        503: 'The service is temporarily unavailable. Please try again later.',
-        500: 'The server encountered an unexpected error. Please try again later.',
-        404: 'Oops! It seems the page you are looking for is lost in digital space.',
-        403: 'Access denied. You do not have permission to access this page.',
-    }[status];
+const titles: Record<number, string> = {
+    403: 'Acceso denegado',
+    404: 'Página no encontrada',
+    500: 'Error del servidor',
+    503: 'Servicio no disponible',
+};
 
+const descriptions: Record<number, string> = {
+    403: 'No tenés permiso para ver esta página.',
+    404: 'La página que buscás no existe o fue movida.',
+    500: 'Ocurrió un error inesperado. Intentá de nuevo más tarde.',
+    503: 'El servicio no está disponible en este momento.',
+};
+
+export default function Error({ status }: { status: number }) {
     return (
-        <DefaultLayout title={title}>
-            <section className="mt-20 px-5 py-10">
-                <div className="container mx-auto flex flex-col items-center justify-center text-center">
-                    <div className="glass-card border-c1/5 mx-auto max-w-3xl rounded-2xl dark:border-white/5">
-                        <div className="relative mx-auto h-64 w-64">
-                            <h1 className="font-poppins from-c1 to-c1/70 mx-auto mb-4 inline bg-gradient-to-r bg-clip-text text-9xl font-bold">
-                                {status}
-                            </h1>
-                            <h2 className="font-poppins text-3xl font-bold md:text-4xl">{title}</h2>
-                            <div className="bg-c1/50 dark:bg-c1/20 absolute inset-0 animate-pulse rounded-full opacity-30 blur-3xl duration-[3s]" />
-                        </div>
-                        <p className="text-foreground/80 mx-auto mb-8 max-w-lg text-xl text-balance">{description}</p>
-                        <div className="flex flex-wrap justify-center gap-4">
-                            <Button as={Link} href={route('web.home')} icon={Home} label="Back to Home" />
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </DefaultLayout>
+        <div className="bg-background dark:bg-background-dark flex min-h-svh items-center justify-center px-4">
+            <div className="max-w-lg text-center">
+                <LeafMark className="text-brand-accent mx-auto h-24 w-24" />
+                <p className="text-brand-accent mt-6 text-sm font-semibold tracking-[0.2em]">{status}</p>
+                <h1 className="text-foreground dark:text-foreground-dark mt-2 text-3xl font-bold tracking-tight">
+                    {titles[status] ?? 'Algo salió mal'}
+                </h1>
+                <p className="text-foreground-muted dark:text-foreground-muted-dark mt-3">
+                    {descriptions[status] ?? 'Intentá de nuevo o volvé al inicio.'}
+                </p>
+                <Link
+                    href={route('home')}
+                    className="bg-brand-accent hover:bg-accent-hover mt-8 inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-white"
+                >
+                    <ArrowLeft className="h-4 w-4" /> Volver al inicio
+                </Link>
+            </div>
+        </div>
     );
 }

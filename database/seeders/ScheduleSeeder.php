@@ -10,7 +10,7 @@ class ScheduleSeeder extends Seeder
     public function run(): void
     {
         Schedule::insert([
-            ['days' => "Monday - Sunday", 'hours' => '8:00 AM - 6:00 PM'],
+            ['days' => 'Lunes a viernes', 'hours' => '14:00 – 22:00'],
         ]);
     }
 }

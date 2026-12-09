@@ -18,7 +18,7 @@ export default function Video({ src = undefined, playVisible = true, className =
                     { 'opacity-0': !playVisible },
                 )}
             >
-                <Play className="icon fill-c2 text-c2 xs:size-14 size-7" />
+                <Play className="icon fill-brand text-brand xs:size-14 size-7" />
             </div>
         </div>
     );
