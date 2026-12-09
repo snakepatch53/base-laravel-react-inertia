@@ -1,27 +1,20 @@
-import Button from '@/components/session/button';
-import { InputFileArea } from '@/components/session/form';
+import { Button } from '@/components/common/ui/button';
+import { FileArea } from '@/components/session/form/file-area';
 import useGallery from '@/hooks/session/use-gallery';
-import { cn } from '@/lib/utils';
-import { UploadIcon } from 'lucide-react';
+import { Upload as UploadIcon } from 'lucide-react';
 
 export default function Upload({ className = '', label }: { className?: string; label?: string }) {
     const { images, setImages, handleSubmit, error } = useGallery();
+
     return (
-        <form className={cn('flex h-fit flex-1 flex-col gap-5 sm:sticky sm:top-20 sm:max-w-sm', className)} onSubmit={handleSubmit}>
-            <p className="border-primary/20 bg-primary/5 rounded-lg border p-5 hyphens-auto opacity-80">
-                {label || 'Upload images to the gallery. You can select multiple images at once.'}
-            </p>
-            <InputFileArea
-                label="Images"
-                placeholder="Upload your images here"
-                error={error || ''}
-                value={images}
-                onChange={(images) => setImages(images)}
-                className="sm:[&_.children]:aspect-video"
-                accept="image/*"
-                useName
-            />
-            <Button type="submit" label="Upload" icon={UploadIcon} className="w-full justify-center" />
+        <form onSubmit={handleSubmit} className={className}>
+            <div className="panel-sheet flex flex-col gap-4 p-4">
+                <p className="text-foreground-muted text-xs leading-relaxed dark:text-white/45">
+                    {label || 'Subí varias imágenes a la vez. El nombre que escribas se usa como texto alternativo.'}
+                </p>
+                <FileArea value={images} onChange={setImages} error={error} />
+                <Button type="submit" icon={UploadIcon} label="Subir imágenes" className="w-full justify-center" />
+            </div>
         </form>
     );
 }

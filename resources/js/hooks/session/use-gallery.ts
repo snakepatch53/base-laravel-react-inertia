@@ -103,8 +103,8 @@ export default function useGallery() {
         handleSubmit,
         handleDelete: (id: number) => {
             openConfirmModal(
-                'Delete Image?',
-                'Are you sure you want to delete this image?',
+                'Eliminar imagen',
+                '¿Seguro que querés eliminar esta imagen? Esta acción no se puede deshacer.',
                 () => handleDelete(id),
                 () => {},
             );

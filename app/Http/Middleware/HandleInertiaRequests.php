@@ -2,7 +2,6 @@
 
 namespace App\Http\Middleware;
 
-use App\Helpers\PolicyMap;
 use App\Models\ChatMessage;
 use App\Services\Common\InfoFormatService;
 use Illuminate\Foundation\Inspiring;
@@ -39,8 +38,6 @@ class HandleInertiaRequests extends Middleware
                 ...(new Ziggy)->toArray(),
                 'location' => $request->url(),
             ],
-            'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
-            'permissions' => PolicyMap::permissions(),
             'locale' => fn() => app()->getLocale(),
             'info' => $info,
             'guest' => $this->getGuest(),

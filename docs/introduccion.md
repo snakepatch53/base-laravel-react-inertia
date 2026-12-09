@@ -13,7 +13,8 @@ Esta base es un proyecto de ejemplo para la carrera de **Desarrollo de Software*
 
 - Un sitio público de documentación (este mismo sitio), que lee los archivos `docs/*.md`.
 - Un blog de ejemplo con contenido administrable.
-- Autenticación y panel de administración (en reestructuración, sin shadcn).
+- Un panel de administración propio, sin shadcn, con blog, imágenes, información, mensajes y usuarios.
+- Una biblioteca de componentes UI reutilizables para construir nuevas pantallas.
 - Seeders con contenido de ejemplo y una cuenta de acceso.
 
 ## Stack
@@ -44,3 +45,4 @@ La regla es **primero el ámbito, después la capa**. Está explicada en [Arquit
 2. Leé [Arquitectura](/docs/arquitectura) para entender dónde va cada archivo.
 3. Creá tu primera página con [Páginas](/docs/paginas).
 4. Revisá el [Blog](/docs/blog) como ejemplo de contenido administrable.
+5. Explorá el [Panel](/docs/panel) y su biblioteca de componentes.

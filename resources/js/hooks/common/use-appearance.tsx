@@ -1,3 +1,4 @@
+import { Monitor, Moon, Sun, type LucideIcon } from 'lucide-react';
 import { useCallback, useEffect } from 'react';
 import { create } from 'zustand';
 
@@ -65,5 +66,12 @@ export function useAppearance() {
         isDark,
         appearance,
         updateAppearance,
+        appearances: APPEARANCES,
     } as const;
 }
+
+const APPEARANCES: { key: Appearance; label: string; icon: LucideIcon }[] = [
+    { key: 'light', label: 'Claro', icon: Sun },
+    { key: 'dark', label: 'Oscuro', icon: Moon },
+    { key: 'system', label: 'Sistema', icon: Monitor },
+];

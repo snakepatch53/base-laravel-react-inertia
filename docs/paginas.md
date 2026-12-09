@@ -63,13 +63,44 @@ La página recibe los datos como props. No consulta la base de datos.
 
 ## Página del panel
 
-En `routes/session.php`, dentro de `middleware('auth')`:
+En `routes/session.php`, dentro de `middleware(['auth', 'verified'])`:
 
 ```php
 Route::get('/dashboard/ejemplo', [EjemploController::class, 'index'])->name('ejemplo.index');
 ```
 
-El controlador va en `Controllers/Session` y la página en `pages/session`. El panel se está reestructurando sin shadcn.
+El controlador va en `Controllers/Session` y la página en `pages/session`. Las páginas usan `DashboardLayout` y los componentes de `components/common/ui`:
+
+```tsx
+import { Button } from '@/components/common/ui/button';
+import { FormActions, FormSection } from '@/components/common/ui/form-field';
+import { Input } from '@/components/common/ui/input';
+import DashboardLayout from '@/layouts/session/dashboard-layout';
+
+export default function Ejemplo() {
+    return (
+        <DashboardLayout
+            title="Ejemplo"
+            description="Una página del panel."
+            breadcrumbs={[
+                { title: 'Panel', href: route('auth.home') },
+                { title: 'Ejemplo', href: route('auth.home') },
+            ]}
+        >
+            <form>
+                <FormSection title="Datos" description="Campos del recurso.">
+                    <Input label="Nombre" />
+                    <FormActions>
+                        <Button label="Guardar" type="submit" />
+                    </FormActions>
+                </FormSection>
+            </form>
+        </DashboardLayout>
+    );
+}
+```
+
+Para un CRUD completo, usá `useCrud` y seguí el patrón de [Panel](/docs/panel).
 
 ## Formularios
 

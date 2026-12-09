@@ -16,9 +16,8 @@ declare module 'ziggy-js' {
             "required": true
         }
     ],
-    "guest.register": [],
-    "guest.": [],
     "guest.login": [],
+    "guest.": [],
     "guest.password.request": [],
     "guest.password.email": [],
     "guest.password.reset": [
@@ -29,109 +28,9 @@ declare module 'ziggy-js' {
     ],
     "guest.password.store": [],
     "auth.home": [],
-    "auth.tickets": [],
-    "auth.manual": [],
-    "auth.infos.index": [],
-    "auth.infos.create": [],
-    "auth.infos.store": [],
-    "auth.infos.show": [
-        {
-            "name": "info",
-            "required": true
-        }
-    ],
-    "auth.infos.edit": [
-        {
-            "name": "info",
-            "required": true,
-            "binding": "id"
-        }
-    ],
-    "auth.infos.update": [
-        {
-            "name": "info",
-            "required": true
-        }
-    ],
-    "auth.infos.destroy": [
-        {
-            "name": "info",
-            "required": true
-        }
-    ],
-    "auth.scripts.index": [],
-    "auth.scripts.create": [],
-    "auth.scripts.store": [],
-    "auth.scripts.show": [
-        {
-            "name": "script",
-            "required": true
-        }
-    ],
-    "auth.scripts.edit": [
-        {
-            "name": "script",
-            "required": true
-        }
-    ],
-    "auth.scripts.update": [
-        {
-            "name": "script",
-            "required": true,
-            "binding": "id"
-        }
-    ],
-    "auth.scripts.destroy": [
-        {
-            "name": "script",
-            "required": true,
-            "binding": "id"
-        }
-    ],
-    "auth.images.index": [],
-    "auth.images.create": [],
-    "auth.images.store": [],
-    "auth.images.show": [
-        {
-            "name": "image",
-            "required": true
-        }
-    ],
-    "auth.images.edit": [
-        {
-            "name": "image",
-            "required": true
-        }
-    ],
-    "auth.images.update": [
-        {
-            "name": "image",
-            "required": true,
-            "binding": "id"
-        }
-    ],
-    "auth.images.destroy": [
-        {
-            "name": "image",
-            "required": true,
-            "binding": "id"
-        }
-    ],
+    "auth.components": [],
     "auth.posts.index": [],
-    "auth.posts.create": [],
     "auth.posts.store": [],
-    "auth.posts.show": [
-        {
-            "name": "post",
-            "required": true
-        }
-    ],
-    "auth.posts.edit": [
-        {
-            "name": "post",
-            "required": true
-        }
-    ],
     "auth.posts.update": [
         {
             "name": "post",
@@ -146,286 +45,23 @@ declare module 'ziggy-js' {
             "binding": "id"
         }
     ],
-    "auth.slides.index": [],
-    "auth.slides.create": [],
-    "auth.slides.store": [],
-    "auth.slides.show": [
+    "auth.images.index": [],
+    "auth.images.store": [],
+    "auth.images.update": [
         {
-            "name": "slide",
-            "required": true
-        }
-    ],
-    "auth.slides.edit": [
-        {
-            "name": "slide",
-            "required": true
-        }
-    ],
-    "auth.slides.update": [
-        {
-            "name": "slide",
+            "name": "image",
             "required": true,
             "binding": "id"
         }
     ],
-    "auth.slides.destroy": [
+    "auth.images.destroy": [
         {
-            "name": "slide",
-            "required": true,
-            "binding": "id"
-        }
-    ],
-    "auth.partners.index": [],
-    "auth.partners.create": [],
-    "auth.partners.store": [],
-    "auth.partners.show": [
-        {
-            "name": "partner",
-            "required": true
-        }
-    ],
-    "auth.partners.edit": [
-        {
-            "name": "partner",
-            "required": true
-        }
-    ],
-    "auth.partners.update": [
-        {
-            "name": "partner",
-            "required": true,
-            "binding": "id"
-        }
-    ],
-    "auth.partners.destroy": [
-        {
-            "name": "partner",
-            "required": true,
-            "binding": "id"
-        }
-    ],
-    "auth.schedules.index": [],
-    "auth.schedules.create": [],
-    "auth.schedules.store": [],
-    "auth.schedules.show": [
-        {
-            "name": "schedule",
-            "required": true
-        }
-    ],
-    "auth.schedules.edit": [
-        {
-            "name": "schedule",
-            "required": true
-        }
-    ],
-    "auth.schedules.update": [
-        {
-            "name": "schedule",
-            "required": true,
-            "binding": "id"
-        }
-    ],
-    "auth.schedules.destroy": [
-        {
-            "name": "schedule",
-            "required": true,
-            "binding": "id"
-        }
-    ],
-    "auth.socials.index": [],
-    "auth.socials.create": [],
-    "auth.socials.store": [],
-    "auth.socials.show": [
-        {
-            "name": "social",
-            "required": true
-        }
-    ],
-    "auth.socials.edit": [
-        {
-            "name": "social",
-            "required": true
-        }
-    ],
-    "auth.socials.update": [
-        {
-            "name": "social",
-            "required": true,
-            "binding": "id"
-        }
-    ],
-    "auth.socials.destroy": [
-        {
-            "name": "social",
-            "required": true,
-            "binding": "id"
-        }
-    ],
-    "auth.services.index": [],
-    "auth.services.create": [],
-    "auth.services.store": [],
-    "auth.services.show": [
-        {
-            "name": "service",
-            "required": true
-        }
-    ],
-    "auth.services.edit": [
-        {
-            "name": "service",
-            "required": true
-        }
-    ],
-    "auth.services.update": [
-        {
-            "name": "service",
-            "required": true,
-            "binding": "id"
-        }
-    ],
-    "auth.services.destroy": [
-        {
-            "name": "service",
-            "required": true,
-            "binding": "id"
-        }
-    ],
-    "auth.service-areas.index": [],
-    "auth.service-areas.create": [],
-    "auth.service-areas.store": [],
-    "auth.service-areas.show": [
-        {
-            "name": "service_area",
-            "required": true
-        }
-    ],
-    "auth.service-areas.edit": [
-        {
-            "name": "service_area",
-            "required": true
-        }
-    ],
-    "auth.service-areas.update": [
-        {
-            "name": "service_area",
-            "required": true
-        }
-    ],
-    "auth.service-areas.destroy": [
-        {
-            "name": "service_area",
-            "required": true
-        }
-    ],
-    "auth.projects.index": [],
-    "auth.projects.create": [],
-    "auth.projects.store": [],
-    "auth.projects.show": [
-        {
-            "name": "project",
-            "required": true
-        }
-    ],
-    "auth.projects.edit": [
-        {
-            "name": "project",
-            "required": true
-        }
-    ],
-    "auth.projects.update": [
-        {
-            "name": "project",
-            "required": true,
-            "binding": "id"
-        }
-    ],
-    "auth.projects.destroy": [
-        {
-            "name": "project",
-            "required": true,
-            "binding": "id"
-        }
-    ],
-    "auth.milestones.index": [],
-    "auth.milestones.create": [],
-    "auth.milestones.store": [],
-    "auth.milestones.show": [
-        {
-            "name": "milestone",
-            "required": true
-        }
-    ],
-    "auth.milestones.edit": [
-        {
-            "name": "milestone",
-            "required": true
-        }
-    ],
-    "auth.milestones.update": [
-        {
-            "name": "milestone",
-            "required": true,
-            "binding": "id"
-        }
-    ],
-    "auth.milestones.destroy": [
-        {
-            "name": "milestone",
-            "required": true,
-            "binding": "id"
-        }
-    ],
-    "auth.emails.index": [],
-    "auth.emails.create": [],
-    "auth.emails.store": [],
-    "auth.emails.show": [
-        {
-            "name": "email",
-            "required": true
-        }
-    ],
-    "auth.emails.edit": [
-        {
-            "name": "email",
-            "required": true
-        }
-    ],
-    "auth.emails.update": [
-        {
-            "name": "email",
-            "required": true,
-            "binding": "id"
-        }
-    ],
-    "auth.emails.destroy": [
-        {
-            "name": "email",
+            "name": "image",
             "required": true,
             "binding": "id"
         }
     ],
     "auth.mails.index": [],
-    "auth.mails.create": [],
-    "auth.mails.store": [],
-    "auth.mails.show": [
-        {
-            "name": "mail",
-            "required": true
-        }
-    ],
-    "auth.mails.edit": [
-        {
-            "name": "mail",
-            "required": true
-        }
-    ],
-    "auth.mails.update": [
-        {
-            "name": "mail",
-            "required": true
-        }
-    ],
     "auth.mails.destroy": [
         {
             "name": "mail",
@@ -433,6 +69,24 @@ declare module 'ziggy-js' {
             "binding": "id"
         }
     ],
+    "auth.users.index": [],
+    "auth.users.store": [],
+    "auth.users.update": [
+        {
+            "name": "user",
+            "required": true,
+            "binding": "id"
+        }
+    ],
+    "auth.users.destroy": [
+        {
+            "name": "user",
+            "required": true,
+            "binding": "id"
+        }
+    ],
+    "auth.infos.index": [],
+    "auth.infos.update": [],
     "auth.verification.notice": [],
     "auth.verification.verify": [
         {

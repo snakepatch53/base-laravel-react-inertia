@@ -1,111 +1,133 @@
-import Button from '@/components/session/button';
-import { Table, Td, TdActions, Th } from '@/components/session/table';
-import useDate from '@/hooks/common/use-date';
+import { Button } from '@/components/common/ui/button';
+import { EmptyState } from '@/components/common/ui/empty-state';
+import { Modal } from '@/components/common/ui/modal';
+import { Pagination } from '@/components/common/ui/pagination';
+import { DataTable, type DataTableColumn } from '@/components/common/ui/table';
 import useCrud from '@/hooks/session/use-crud';
-import AppLayout from '@/layouts/session/app-layout';
-import type { MailT } from '@/types';
-import { AnimatePresence, motion } from 'framer-motion';
-import { X } from 'lucide-react';
+import DashboardLayout from '@/layouts/session/dashboard-layout';
+import { formatDateTime } from '@/lib/format';
+import type { MailT, PaginationT } from '@/types';
+import { Eye, Mails, Trash, X } from 'lucide-react';
 import { useState } from 'react';
 
-export default function Mails({ mails }: { mails: MailT[] }) {
-    const { setDeleteMode } = useCrud('auth.mails');
-    const [selectedMail, setSelectedMail] = useState<MailT | null>(null);
-    const { getDateStr, getTime } = useDate();
+export default function Mailbox({ mails }: { mails: PaginationT<MailT> }) {
+    const { setDeleteMode } = useCrud<MailT>('auth.mails');
+    const [selected, setSelected] = useState<MailT | null>(null);
+
+    const columns: DataTableColumn<MailT>[] = [
+        {
+            key: 'name',
+            header: 'Remitente',
+            cell: (mail) => (
+                <div className="min-w-0">
+                    <p className="truncate font-medium">{mail.name}</p>
+                    <p className="text-foreground-muted truncate text-xs dark:text-white/40">{mail.email}</p>
+                </div>
+            ),
+        },
+        {
+            key: 'phone',
+            header: 'Teléfono',
+            hideOnMobile: true,
+            cell: (mail) => <span className="panel-value text-xs">{mail.phone || '—'}</span>,
+        },
+        {
+            key: 'service',
+            header: 'Motivo',
+            cell: (mail) => mail.service || mail.servicearea || 'Consulta',
+        },
+        {
+            key: 'date',
+            header: 'Recibido',
+            cell: (mail) => <span className="panel-value text-xs">{formatDateTime(mail.created_at)}</span>,
+        },
+    ];
 
     return (
-        <AppLayout title="Mails" breadcrumbs={[{ title: 'Mails', href: route('auth.mails.index') }]}>
-            <section className="flex h-full flex-1 flex-col gap-4 rounded-xl p-5">
-                <div className="container mx-auto">
-                    <Table
-                        childrenTitles={
+        <DashboardLayout
+            title="Mensajes"
+            description={`${mails.total} mensaje${mails.total === 1 ? '' : 's'} recibido${mails.total === 1 ? '' : 's'}.`}
+            icon={Mails}
+            breadcrumbs={[
+                { title: 'Panel', href: route('auth.home') },
+                { title: 'Mensajes', href: route('auth.mails.index') },
+            ]}
+        >
+            {mails.data.length === 0 ? (
+                <EmptyState
+                    icon={Mails}
+                    title="Sin mensajes"
+                    description="Cuando alguien complete el formulario del sitio, la consulta va a aparecer acá."
+                />
+            ) : (
+                <>
+                    <DataTable
+                        columns={columns}
+                        data={mails.data}
+                        getRowKey={(mail) => mail.id}
+                        emptyLabel="Todavía no hay mensajes."
+                        actions={(mail) => (
                             <>
-                                <Th label="ID" className="w-0" />
-                                <Th label="Name" />
-                                <Th label="Date" />
-                                <Th label="Actions" className="w-0" />
-                            </>
-                        }
-                        data={mails}
-                        onRow={(item) => (
-                            <>
-                                <Td label={String(item.id)} />
-                                <Td>
-                                    <span>{item.name}</span>
-                                    {[
-                                        { label: item.email, href: `mailto:${item.email}` },
-                                        { label: item.phone, href: `tel:${item.phone}` },
-                                    ].map((item) => (
-                                        <a key={item.label} href={item.href} className="block text-xs opacity-60 hover:underline">
-                                            {item.label}
-                                        </a>
-                                    ))}
-                                </Td>
-                                <Td label={`${getDateStr(item.created_at)} - ${getTime(item.created_at)}`} className="capitalize" />
-                                <TdActions>
-                                    <Button variant="secondary" label="View" onClick={() => setSelectedMail(item)} />
-                                    <Button label="Delete" variant="destructive" onClick={setDeleteMode(item)} />
-                                </TdActions>
+                                <Button size="sm" variant="outline" icon={Eye} label="Ver" onClick={() => setSelected(mail)} />
+                                <Button size="sm" variant="danger" icon={Trash} label="Eliminar" onClick={() => setDeleteMode(mail)} />
                             </>
                         )}
                     />
-                    <ModalMessage mail={selectedMail} onClose={() => setSelectedMail(null)} />
-                </div>
-            </section>
-        </AppLayout>
+                    <Pagination currentPage={mails.current_page} lastPage={mails.last_page} />
+                </>
+            )}
+
+            <Modal
+                open={!!selected}
+                onClose={() => setSelected(null)}
+                title={selected?.name}
+                description={selected?.email}
+                size="lg"
+                footer={
+                    selected && (
+                        <>
+                            <Button variant="outline" label="Cerrar" icon={X} onClick={() => setSelected(null)} />
+                            <Button
+                                variant="danger"
+                                label="Eliminar mensaje"
+                                icon={Trash}
+                                onClick={() => {
+                                    const mail = selected;
+                                    setSelected(null);
+                                    setDeleteMode(mail);
+                                }}
+                            />
+                        </>
+                    )
+                }
+            >
+                {selected && (
+                    <div className="flex flex-col gap-4">
+                        <div className="grid gap-3 sm:grid-cols-2">
+                            <Field label="Teléfono" value={selected.phone || '—'} />
+                            <Field label="Recibido" value={formatDateTime(selected.created_at)} />
+                            <Field label="Servicio" value={selected.service || '—'} />
+                            <Field label="Zona" value={selected.servicearea || '—'} />
+                            <Field label="Dirección" value={selected.address || '—'} className="sm:col-span-2" />
+                        </div>
+                        <div>
+                            <p className="panel-label">Mensaje</p>
+                            <p className="text-foreground mt-2 text-sm leading-relaxed whitespace-pre-line dark:text-white/75">
+                                {selected.message || 'Sin mensaje.'}
+                            </p>
+                        </div>
+                    </div>
+                )}
+            </Modal>
+        </DashboardLayout>
     );
 }
 
-function ModalMessage({ mail, onClose }: { mail: MailT | null; onClose: () => void }) {
+function Field({ label, value, className = '' }: { label: string; value: string; className?: string }) {
     return (
-        <AnimatePresence>
-            {mail && (
-                <div className="fixed inset-0 z-50 flex cursor-pointer items-center justify-center bg-white/5 backdrop-blur-sm">
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        exit={{ opacity: 0 }}
-                        className="absolute inset-0 cursor-pointer bg-white/5 backdrop-blur-sm"
-                        onClick={onClose}
-                    />
-                    <motion.div
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: 20 }}
-                        className="bg-background text-foreground relative w-full max-w-md cursor-default rounded-lg p-6 shadow-lg"
-                    >
-                        <button
-                            className="absolute top-3 right-3 text-gray-400 hover:text-gray-600 dark:text-gray-500 dark:hover:text-gray-300"
-                            onClick={onClose}
-                            aria-label="Close"
-                        >
-                            <X />
-                        </button>
-                        <h2 className="mb-4 text-xl font-bold text-gray-800 dark:text-gray-100">Mail Details</h2>
-                        <div className="space-y-3">
-                            {Object.keys(mail)
-                                .filter((key) => !['id', 'created_at', 'updated_at', 'message'].includes(key))
-                                .map((key) => (
-                                    <div key={key}>
-                                        <span className="font-semibold dark:text-gray-200">{key}:</span>{' '}
-                                        <span className="dark:text-gray-300">{mail[key]}</span>
-                                    </div>
-                                ))}
-                            {mail.message && (
-                                <div>
-                                    <span className="font-semibold dark:text-gray-200">Message:</span>
-                                    <div className="mt-1 rounded border-l-4 border-l-gray-500 bg-black/3 p-2 whitespace-pre-line text-gray-800 dark:bg-white/3 dark:text-gray-100">
-                                        {mail.message}
-                                    </div>
-                                </div>
-                            )}
-                        </div>
-                        <div className="mt-6 flex justify-end">
-                            <Button onClick={onClose} label="Close" />
-                        </div>
-                    </motion.div>
-                </div>
-            )}
-        </AnimatePresence>
+        <div className={className}>
+            <p className="panel-label">{label}</p>
+            <p className="text-foreground mt-1 text-sm dark:text-white/75">{value}</p>
+        </div>
     );
 }

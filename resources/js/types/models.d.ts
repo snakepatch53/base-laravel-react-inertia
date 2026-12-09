@@ -3,7 +3,7 @@ export type InfosT = {
     label: string;
     type: string;
     field: string;
-    value: string;
+    value: string | File;
     formatted: string;
 };
 
@@ -55,11 +55,17 @@ export type SocialT = {
 export type MailT = {
     id: number;
     name: string;
+    first_name?: string;
+    last_name?: string;
     email: string;
     phone: string;
     address: string;
+    zip_code?: string;
     service: string;
+    servicearea: string;
     message: string;
+    marketing_consent?: boolean;
+    non_marketing_consent?: boolean;
 
     created_at: string;
     updated_at: string;
@@ -266,15 +272,27 @@ export type PostT = {
     title: string;
     slug: string;
     author: string;
-    content: string;
-    description: string;
-    tags: string;
+    content: string | null;
+    description: string | null;
+    tags: string | null;
     tags_list: string[];
     image_id: number;
-    image: ImageT;
+    image?: ImageT | null;
     date_str: string;
     created_at: string;
     updated_at: string;
+};
+
+export type UserT = {
+    id: number;
+    name: string;
+    email: string;
+    type: string;
+    email_verified_at: string | null;
+    created_at: string;
+    updated_at: string;
+    password?: string;
+    password_confirmation?: string;
 };
 
 export type ProjectT = {

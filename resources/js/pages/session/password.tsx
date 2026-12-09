@@ -1,128 +1,70 @@
-import InputError from '@/components/common/input-error';
-import AppLayout from '@/layouts/session/app-layout';
+import { Button } from '@/components/common/ui/button';
+import { FormActions, FormSection } from '@/components/common/ui/form-field';
+import { Input } from '@/components/common/ui/input';
 import SettingsLayout from '@/layouts/session/settings-layout';
-import { type BreadcrumbItem } from '@/types';
-import { Transition } from '@headlessui/react';
-import { Head, useForm } from '@inertiajs/react';
-import { FormEventHandler, useRef } from 'react';
-
-import HeadingSmall from '@/components/session/heading-small';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-
-const breadcrumbs: BreadcrumbItem[] = [
-    {
-        title: 'Password settings',
-        href: '/settings/password',
-    },
-];
+import { useForm } from '@inertiajs/react';
+import { KeyRound, Save } from 'lucide-react';
+import { toast } from 'react-toastify';
 
 export default function Password() {
-    const passwordInput = useRef<HTMLInputElement>(null);
-    const currentPasswordInput = useRef<HTMLInputElement>(null);
-
-    const { data, setData, errors, put, reset, processing, recentlySuccessful } = useForm({
+    const { data, setData, put, processing, errors, reset } = useForm({
         current_password: '',
         password: '',
         password_confirmation: '',
     });
 
-    const updatePassword: FormEventHandler = (e) => {
-        e.preventDefault();
-
+    const submit = (event: React.FormEvent) => {
+        event.preventDefault();
         put(route('auth.password.update'), {
             preserveScroll: true,
-            onSuccess: () => reset(),
-            onError: (errors) => {
-                if (errors.password) {
-                    reset('password', 'password_confirmation');
-                    passwordInput.current?.focus();
-                }
-
-                if (errors.current_password) {
-                    reset('current_password');
-                    currentPasswordInput.current?.focus();
-                }
+            onSuccess: () => {
+                reset();
+                toast.success('Contraseña actualizada.');
             },
+            onError: () => toast.error('Revisá la contraseña actual y la confirmación.'),
         });
     };
 
     return (
-        <AppLayout breadcrumbs={breadcrumbs}>
-            <Head title="Profile settings" />
-
-            <SettingsLayout>
-                <div className="space-y-6">
-                    <HeadingSmall title="Update password" description="Ensure your account is using a long, random password to stay secure" />
-
-                    <form onSubmit={updatePassword} className="space-y-6">
-                        <div className="grid gap-2">
-                            <Label htmlFor="current_password">Current password</Label>
-
-                            <Input
-                                id="current_password"
-                                ref={currentPasswordInput}
-                                value={data.current_password}
-                                onChange={(e) => setData('current_password', e.target.value)}
-                                type="password"
-                                className="mt-1 block w-full"
-                                autoComplete="current-password"
-                                placeholder="Current password"
-                            />
-
-                            <InputError message={errors.current_password} />
-                        </div>
-
-                        <div className="grid gap-2">
-                            <Label htmlFor="password">New password</Label>
-
-                            <Input
-                                id="password"
-                                ref={passwordInput}
-                                value={data.password}
-                                onChange={(e) => setData('password', e.target.value)}
-                                type="password"
-                                className="mt-1 block w-full"
-                                autoComplete="new-password"
-                                placeholder="New password"
-                            />
-
-                            <InputError message={errors.password} />
-                        </div>
-
-                        <div className="grid gap-2">
-                            <Label htmlFor="password_confirmation">Confirm password</Label>
-
-                            <Input
-                                id="password_confirmation"
-                                value={data.password_confirmation}
-                                onChange={(e) => setData('password_confirmation', e.target.value)}
-                                type="password"
-                                className="mt-1 block w-full"
-                                autoComplete="new-password"
-                                placeholder="Confirm password"
-                            />
-
-                            <InputError message={errors.password_confirmation} />
-                        </div>
-
-                        <div className="flex items-center gap-4">
-                            <Button disabled={processing}>Save password</Button>
-
-                            <Transition
-                                show={recentlySuccessful}
-                                enter="transition ease-in-out"
-                                enterFrom="opacity-0"
-                                leave="transition ease-in-out"
-                                leaveTo="opacity-0"
-                            >
-                                <p className="text-sm text-neutral-600">Saved</p>
-                            </Transition>
-                        </div>
-                    </form>
-                </div>
-            </SettingsLayout>
-        </AppLayout>
+        <SettingsLayout>
+            <form onSubmit={submit} noValidate>
+                <FormSection title="Contraseña" description="Usá una contraseña larga y distinta a la de otros servicios." icon={KeyRound}>
+                    <Input
+                        label="Contraseña actual"
+                        type="password"
+                        required
+                        value={data.current_password}
+                        error={errors.current_password}
+                        autoComplete="current-password"
+                        disabled={processing}
+                        onChange={(event) => setData('current_password', event.target.value)}
+                        className="lg:col-span-2"
+                    />
+                    <Input
+                        label="Nueva contraseña"
+                        type="password"
+                        required
+                        value={data.password}
+                        error={errors.password}
+                        autoComplete="new-password"
+                        disabled={processing}
+                        onChange={(event) => setData('password', event.target.value)}
+                    />
+                    <Input
+                        label="Confirmar contraseña"
+                        type="password"
+                        required
+                        value={data.password_confirmation}
+                        error={errors.password_confirmation}
+                        autoComplete="new-password"
+                        disabled={processing}
+                        onChange={(event) => setData('password_confirmation', event.target.value)}
+                    />
+                    <FormActions>
+                        <Button icon={Save} label="Guardar contraseña" type="submit" loading={processing} />
+                    </FormActions>
+                </FormSection>
+            </form>
+        </SettingsLayout>
     );
 }

@@ -1,96 +1,110 @@
-import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { useImageViewer } from '@/hooks/common/use-image-viewer';
 import { cn } from '@/lib/utils';
-import { DialogDescription, DialogTitle } from '@radix-ui/react-dialog';
-import { ChevronLeft, ChevronRight, Images, Maximize2, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Maximize2, X } from 'lucide-react';
+import { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { FacebookIcon, FacebookShareButton, TwitterShareButton, WhatsappIcon, WhatsappShareButton, XIcon } from 'react-share';
-import { LucideIcon } from '../common/lucide-icon';
 
 export default function ImageViewer() {
     const { images, selectedImage, closeImageViewer, handlePrevImage, handleNextImage, handleSelectImage } = useImageViewer();
+    const hasMultiple = Boolean(images && images.length > 1);
+
+    useEffect(() => {
+        if (!selectedImage) return;
+        const previous = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        const onKeyDown = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') closeImageViewer();
+            if (event.key === 'ArrowLeft' && hasMultiple) handlePrevImage();
+            if (event.key === 'ArrowRight' && hasMultiple) handleNextImage();
+        };
+        document.addEventListener('keydown', onKeyDown);
+        return () => {
+            document.body.style.overflow = previous;
+            document.removeEventListener('keydown', onKeyDown);
+        };
+    }, [selectedImage, hasMultiple, closeImageViewer, handlePrevImage, handleNextImage]);
+
     if (!selectedImage) return null;
 
-    return (
-        <Dialog open={!!selectedImage} onOpenChange={(open) => !open && closeImageViewer()}>
-            <DialogContent className="!h-[90vh] !w-[95vw] !max-w-6xl overflow-hidden border-gray-800 bg-black/95 p-0">
-                <DialogDescription className="hidden">Image Viewer Dialog</DialogDescription>
-                <DialogTitle className="hidden">Image Viewer</DialogTitle>
-                <div className="relative flex h-full w-full flex-col">
-                    <div className="absolute top-0 right-0 left-0 z-50 flex flex-col-reverse items-center justify-between gap-5 bg-gradient-to-b from-black/80 to-transparent p-4 sm:flex-row">
-                        <div className="flex items-center space-x-2 text-sm text-white">
-                            <LucideIcon icon={Images} className="size-4" />
-                            <span>{selectedImage.alt}</span>
-                        </div>
-                        <div className="flex space-x-2">
-                            <FacebookShareButton url={selectedImage.url} title={selectedImage.alt}>
-                                <FacebookIcon size={32} round />
-                            </FacebookShareButton>
-                            <TwitterShareButton url={selectedImage.url} title={selectedImage.alt}>
-                                <XIcon size={32} round />
-                            </TwitterShareButton>
-                            <WhatsappShareButton url={selectedImage.url} title={selectedImage.alt}>
-                                <WhatsappIcon size={32} round />
-                            </WhatsappShareButton>
-                            <button
-                                onClick={() => {
-                                    if (!document.fullscreenElement) document.documentElement.requestFullscreen();
-                                    else if (document.exitFullscreen) document.exitFullscreen();
-                                }}
-                                className="flex size-10 items-center justify-center rounded-full bg-black/50 text-white transition-colors duration-200 hover:bg-black/70"
-                            >
-                                <Maximize2 className="size-5" />
-                            </button>
-                            <button
-                                onClick={closeImageViewer}
-                                className="flex size-10 items-center justify-center rounded-full bg-black/50 text-white transition-colors duration-200 hover:bg-black/70"
-                            >
-                                <X className="size-5" />
-                            </button>
-                        </div>
-                    </div>
-                    <div className="flex flex-1 items-center justify-center p-8">
-                        <div className="relative h-full w-full">
-                            <img
-                                src={selectedImage.url}
-                                alt={`Project image ${selectedImage.id}`}
-                                className="absolute inset-0 h-full w-full object-contain"
-                            />
-                        </div>
-                    </div>
+    return createPortal(
+        <div className="fixed inset-0 z-[120] flex flex-col bg-black/95">
+            <div className="flex items-center justify-between gap-4 bg-gradient-to-b from-black/80 to-transparent p-4">
+                <p className="truncate text-sm text-white/70">{selectedImage.alt || selectedImage.name}</p>
+                <div className="flex shrink-0 items-center gap-2">
+                    <FacebookShareButton url={selectedImage.url} title={selectedImage.alt}>
+                        <FacebookIcon size={30} round />
+                    </FacebookShareButton>
+                    <TwitterShareButton url={selectedImage.url} title={selectedImage.alt}>
+                        <XIcon size={30} round />
+                    </TwitterShareButton>
+                    <WhatsappShareButton url={selectedImage.url} title={selectedImage.alt}>
+                        <WhatsappIcon size={30} round />
+                    </WhatsappShareButton>
                     <button
-                        onClick={handlePrevImage}
-                        className="absolute top-1/2 left-4 flex size-12 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-white transition-colors duration-200 hover:bg-black/70"
+                        type="button"
+                        aria-label="Pantalla completa"
+                        onClick={() => {
+                            if (!document.fullscreenElement) void document.documentElement.requestFullscreen();
+                            else if (document.exitFullscreen) void document.exitFullscreen();
+                        }}
+                        className="flex size-10 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
                     >
-                        <ChevronLeft className="size-6" />
+                        <Maximize2 className="size-5" />
                     </button>
                     <button
-                        onClick={handleNextImage}
-                        className="absolute top-1/2 right-4 flex size-12 -translate-y-1/2 items-center justify-center rounded-full bg-black/50 text-white transition-colors duration-200 hover:bg-black/70"
+                        type="button"
+                        aria-label="Cerrar visor"
+                        onClick={closeImageViewer}
+                        className="flex size-10 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
                     >
-                        <ChevronRight className="size-6" />
+                        <X className="size-5" />
                     </button>
-                    <div className="absolute right-0 bottom-0 left-0 z-50 bg-gradient-to-t from-black/80 to-transparent p-4">
-                        <div className="flex justify-center">
-                            <div className="scrollbar-hide scroll-style flex max-w-full space-x-2 overflow-x-auto px-4 py-2">
-                                {images?.map((img, idx) => (
-                                    <div
-                                        key={`thumb-${img.id}-${idx}`}
-                                        className={cn('size-16 flex-shrink-0 cursor-pointer overflow-hidden rounded-md border-2 transition-all', {
-                                            'border-brand scale-110': selectedImage.url === img.url,
-                                            'border-transparent opacity-60 hover:opacity-100': img.url !== selectedImage.url,
-                                        })}
-                                        onClick={() => handleSelectImage(img)}
-                                    >
-                                        <div className="relative h-full w-full">
-                                            <img src={img.url} alt={img.alt} className="h-full w-full object-cover" sizes="64px" />
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-                    </div>
                 </div>
-            </DialogContent>
-        </Dialog>
+            </div>
+
+            <div className="relative flex min-h-0 flex-1 items-center justify-center p-4 sm:p-8">
+                <img src={selectedImage.url} alt={selectedImage.alt || selectedImage.name} className="max-h-full max-w-full object-contain" />
+                {hasMultiple && (
+                    <>
+                        <button
+                            type="button"
+                            aria-label="Imagen anterior"
+                            onClick={handlePrevImage}
+                            className="absolute top-1/2 left-3 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
+                        >
+                            <ChevronLeft className="size-6" />
+                        </button>
+                        <button
+                            type="button"
+                            aria-label="Imagen siguiente"
+                            onClick={handleNextImage}
+                            className="absolute top-1/2 right-3 flex size-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
+                        >
+                            <ChevronRight className="size-6" />
+                        </button>
+                    </>
+                )}
+            </div>
+
+            {images && images.length > 1 && (
+                <div className="flex justify-center gap-2 overflow-x-auto bg-gradient-to-t from-black/80 to-transparent p-4">
+                    {images.map((image) => (
+                        <button
+                            key={image.id}
+                            type="button"
+                            onClick={() => handleSelectImage(image)}
+                            className={cn(
+                                'size-14 shrink-0 overflow-hidden rounded-sm border-2 transition-all',
+                                selectedImage.url === image.url ? 'border-brand-accent opacity-100' : 'border-transparent opacity-50 hover:opacity-90',
+                            )}
+                        >
+                            <img src={image.url} alt={image.alt || image.name} className="size-full object-cover" />
+                        </button>
+                    ))}
+                </div>
+            )}
+        </div>,
+        document.body,
     );
 }

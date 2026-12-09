@@ -3,49 +3,40 @@
 namespace App\Http\Controllers\Session;
 
 use App\Http\Controllers\Controller;
-
+use App\Http\Requests\Session\PostRequest;
 use App\Models\Image;
 use App\Models\Post;
-use Illuminate\Http\Request;
+use Inertia\Inertia;
+use Inertia\Response;
 
 class PostController extends Controller
 {
-    private $validations = [];
-    public function __construct()
+    public function index(): Response
     {
-        $this->validations = [
-            'title' => 'required|string|max:255',
-            'slug' => 'required|string|max:255|regex:/^[a-z0-9-]+$/|unique:posts,slug',
-            'author' => 'required|string|max:255',
-            'tags' => 'required|string',
-            'content' => 'string|nullable',
-            'image_id' => 'required|exists:images,id',
-        ];
-    }
-    public function index()
-    {
-        $images = Image::all();
-        $posts = Post::with(['image'])->latest()->get();
-        return inertia('session/posts', compact('images', 'posts'));
-    }
-    public function store(Request $request)
-    {
-        $request->validate($this->validations);
-        Post::create($request->all());
-        return back();
-    }
-    public function update(Request $request, Post $post)
-    {
-        $request->validate([
-            ...$this->validations,
-            'slug' => 'required|string|max:255|regex:/^[a-z0-9-]+$/|unique:posts,slug,' . $post->id
+        return Inertia::render('session/posts', [
+            'posts' => Post::with('image')->latest()->paginate(8)->withQueryString(),
+            'images' => Image::orderByDesc('id')->get(),
         ]);
-        $post->update($request->all());
-        return back();
     }
+
+    public function store(PostRequest $request)
+    {
+        Post::create($request->validated());
+
+        return back()->with('success', 'Publicación creada.');
+    }
+
+    public function update(PostRequest $request, Post $post)
+    {
+        $post->update($request->validated());
+
+        return back()->with('success', 'Publicación actualizada.');
+    }
+
     public function destroy(Post $post)
     {
         $post->delete();
-        return back();
+
+        return back()->with('success', 'Publicación eliminada.');
     }
 }

@@ -37,7 +37,7 @@ class ProfileController extends Controller
 
         $request->user()->save();
 
-        return to_route('auth.profile.edit');
+        return to_route('auth.profile.edit')->with('success', 'Perfil actualizado.');
     }
 
     /**

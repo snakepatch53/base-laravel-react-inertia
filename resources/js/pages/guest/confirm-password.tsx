@@ -1,60 +1,35 @@
-// Components
-import { Head, useForm } from '@inertiajs/react';
-import { LoaderCircle } from 'lucide-react';
-import { FormEventHandler } from 'react';
-
-import InputError from '@/components/common/input-error';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import SimpleLayout from '@/layouts/common/simple-layout';
+import { Button } from '@/components/common/ui/button';
+import { Input } from '@/components/common/ui/input';
+import AuthLayout from '@/layouts/guest/auth-layout';
+import { useForm } from '@inertiajs/react';
+import { LockKeyhole } from 'lucide-react';
 
 export default function ConfirmPassword() {
-    const { data, setData, post, processing, errors, reset } = useForm<Required<{ password: string }>>({
-        password: '',
-    });
+    const { data, setData, post, processing, errors, reset } = useForm({ password: '' });
 
-    const submit: FormEventHandler = (e) => {
-        e.preventDefault();
-
+    const submit = (event: React.FormEvent) => {
+        event.preventDefault();
         post(route('auth.password.confirm'), {
             onFinish: () => reset('password'),
         });
     };
 
     return (
-        <SimpleLayout
-            title="Confirm your password"
-            description="This is a secure area of the application. Please confirm your password before continuing."
-        >
-            <Head title="Confirm password" />
-
-            <form onSubmit={submit}>
-                <div className="space-y-6">
-                    <div className="grid gap-2">
-                        <Label htmlFor="password">Password</Label>
-                        <Input
-                            id="password"
-                            type="password"
-                            name="password"
-                            placeholder="Password"
-                            autoComplete="current-password"
-                            value={data.password}
-                            autoFocus
-                            onChange={(e) => setData('password', e.target.value)}
-                        />
-
-                        <InputError message={errors.password} />
-                    </div>
-
-                    <div className="flex items-center">
-                        <Button className="w-full" disabled={processing}>
-                            {processing && <LoaderCircle className="h-4 w-4 animate-spin" />}
-                            Confirm password
-                        </Button>
-                    </div>
-                </div>
+        <AuthLayout title="Confirmá tu contraseña" description="Es un área segura. Confirmá tu contraseña para continuar.">
+            <form onSubmit={submit} className="flex flex-col gap-2" noValidate>
+                <Input
+                    label="Contraseña"
+                    type="password"
+                    required
+                    autoFocus
+                    autoComplete="current-password"
+                    value={data.password}
+                    error={errors.password}
+                    disabled={processing}
+                    onChange={(event) => setData('password', event.target.value)}
+                />
+                <Button type="submit" icon={LockKeyhole} label="Confirmar" loading={processing} className="mt-2 w-full py-3" />
             </form>
-        </SimpleLayout>
+        </AuthLayout>
     );
 }

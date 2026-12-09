@@ -14,6 +14,14 @@ description: Requisitos, instalación, base de datos y primer arranque.
 - Node.js 24 y npm.
 - MySQL 8 (o MariaDB compatible).
 
+## Perfil de VS Code
+
+Si usás VS Code, podés importar el perfil del autor con las extensiones y ajustes que acompañan esta base:
+
+[Perfil de VS Code · snakepatch53](https://vscode.dev/profile/github/5fd5385802790a9da111fe7cdbabb234)
+
+Incluye configuración para Laravel, PHP, React, TypeScript, Inertia, Tailwind CSS y formato de código. Es opcional: el proyecto funciona con cualquier editor.
+
 ## Pasos
 
 ```bash
@@ -66,6 +74,8 @@ El seeder crea una cuenta de administración:
 | Correo           | Contraseña |
 | ---------------- | ---------- |
 | `admin@admin.com` | `admin`    |
+
+El panel está en `http://localhost:8000/login`. No hay registro público: las cuentas se crean desde el panel o con seeders.
 
 ## Comandos útiles
 

@@ -17,7 +17,8 @@ class MailController extends Controller
 {
     public function index()
     {
-        $mails = Mail::all();
+        $mails = Mail::latest()->paginate(10)->withQueryString();
+
         return inertia('session/mails', compact('mails'));
     }
     public function store(Request $request)
@@ -62,6 +63,7 @@ class MailController extends Controller
     public function destroy(Mail $mail)
     {
         $mail->delete();
-        return back();
+
+        return back()->with('success', 'Mensaje eliminado.');
     }
 }

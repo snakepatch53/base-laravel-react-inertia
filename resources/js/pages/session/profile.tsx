@@ -1,124 +1,59 @@
-import { type BreadcrumbItem, type SharedData } from '@/types';
-import { Transition } from '@headlessui/react';
-import { Link, useForm, usePage } from '@inertiajs/react';
-import { FormEventHandler } from 'react';
-
-import InputError from '@/components/common/input-error';
-import HeadingSmall from '@/components/session/heading-small';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Label } from '@/components/ui/label';
-import AppLayout from '@/layouts/session/app-layout';
+import { Button } from '@/components/common/ui/button';
+import { FormActions, FormSection } from '@/components/common/ui/form-field';
+import { Input } from '@/components/common/ui/input';
 import SettingsLayout from '@/layouts/session/settings-layout';
+import type { SharedData } from '@/types';
+import { useForm, usePage } from '@inertiajs/react';
+import { Save, UserRound } from 'lucide-react';
+import { toast } from 'react-toastify';
 
-const breadcrumbs: BreadcrumbItem[] = [
-    {
-        title: 'Profile settings',
-        href: '/settings/profile',
-    },
-];
-
-type ProfileForm = {
-    name: string;
-    email: string;
-};
-
-export default function Profile({ mustVerifyEmail, status }: { mustVerifyEmail: boolean; status?: string }) {
+export default function Profile({ mustVerifyEmail }: { mustVerifyEmail: boolean; status?: string }) {
     const { auth } = usePage<SharedData>().props;
+    const user = auth.user;
+    const { data, setData, patch, processing, errors } = useForm({ name: user.name, email: user.email });
 
-    const { data, setData, patch, errors, processing, recentlySuccessful } = useForm<Required<ProfileForm>>({
-        name: auth.user.name,
-        email: auth.user.email,
-    });
-
-    const submit: FormEventHandler = (e) => {
-        e.preventDefault();
-
+    const submit = (event: React.FormEvent) => {
+        event.preventDefault();
         patch(route('auth.profile.update'), {
             preserveScroll: true,
+            onSuccess: () => toast.success('Perfil actualizado.'),
+            onError: () => toast.error('Revisá los datos del perfil.'),
         });
     };
 
     return (
-        <AppLayout breadcrumbs={breadcrumbs} title="Profile settings">
-            <SettingsLayout>
-                <div className="space-y-6">
-                    <HeadingSmall title="Profile information" description="Update your name and email address" />
-
-                    <form onSubmit={submit} className="space-y-6">
-                        <div className="grid gap-2">
-                            <Label htmlFor="name">Name</Label>
-
-                            <Input
-                                id="name"
-                                className="mt-1 block w-full"
-                                value={data.name}
-                                onChange={(e) => setData('name', e.target.value)}
-                                required
-                                autoComplete="name"
-                                placeholder="Full name"
-                            />
-
-                            <InputError className="mt-2" message={errors.name} />
-                        </div>
-
-                        <div className="grid gap-2">
-                            <Label htmlFor="email">Email address</Label>
-
-                            <Input
-                                id="email"
-                                type="email"
-                                className="mt-1 block w-full"
-                                value={data.email}
-                                onChange={(e) => setData('email', e.target.value)}
-                                required
-                                autoComplete="username"
-                                placeholder="Email address"
-                            />
-
-                            <InputError className="mt-2" message={errors.email} />
-                        </div>
-
-                        {mustVerifyEmail && auth.user.email_verified_at === null && (
-                            <div>
-                                <p className="text-muted-foreground -mt-4 text-sm">
-                                    Your email address is unverified.{' '}
-                                    <Link
-                                        href={route('auth.verification.send')}
-                                        method="post"
-                                        as="button"
-                                        className="text-foreground underline decoration-neutral-300 underline-offset-4 transition-colors duration-300 ease-out hover:decoration-current! dark:decoration-neutral-500"
-                                    >
-                                        Click here to resend the verification email.
-                                    </Link>
-                                </p>
-
-                                {status === 'verification-link-sent' && (
-                                    <div className="mt-2 text-sm font-medium text-green-600">
-                                        A new verification link has been sent to your email address.
-                                    </div>
-                                )}
-                            </div>
-                        )}
-
-                        <div className="flex items-center gap-4">
-                            <Button disabled={processing}>Save</Button>
-
-                            <Transition
-                                show={recentlySuccessful}
-                                enter="transition ease-in-out"
-                                enterFrom="opacity-0"
-                                leave="transition ease-in-out"
-                                leaveTo="opacity-0"
-                            >
-                                <p className="text-sm text-neutral-600">Saved</p>
-                            </Transition>
-                        </div>
-                    </form>
-                </div>
-
-                {/* <DeleteUser /> */}
-            </SettingsLayout>
-        </AppLayout>
+        <SettingsLayout>
+            <form onSubmit={submit} noValidate>
+                <FormSection title="Perfil" description="Nombre y correo con los que accedés al panel." icon={UserRound}>
+                    <Input
+                        label="Nombre"
+                        required
+                        value={data.name}
+                        error={errors.name}
+                        autoComplete="name"
+                        disabled={processing}
+                        onChange={(event) => setData('name', event.target.value)}
+                    />
+                    <Input
+                        label="Correo"
+                        type="email"
+                        required
+                        value={data.email}
+                        error={errors.email}
+                        autoComplete="email"
+                        disabled={processing}
+                        onChange={(event) => setData('email', event.target.value)}
+                    />
+                    {mustVerifyEmail && !user.email_verified_at && (
+                        <p className="text-foreground-muted lg:col-span-2 text-sm dark:text-white/45">
+                            Tu correo todavía no está verificado. Podés volver a enviar la verificación desde la pantalla de acceso.
+                        </p>
+                    )}
+                    <FormActions>
+                        <Button icon={Save} label="Guardar cambios" type="submit" loading={processing} />
+                    </FormActions>
+                </FormSection>
+            </form>
+        </SettingsLayout>
     );
 }

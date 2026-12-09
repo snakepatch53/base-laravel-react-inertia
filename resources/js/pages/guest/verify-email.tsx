@@ -1,41 +1,39 @@
-// Components
-import { Head, useForm } from '@inertiajs/react';
-import { LoaderCircle } from 'lucide-react';
-import { FormEventHandler } from 'react';
-
-import TextLink from '@/components/session/text-link';
-import { Button } from '@/components/ui/button';
-import SimpleLayout from '@/layouts/common/simple-layout';
+import { Alert } from '@/components/common/ui/alert';
+import { Button } from '@/components/common/ui/button';
+import AuthLayout from '@/layouts/guest/auth-layout';
+import { Link, useForm } from '@inertiajs/react';
+import { LogOut, Mail } from 'lucide-react';
 
 export default function VerifyEmail({ status }: { status?: string }) {
     const { post, processing } = useForm({});
 
-    const submit: FormEventHandler = (e) => {
-        e.preventDefault();
-
+    const submit = (event: React.FormEvent) => {
+        event.preventDefault();
         post(route('auth.verification.send'));
     };
 
     return (
-        <SimpleLayout title="Verify email" description="Please verify your email address by clicking on the link we just emailed to you.">
-            <Head title="Email verification" />
-
+        <AuthLayout
+            title="Verificá tu correo"
+            description="Hacé clic en el enlace que te enviamos para confirmar tu dirección."
+        >
             {status === 'verification-link-sent' && (
-                <div className="mb-4 text-center text-sm font-medium text-green-600">
-                    A new verification link has been sent to the email address you provided during registration.
-                </div>
+                <Alert tone="success" className="mb-5">
+                    Te enviamos un enlace de verificación nuevo.
+                </Alert>
             )}
 
-            <form onSubmit={submit} className="space-y-6 text-center">
-                <Button disabled={processing} variant="secondary">
-                    {processing && <LoaderCircle className="h-4 w-4 animate-spin" />}
-                    Resend verification email
-                </Button>
-
-                <TextLink href={route('auth.logout')} method="post" className="mx-auto block text-sm">
-                    Log out
-                </TextLink>
+            <form onSubmit={submit} className="flex flex-col gap-3">
+                <Button type="submit" icon={Mail} label="Reenviar verificación" loading={processing} className="w-full py-3" />
+                <Link
+                    href={route('auth.logout')}
+                    method="post"
+                    as="button"
+                    className="text-foreground-muted hover:text-foreground inline-flex items-center justify-center gap-1.5 text-xs font-semibold transition-colors dark:text-white/45 dark:hover:text-white"
+                >
+                    <LogOut className="size-3.5" /> Cerrar sesión
+                </Link>
             </form>
-        </SimpleLayout>
+        </AuthLayout>
     );
 }

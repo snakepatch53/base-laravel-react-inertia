@@ -24,7 +24,7 @@ class AuthenticatedSessionController extends Controller
         $info['lbsupp_api_url'] = $info1['lbsupp_api_url'] ?? null;
         $info['lbsupp_api_key'] = $info1['lbsupp_api_key'] ?? null;
         return inertia('guest/login', [
-            'canResetPassword' => Route::has('password.request'),
+            'canResetPassword' => Route::has('guest.password.request'),
             'status' => $request->session()->get('status'),
             'info' => $info,
         ]);

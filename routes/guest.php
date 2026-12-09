@@ -5,7 +5,6 @@ use App\Http\Controllers\Guest\BlogController;
 use App\Http\Controllers\Guest\DocsController;
 use App\Http\Controllers\Guest\NewPasswordController;
 use App\Http\Controllers\Guest\PasswordResetLinkController;
-use App\Http\Controllers\Guest\RegisteredUserController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -24,8 +23,6 @@ Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
 
 // guest routes
 Route::middleware('guest')->name('guest.')->group(function () {
-    Route::get('register', [RegisteredUserController::class, 'create'])->name('register');
-    Route::post('register', [RegisteredUserController::class, 'store']);
     Route::get('login', [AuthenticatedSessionController::class, 'create'])->name('login');
     Route::post('login', [AuthenticatedSessionController::class, 'store']);
     Route::get('forgot-password', [PasswordResetLinkController::class, 'create'])->name('password.request');

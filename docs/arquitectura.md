@@ -26,12 +26,12 @@ La regla es: **primero el ámbito de acceso, después la capa**. Se aplica igual
 app/
 ├── Http/
 │   ├── Controllers/
-│   │   ├── Guest/          DocsController, BlogController
-│   │   ├── Session/        panel de administración
+│   │   ├── Guest/          DocsController, BlogController, auth pública
+│   │   ├── Session/        DashboardController, PostController, ImageController…
 │   │   └── Common/         controladores compartidos
 │   ├── Requests/           validación de formularios
 │   └── Middleware/         infraestructura
-├── Models/                 global: User, Post, Image, Info, Service…
+├── Models/                 global: User, Post, Image, Info, Mail…
 ├── Services/
 │   ├── Guest/              DocsService
 │   ├── Session/            lógica del panel
@@ -45,12 +45,13 @@ Las rutas viven en `routes/guest.php`, `routes/session.php` y `routes/common.php
 
 ```
 resources/js/
-├── pages/guest/            home, docs, blog
-├── pages/session/          panel
-├── layouts/guest/          site-layout, docs-layout
+├── pages/guest/            home, docs, blog y acceso
+├── pages/session/          panel: inicio, blog, imágenes, información…
+├── layouts/guest/          site-layout, docs-layout, auth-layout
+├── layouts/session/        dashboard-layout, settings-layout
 ├── components/guest/       header, footer, blog-card, markdown
-├── components/common/      primitivos compartidos
-├── components/ui/          shadcn (legado, en retirada)
+├── components/common/ui/   primitivos del panel (Button, Input, Table…)
+├── components/session/     shell, formularios y galería del panel
 ├── hooks/                  common y session
 ├── lib/                    utilidades puras
 └── types/                  tipos compartidos
@@ -70,7 +71,9 @@ resources/js/
 
 El sitio de docs no duplica contenido: `Services/Guest/DocsService` lee `docs/*.md`, ordena por frontmatter y extrae los títulos para el índice lateral. El controlador solo pasa esos datos a Inertia.
 
-El blog usa el modelo `Post` y demuestra el flujo de contenido administrable. El panel de administración se reestructura en una etapa aparte.
+El blog usa el modelo `Post` y demuestra el flujo de contenido administrable. El panel reutiliza ese modelo para listar, crear, editar y eliminar publicaciones, y suma imágenes, información del sitio, mensajes y usuarios. Los componentes visuales del panel están en `components/common/ui` y `components/session`; no hay librería externa de UI.
+
+La guía del panel está en [Panel](/docs/panel).
 
 ## Reglas de oro
 

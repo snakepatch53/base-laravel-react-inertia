@@ -52,7 +52,7 @@ Post::create([
 
 ## Administración
 
-El blog está pensado para administrarse desde el panel (`session`): listar, crear, editar y eliminar posts. Esa pantalla se reestructura en la etapa del dashboard, sin shadcn.
+El blog se administra desde el panel (`session`) en `/auth/posts`: listar, crear, editar y eliminar publicaciones. Incluye slug automático, etiquetas, portada desde la galería y editor markdown. El patrón está explicado en [Panel](/docs/panel).
 
 ## Reglas
 
