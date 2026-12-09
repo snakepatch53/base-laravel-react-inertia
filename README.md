@@ -6,8 +6,8 @@ La documentación del proyecto vive en [`docs/`](docs/) y el sitio la lee direct
 
 ## Stack
 
-- Laravel 12 · PHP 8.3
-- Inertia 2
+- Laravel 13 · PHP 8.3
+- Inertia 3
 - React 19 · TypeScript
 - Tailwind CSS 4
 - MySQL 8

@@ -22,7 +22,7 @@ class PostSeeder extends Seeder
                 'content' => <<<'MD'
 ## Una base lista para empezar
 
-Esta base combina Laravel 12, Inertia 2, React 19, TypeScript y Tailwind CSS 4. Incluye autenticación, un sitio de documentación, un blog de ejemplo y seeders para arrancar con datos.
+Esta base combina Laravel 13, Inertia 3, React 19, TypeScript y Tailwind CSS 4. Incluye autenticación, un sitio de documentación, un blog de ejemplo y seeders para arrancar con datos.
 
 ### Primer paso
 

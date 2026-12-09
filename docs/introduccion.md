@@ -7,7 +7,7 @@ description: Qué es esta base, qué stack usa y cómo está organizada.
 
 # Introducción
 
-Esta base es un proyecto de ejemplo para la carrera de **Desarrollo de Software** del Instituto Superior Tecnológico Sucúa. Combina Laravel 12, Inertia 2, React 19, TypeScript y Tailwind CSS 4, con una estructura pensada para que puedas empezar a construir sin decisiones de arquitectura pendientes.
+Esta base es un proyecto de ejemplo para la carrera de **Desarrollo de Software** del Instituto Superior Tecnológico Sucúa. Combina Laravel 13, Inertia 3, React 19, TypeScript y Tailwind CSS 4, con una estructura pensada para que puedas empezar a construir sin decisiones de arquitectura pendientes.
 
 ## Qué incluye
 
@@ -21,8 +21,8 @@ Esta base es un proyecto de ejemplo para la carrera de **Desarrollo de Software*
 
 | Capa           | Tecnología                          |
 | -------------- | ----------------------------------- |
-| Backend        | Laravel 12 · PHP 8.3                |
-| Puente         | Inertia 2                           |
+| Backend        | Laravel 13 · PHP 8.3                |
+| Puente         | Inertia 3                           |
 | Frontend       | React 19 · TypeScript               |
 | Estilos        | Tailwind CSS 4                      |
 | Build          | Vite 6 · Ziggy                      |

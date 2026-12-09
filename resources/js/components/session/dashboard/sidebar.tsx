@@ -127,6 +127,7 @@ function SidebarItem({ item, collapsed }: { item: Item; collapsed: boolean }) {
                     ? 'before:bg-brand-accent bg-white/10 text-white before:absolute before:inset-y-1 before:left-0 before:w-0.5'
                     : 'text-white/70 hover:bg-white/8 hover:text-white',
             )}
+            viewTransition
         >
             <item.icon className={cn('size-4 shrink-0', active ? 'text-brand-secondary' : 'text-white/60 group-hover:text-white')} />
             {!collapsed && <span className="truncate">{item.label}</span>}

@@ -12,7 +12,7 @@ interface HomeProps {
     posts: BlogPost[];
 }
 
-const stack = ['Laravel 12', 'Inertia 2', 'React 19', 'Tailwind 4', 'TypeScript', 'MySQL'];
+const stack = ['Laravel 13', 'Inertia 3', 'React 19', 'Tailwind 4', 'TypeScript', 'MySQL'];
 
 export default function Home({ info, groups, posts }: HomeProps) {
     return (
