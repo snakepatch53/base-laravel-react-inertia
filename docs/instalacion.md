@@ -11,14 +11,25 @@ description: Requisitos, instalación, base de datos y primer arranque.
 
 - PHP 8.3 con las extensiones habituales de Laravel.
 - Composer 2.
-- Node.js 24 y npm.
+- Node.js 24 y pnpm 12.
 - MySQL 8 (o MariaDB compatible).
+
+## Gestor de paquetes
+
+Este proyecto usa **pnpm**. No uses npm ni yarn: el hook `preinstall` bloquea la instalación.
+
+```bash
+corepack enable
+pnpm install
+```
+
+Si no tenés corepack, instalá pnpm con `npm install -g pnpm@12.18.0`.
 
 ## Perfil de VS Code
 
-Si usás VS Code, podés importar el perfil del autor con las extensiones y ajustes que acompañan esta base:
+Si usás VS Code, podés importar un perfil recomendado con las extensiones y ajustes que acompañan esta base:
 
-[Perfil de VS Code · snakepatch53](https://vscode.dev/profile/github/5fd5385802790a9da111fe7cdbabb234)
+[Perfil de VS Code recomendado](https://vscode.dev/profile/github/b933538210c240dda70e99695041f930)
 
 Incluye configuración para Laravel, PHP, React, TypeScript, Inertia, Tailwind CSS y formato de código. Es opcional: el proyecto funciona con cualquier editor.
 
@@ -29,7 +40,8 @@ git clone <tu-repositorio> mi-proyecto
 cd mi-proyecto
 
 composer install
-npm install
+corepack enable
+pnpm install
 
 cp .env.example .env
 php artisan key:generate
@@ -62,7 +74,7 @@ Ese comando levanta el servidor de Laravel, la cola, Vite y Ziggy. Si preferís 
 
 ```bash
 php artisan serve
-npm run dev
+pnpm dev
 ```
 
 El sitio queda en `http://localhost:8000`.
@@ -80,10 +92,10 @@ El panel está en `http://localhost:8000/login`. No hay registro público: las c
 ## Comandos útiles
 
 ```bash
-npm run types        # TypeScript
-npm run lint         # ESLint
-npm run format       # Prettier
-npm run build        # build de producción
+pnpm types        # TypeScript
+pnpm lint         # ESLint
+pnpm format       # Prettier
+pnpm build        # build de producción
 composer test        # PHPUnit
 php artisan test     # PHPUnit (alternativa)
 ```
@@ -91,5 +103,5 @@ php artisan test     # PHPUnit (alternativa)
 ## Problemas frecuentes
 
 - **No carga la base:** revisá `DB_DATABASE` y que MySQL esté corriendo.
-- **Cambios que no aparecen:** Vite debe estar activo (`npm run dev`) o haber corrido `npm run build`.
+- **Cambios que no aparecen:** Vite debe estar activo (`pnpm dev`) o haber corrido `pnpm build`.
 - **Rutas nuevas sin tipos:** regenerá Ziggy con `php artisan ziggy:generate --types`.

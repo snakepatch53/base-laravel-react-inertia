@@ -106,7 +106,7 @@ Con la rama y los secretos configurados, hacé push a la rama de deploy. GitHub 
 
 1. Copiar `.env.example` a `.env` y agregar la configuración del servidor.
 2. Instalar las dependencias de Composer y Node.
-3. Generar la `APP_KEY` y compilar los assets con `npm run build`.
+3. Generar la `APP_KEY` y compilar los assets con `pnpm build`.
 4. Subir el proyecto por FTP a `SERVER_DIR`.
 
 El `.htaccess` de la raíz se encarga de redirigir todo a `public/`, así que no hace falta configurar un document root distinto.

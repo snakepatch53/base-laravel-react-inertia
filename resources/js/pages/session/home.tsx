@@ -108,7 +108,7 @@ export default function Dashboard({
                             }
                         />
                     }
-                    actions={(post) => (
+                    actions={() => (
                         <Button
                             as={Link}
                             href={route('auth.posts.index')}
@@ -166,7 +166,7 @@ export default function Dashboard({
                         actions={<Button as={Link} href={route('auth.leads.index')} variant="ghost" size="sm" icon={ArrowUpRight} label="Ver bandeja" />}
                     />
                 }
-                actions={(lead) => (
+                actions={() => (
                     <Button as={Link} href={route('auth.leads.index')} size="sm" variant="outline" icon={ArrowUpRight} label="Ver" />
                 )}
             />

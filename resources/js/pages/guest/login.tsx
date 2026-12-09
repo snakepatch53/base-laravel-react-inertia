@@ -34,6 +34,22 @@ export default function Login({ status, canResetPassword }: { status?: string; c
                 </Alert>
             )}
 
+            <div className="border-border-soft bg-background-alt/60 dark:border-border-dark dark:bg-white/5 mb-5 rounded-xl border p-3">
+                <p className="panel-label">Acceso de prueba</p>
+                <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-2 text-sm">
+                    <code className="panel-value text-foreground dark:text-white/85">admin@admin.com</code>
+                    <span className="text-foreground-muted dark:text-white/35">/</span>
+                    <code className="panel-value text-foreground dark:text-white/85">admin</code>
+                    <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        label="Usar credenciales"
+                        onClick={() => setData({ email: 'admin@admin.com', password: 'admin' })}
+                    />
+                </div>
+            </div>
+
             <form onSubmit={submit} className="flex flex-col gap-2" noValidate>
                 <InputText
                     label="Correo"

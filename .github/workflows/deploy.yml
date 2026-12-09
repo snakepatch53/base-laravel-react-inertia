@@ -2,10 +2,11 @@ name: Build and Deploy
 on:
   push:
     branches:
-      - main-pending # cuando ya se vaya a usar se coloca el nombre de la rama principal, por ejemplo main o master
+      - main # cambiá por la rama que uses para desplegar
 env:
-  APP_DOMAIN: 'toproofingsolutions.com'
-  SERVER_DIR: '/domains/toproofingsolutions.com/public_html'
+  # Valores de ejemplo. Reemplazalos por el dominio y el directorio reales.
+  APP_DOMAIN: 'example.com'
+  SERVER_DIR: '/domains/example.com/public_html'
 
 concurrency:
   group: deploy
@@ -22,14 +23,13 @@ jobs:
       - name: Configurar variables de entorno
         run: |
           cp .env.example .env
+          sed -i 's/^APP_ENV=.*/APP_ENV=production/' .env
+          sed -i 's/^APP_DEBUG=.*/APP_DEBUG=false/' .env
+          sed -i "s|^APP_URL=.*|APP_URL=https://${{ env.APP_DOMAIN }}|" .env
           echo -e "\n" >> .env
-          echo "APP_URL=${{env.APP_DOMAIN}}" >> .env
           echo "DB_DATABASE=${{secrets.DB_NAME}}" >> .env
           echo "DB_USERNAME=${{secrets.DB_USER}}" >> .env
           echo "DB_PASSWORD='${{secrets.DB_PASS}}'" >> .env
-          echo "GHL_FORM_ENABLED=false" >> .env
-          echo "GHL_CHAT_ENABLED=true" >> .env
-          echo "GHL_REVIEWS_ENABLED=true" >> .env
 
       - name: Setup Composer
         uses: shivammathur/setup-php@v2
@@ -38,10 +38,17 @@ jobs:
           tools: composer:v2
           coverage: xdebug
 
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.18.0
+          run_install: false
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '22.x'
+          node-version: '24.x'
+          cache: 'pnpm'
 
       - name: Cache Composer
         uses: actions/cache@v3
@@ -57,19 +64,11 @@ jobs:
       - name: Generate Application Key
         run: php artisan key:generate
 
-      - name: Cache NPM
-        uses: actions/cache@v3
-        with:
-          path: ~/.npm
-          key: ${{ runner.os }}-npm-${{ hashFiles('**/package-lock.json') }}
-          restore-keys: |
-            ${{ runner.os }}-npm-
-
       - name: Install Node Dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       - name: Build Assets
-        run: npm run build
+        run: pnpm build
 
       - name: 📂 Sync files
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5

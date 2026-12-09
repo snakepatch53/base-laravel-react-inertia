@@ -1,7 +1,13 @@
 {
     "private": true,
     "type": "module",
+    "packageManager": "pnpm@12.18.0",
+    "engines": {
+        "node": "^24.3.0",
+        "pnpm": "^12.18.0"
+    },
     "scripts": {
+        "preinstall": "node ./scripts/check-package-manager.js",
         "build": "vite build",
         "build:ssr": "vite build && vite build --ssr",
         "dev": "vite",
@@ -34,6 +40,7 @@
         "@fortawesome/free-brands-svg-icons": "^6.7.2",
         "@fortawesome/free-solid-svg-icons": "^6.7.2",
         "@fortawesome/react-fontawesome": "^0.2.2",
+        "@inertiajs/core": "^2.3.29",
         "@inertiajs/react": "^2.2.15",
         "@monaco-editor/react": "^4.7.0",
         "@tailwindcss/typography": "^0.5.19",

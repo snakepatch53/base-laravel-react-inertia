@@ -54,12 +54,12 @@
         ],
         "dev": [
             "Composer\\Config::disableProcessTimeout",
-            "npx concurrently -c \"#93c5fd,#c4b5fd,#fdba74,#fbbf24\" \"php artisan serve --no-reload\" \"php artisan queue:listen --tries=1\" \"npm run dev\" \"npm run ziggy:watch\" --names='server,queue,vite,ziggy'"
+            "pnpm exec concurrently -c \"#93c5fd,#c4b5fd,#fdba74,#fbbf24\" \"php artisan serve --no-reload\" \"php artisan queue:listen --tries=1\" \"pnpm dev\" \"pnpm ziggy:watch\" --names='server,queue,vite,ziggy'"
         ],
         "dev:ssr": [
-            "npm run build:ssr",
+            "pnpm build:ssr",
             "Composer\\Config::disableProcessTimeout",
-            "npx concurrently -c \"#93c5fd,#c4b5fd,#fb7185,#fdba74\" \"php artisan serve\" \"php artisan queue:listen --tries=1\" \"php artisan pail --timeout=0\" \"php artisan inertia:start-ssr\" --names=server,queue,logs,ssr"
+            "pnpm exec concurrently -c \"#93c5fd,#c4b5fd,#fb7185,#fdba74\" \"php artisan serve\" \"php artisan queue:listen --tries=1\" \"php artisan pail --timeout=0\" \"php artisan inertia:start-ssr\" --names=server,queue,logs,ssr"
         ],
         "test": [
             "@php artisan config:clear --ansi",
@@ -67,7 +67,7 @@
         ],
         "lan": [
             "Composer\\Config::disableProcessTimeout",
-            "npx concurrently -c \"#93c5fd,#c4b5fd,#fdba74\" \"php artisan serve --host=0.0.0.0 --port=8000\" \"php artisan queue:listen --tries=1\" \"npm run lan\" \"npm run ziggy:watch\" --names='server,queue,vite,ziggy'"
+            "pnpm exec concurrently -c \"#93c5fd,#c4b5fd,#fdba74\" \"php artisan serve --host=0.0.0.0 --port=8000\" \"php artisan queue:listen --tries=1\" \"pnpm lan\" \"pnpm ziggy:watch\" --names='server,queue,vite,ziggy'"
         ],
         "web": [
             "open-cli http://localhost:8000 -- chrome --incognito"
