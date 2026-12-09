@@ -43,7 +43,8 @@
     {{-- fonts web | end --}}
 
     @isset($info['favicon'])
-        <link rel="icon" href="{{ $info['favicon'] }}" type="image/webp" media="(prefers-color-scheme: light)">
+        <link rel="icon" href="{{ $info['favicon'] }}?v=2" type="image/webp">
+        <link rel="shortcut icon" href="/favicon.ico?v=2" type="image/x-icon">
     @endisset
 
     @routes
