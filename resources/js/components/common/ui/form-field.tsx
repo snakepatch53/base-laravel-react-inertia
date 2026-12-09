@@ -9,6 +9,7 @@ export function FormField({
     hint,
     required = false,
     disabled = false,
+    action,
     className = '',
     children,
 }: {
@@ -18,16 +19,22 @@ export function FormField({
     hint?: string;
     required?: boolean;
     disabled?: boolean;
+    action?: ReactNode;
     className?: string;
     children: ReactNode;
 }) {
     return (
         <div className={cn('flex min-w-0 flex-col gap-1.5', disabled && 'opacity-55', className)}>
-            {label && (
-                <label htmlFor={htmlFor} className="panel-label flex items-center gap-1 pl-0.5">
-                    {required && <span className="text-brand-accent">*</span>}
-                    {label}
-                </label>
+            {(label || action) && (
+                <div className="flex min-h-5 items-center justify-between gap-2">
+                    {label && (
+                        <label htmlFor={htmlFor} className="panel-label flex items-center gap-1 pl-0.5">
+                            {required && <span className="text-brand-accent">*</span>}
+                            {label}
+                        </label>
+                    )}
+                    {action}
+                </div>
             )}
             {children}
             {hint && !error && <p className="text-foreground-muted text-[0.6875rem] leading-relaxed dark:text-white/40">{hint}</p>}

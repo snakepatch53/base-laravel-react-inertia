@@ -9,7 +9,9 @@ export type ImageItem = {
 export type InstituteInfo = {
     name: string;
     logo: string;
+    logo_dark: string;
     favicon: string;
+    favicon_dark: string;
     phone?: string;
     email?: string;
     address?: string;

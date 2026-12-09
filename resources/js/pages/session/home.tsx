@@ -4,14 +4,14 @@ import { DataTable, type DataTableColumn } from '@/components/common/ui/table';
 import { StatCard } from '@/components/session/dashboard/stat-card';
 import DashboardLayout from '@/layouts/session/dashboard-layout';
 import { formatDate, formatNumber } from '@/lib/format';
-import type { DocGroup, MailT, PostT } from '@/types';
+import type { DocGroup, LeadT, PostT } from '@/types';
 import { Link } from '@inertiajs/react';
-import { ArrowUpRight, FileText, Images, LayoutDashboard, Mails, Plus, Users } from 'lucide-react';
+import { ArrowUpRight, Contact, FileText, Images, LayoutDashboard, Plus, Users } from 'lucide-react';
 
 type Stats = {
     posts: number;
     images: number;
-    mails: number;
+    leads: number;
     users: number;
     docs: number;
 };
@@ -19,12 +19,12 @@ type Stats = {
 export default function Dashboard({
     stats,
     recentPosts,
-    recentMails,
+    recentLeads,
     groups,
 }: {
     stats: Stats;
     recentPosts: PostT[];
-    recentMails: MailT[];
+    recentLeads: LeadT[];
     groups: DocGroup[];
 }) {
     const postColumns: DataTableColumn<PostT>[] = [
@@ -57,19 +57,19 @@ export default function Dashboard({
         },
     ];
 
-    const mailColumns: DataTableColumn<MailT>[] = [
+    const leadColumns: DataTableColumn<LeadT>[] = [
         {
             key: 'name',
-            header: 'Mensaje',
-            cell: (mail) => (
+            header: 'Lead',
+            cell: (lead) => (
                 <div className="min-w-0">
-                    <p className="truncate font-medium">{mail.name}</p>
-                    <p className="text-foreground-muted truncate text-xs dark:text-white/40">{mail.email}</p>
+                    <p className="truncate font-medium">{lead.name}</p>
+                    <p className="text-foreground-muted truncate text-xs dark:text-white/40">{lead.content?.name || lead.content?.email || 'Sin datos'}</p>
                 </div>
             ),
         },
-        { key: 'subject', header: 'Motivo', cell: (mail) => mail.service || 'Consulta' },
-        { key: 'date', header: 'Fecha', cell: (mail) => <span className="panel-value text-xs">{formatDate(mail.created_at)}</span> },
+        { key: 'subject', header: 'Motivo', cell: (lead) => lead.content?.service || 'Consulta' },
+        { key: 'date', header: 'Fecha', cell: (lead) => <span className="panel-value text-xs">{formatDate(lead.created_at)}</span> },
     ];
 
     return (
@@ -88,7 +88,7 @@ export default function Dashboard({
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
                 <StatCard label="Publicaciones" value={formatNumber(stats.posts)} hint="Entradas del blog" icon={FileText} />
                 <StatCard label="Imágenes" value={formatNumber(stats.images)} hint="Galería del sitio" icon={Images} />
-                <StatCard label="Mensajes" value={formatNumber(stats.mails)} hint="Contactos recibidos" icon={Mails} />
+                <StatCard label="Leads" value={formatNumber(stats.leads)} hint="Contactos recibidos" icon={Contact} />
                 <StatCard label="Usuarios" value={formatNumber(stats.users)} hint="Cuentas del panel" icon={Users} />
                 <StatCard label="Guías" value={formatNumber(stats.docs)} hint="Archivos en docs/*.md" icon={FileText} />
             </div>
@@ -155,19 +155,19 @@ export default function Dashboard({
             </div>
 
             <DataTable
-                columns={mailColumns}
-                data={recentMails}
-                getRowKey={(mail) => mail.id}
-                emptyLabel="Todavía no hay mensajes."
+                columns={leadColumns}
+                data={recentLeads}
+                getRowKey={(lead) => lead.id}
+                emptyLabel="Todavía no hay leads."
                 header={
                     <SectionHeader
-                        title="Últimos mensajes"
-                        description="Consultas recibidas desde el sitio."
-                        actions={<Button as={Link} href={route('auth.mails.index')} variant="ghost" size="sm" icon={ArrowUpRight} label="Ver bandeja" />}
+                        title="Últimos leads"
+                        description="Contactos recibidos desde el sitio."
+                        actions={<Button as={Link} href={route('auth.leads.index')} variant="ghost" size="sm" icon={ArrowUpRight} label="Ver bandeja" />}
                     />
                 }
-                actions={(mail) => (
-                    <Button as={Link} href={route('auth.mails.index')} size="sm" variant="outline" icon={ArrowUpRight} label="Ver" />
+                actions={(lead) => (
+                    <Button as={Link} href={route('auth.leads.index')} size="sm" variant="outline" icon={ArrowUpRight} label="Ver" />
                 )}
             />
         </DashboardLayout>

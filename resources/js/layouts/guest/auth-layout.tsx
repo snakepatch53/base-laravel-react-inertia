@@ -1,6 +1,6 @@
 import { LeafMark } from '@/components/guest/ist/leaf-mark';
 import { ThemeToggle } from '@/components/common/ui/theme-toggle';
-import type { SharedData } from '@/types';
+import type { InstituteInfo, SharedData } from '@/types';
 import { Head, Link, usePage } from '@inertiajs/react';
 import { ArrowLeft } from 'lucide-react';
 
@@ -13,18 +13,16 @@ export default function AuthLayout({
     description?: string;
     children: React.ReactNode;
 }) {
-    const { info } = usePage<SharedData>().props;
+    const { info } = usePage<SharedData & { info: InstituteInfo }>().props;
 
     return (
         <div className="bg-background text-foreground dark:bg-background-dark dark:text-foreground-dark grid min-h-svh lg:grid-cols-[1.05fr_0.95fr]">
             <Head title={`${title} · ${info?.name ?? 'IST Sucúa'}`} />
-            <aside className="bg-brand relative hidden flex-col justify-between overflow-hidden p-8 text-white lg:flex xl:p-12">
+            <aside className="bg-sidebar relative hidden flex-col justify-between overflow-hidden p-8 text-white lg:flex xl:p-12">
                 <LeafMark className="pointer-events-none absolute -right-28 -bottom-24 h-[34rem] w-[34rem] text-white/5" />
                 <div className="relative z-10">
                     <Link href={route('home')} className="inline-flex items-center gap-3">
-                        <span className="flex size-11 items-center justify-center bg-white p-2">
-                            <img src={info?.logo || '/statics/logo-white.webp'} alt={info?.name || 'IST Sucúa'} className="size-full object-contain" />
-                        </span>
+                        <img src={info.favicon_dark} alt={info.name} className="h-10 w-10 shrink-0 object-contain" />
                         <span className="text-sm leading-tight font-semibold text-white/80">
                             {info?.name || 'Instituto Superior Tecnológico Sucúa'}
                         </span>
@@ -35,7 +33,7 @@ export default function AuthLayout({
                         La base, también se administra.
                     </h1>
                     <p className="mt-5 max-w-md text-sm leading-relaxed text-white/60">
-                        Entrá al panel para gestionar el blog, la galería, los mensajes y la información del sitio.
+                        Entrá al panel para gestionar el blog, la galería, los leads y la información del sitio.
                     </p>
                 </div>
 

@@ -7,6 +7,7 @@ type FieldProps = {
     label?: string;
     error?: string;
     hint?: string;
+    action?: React.ReactNode;
     className?: string;
     classInput?: string;
 };
@@ -18,6 +19,7 @@ export function Input({
     label,
     error,
     hint,
+    action,
     className = '',
     classInput = '',
     id,
@@ -32,7 +34,16 @@ export function Input({
     const isPassword = type === 'password';
 
     return (
-        <FormField label={label} htmlFor={inputId} error={error} hint={hint} required={required} disabled={disabled} className={className}>
+        <FormField
+            label={label}
+            htmlFor={inputId}
+            error={error}
+            hint={hint}
+            required={required}
+            disabled={disabled}
+            action={action}
+            className={className}
+        >
             <div className="relative">
                 <input
                     id={inputId}
@@ -61,6 +72,7 @@ export function Textarea({
     label,
     error,
     hint,
+    action,
     className = '',
     classInput = '',
     id,
@@ -72,7 +84,16 @@ export function Textarea({
     const inputId = id || generatedId;
 
     return (
-        <FormField label={label} htmlFor={inputId} error={error} hint={hint} required={required} disabled={disabled} className={className}>
+        <FormField
+            label={label}
+            htmlFor={inputId}
+            error={error}
+            hint={hint}
+            required={required}
+            disabled={disabled}
+            action={action}
+            className={className}
+        >
             <textarea
                 id={inputId}
                 required={required}

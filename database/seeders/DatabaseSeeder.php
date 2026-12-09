@@ -12,10 +12,7 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,
             InfoSeeder::class,
             ImageSeeder::class,
-            ServiceSeeder::class,
             PostSeeder::class,
-            SocialSeeder::class,
-            ScheduleSeeder::class,
             StorageSeeder::class,
         ]);
     }

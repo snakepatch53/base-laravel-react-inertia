@@ -13,11 +13,11 @@ El panel es el ejemplo de superficie **session** de la base. Se entra desde `/lo
 
 | Ruta | Qué hace |
 | --- | --- |
-| `/auth` | Métricas, últimas publicaciones, últimos mensajes y accesos rápidos. |
+| `/auth` | Métricas, últimas publicaciones, últimos leads y accesos rápidos. |
 | `/auth/posts` | CRUD del blog con portada, slug, tags y editor markdown. |
 | `/auth/images` | Galería con carga múltiple, texto alternativo y visor. |
 | `/auth/infos` | Información del sitio agrupada por identidad, contacto e integraciones. |
-| `/auth/mails` | Bandeja de mensajes con detalle y eliminación. |
+| `/auth/leads` | Bandeja de leads con detalle y eliminación. |
 | `/auth/users` | CRUD de usuarios del panel. |
 | `/auth/components` | Biblioteca visual de componentes. |
 | `/settings/profile` | Perfil del usuario. |

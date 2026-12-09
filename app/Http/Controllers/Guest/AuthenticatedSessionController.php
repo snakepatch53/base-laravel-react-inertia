@@ -19,10 +19,8 @@ class AuthenticatedSessionController extends Controller
      */
     public function create(Request $request): Response
     {
-        [, $info1] = InfoFormatService::format(null, true);
-        [, $info] = InfoFormatService::format(null);
-        $info['lbsupp_api_url'] = $info1['lbsupp_api_url'] ?? null;
-        $info['lbsupp_api_key'] = $info1['lbsupp_api_key'] ?? null;
+        [, $info] = InfoFormatService::format();
+
         return inertia('guest/login', [
             'canResetPassword' => Route::has('guest.password.request'),
             'status' => $request->session()->get('status'),

@@ -12,7 +12,7 @@ export function SiteFooter({ info }: { info: InstituteInfo }) {
             <div className="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
                 <div className="grid gap-10 lg:grid-cols-[1.4fr_.8fr_.8fr]">
                     <div>
-                        <img src="/statics/logo-white.webp" alt={info.name} className="h-16 w-16 object-contain" />
+                        <img src={info.logo_dark} alt={info.name} className="h-16 w-16 object-contain" />
                         <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/75">
                             Documentación de la base Laravel + React + Inertia del Instituto Superior Tecnológico Sucúa.
                         </p>

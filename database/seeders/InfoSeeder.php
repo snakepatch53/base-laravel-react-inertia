@@ -2,6 +2,8 @@
 
 namespace Database\Seeders;
 
+use App\Enums\InfoAccessEnum;
+use App\Enums\InfoSectionEnum;
 use App\Enums\InfoTypeEnum;
 use App\Models\Info;
 use Illuminate\Database\Seeder;
@@ -10,26 +12,31 @@ class InfoSeeder extends Seeder
 {
     public function run(): void
     {
-        // images
-        Info::insert([
-            ['label' => 'Logo', 'field' => 'logo', 'type' => InfoTypeEnum::IMAGE->value],
-            ['label' => 'Favicon', 'field' => 'favicon', 'type' => InfoTypeEnum::IMAGE->value],
-        ]);
+        $text = InfoTypeEnum::TEXT->value;
+        $image = InfoTypeEnum::IMAGE->value;
+        $tag = InfoTypeEnum::TAG->value;
 
-        // credentials
-        Info::insert([
-            ['label' => 'Email User', 'field' => 'email_user', 'value' => env('MAIL_USERNAME', ''), 'type' => InfoTypeEnum::CREDENTIAL->value],
-            ['label' => 'Email Pass', 'field' => 'email_pass', 'value' => env('MAIL_PASSWORD', ''), 'type' => InfoTypeEnum::CREDENTIAL->value],
-        ]);
+        $assets = InfoSectionEnum::ASSETS->value;
+        $info = InfoSectionEnum::INFO->value;
+        $integrations = InfoSectionEnum::INTEGRATIONS->value;
 
-        // texts
+        $unlocked = InfoAccessEnum::UNLOCKED->value;
+        $unlockable = InfoAccessEnum::UNLOCKEABLE->value;
+
         Info::insert([
-            ['label' => 'Name', 'field' => 'name', 'value' => 'Instituto Superior Tecnológico Sucúa'],
-            ['label' => 'Founder', 'field' => 'founder', 'value' => 'Colegio Nacional Técnico Sucúa'],
-            ['label' => 'Founded', 'field' => 'founded', 'value' => '1997'],
-            ['label' => 'Phone', 'field' => 'phone', 'value' => '(07) 274-0421'],
-            ['label' => 'Email', 'field' => 'email', 'value' => 'secretaria@istsucua.edu.ec'],
-            ['label' => 'Address', 'field' => 'address', 'value' => 'Efrén Zúñiga – Luis Sangurima, Sucúa, Ecuador'],
+            ['label' => 'Logo (fondo claro)', 'field' => 'logo', 'value' => null, 'type' => $image, 'section' => $assets, 'access' => $unlocked],
+            ['label' => 'Logo (fondo oscuro)', 'field' => 'logo_dark', 'value' => null, 'type' => $image, 'section' => $assets, 'access' => $unlocked],
+            ['label' => 'Favicon (fondo claro)', 'field' => 'favicon', 'value' => null, 'type' => $image, 'section' => $assets, 'access' => $unlocked],
+            ['label' => 'Favicon (fondo oscuro)', 'field' => 'favicon_dark', 'value' => null, 'type' => $image, 'section' => $assets, 'access' => $unlocked],
+            ['label' => 'Nombre', 'field' => 'name', 'value' => 'Instituto Superior Tecnológico Sucúa', 'type' => $text, 'section' => $info, 'access' => $unlocked],
+            [
+                'label' => 'Destinatarios de leads',
+                'field' => 'email_receivers',
+                'value' => 'secretaria@istsucua.edu.ec',
+                'type' => $tag,
+                'section' => $integrations,
+                'access' => $unlockable,
+            ],
         ]);
     }
 }

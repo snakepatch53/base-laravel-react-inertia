@@ -2,18 +2,19 @@ import { BlogCard } from '@/components/guest/ist/blog-card';
 import { CodeEditor } from '@/components/guest/ist/code-editor';
 import { LeafMark } from '@/components/guest/ist/leaf-mark';
 import SiteLayout from '@/layouts/guest/site-layout';
-import type { BlogPost, DocGroup } from '@/types';
+import type { BlogPost, DocGroup, InstituteInfo } from '@/types';
 import { Link } from '@inertiajs/react';
 import { ArrowUpRight } from 'lucide-react';
 
 interface HomeProps {
+    info: InstituteInfo;
     groups: DocGroup[];
     posts: BlogPost[];
 }
 
 const stack = ['Laravel 12', 'Inertia 2', 'React 19', 'Tailwind 4', 'TypeScript', 'MySQL'];
 
-export default function Home({ groups, posts }: HomeProps) {
+export default function Home({ info, groups, posts }: HomeProps) {
     return (
         <SiteLayout
             title="Documentación"
@@ -71,7 +72,7 @@ export default function Home({ groups, posts }: HomeProps) {
 }`}
                         />
                         <div className="mt-5 flex items-center justify-center gap-3">
-                            <img src="/statics/logo-white.webp" alt="Logo del IST Sucúa" className="h-12 w-12 object-contain" />
+                            <img src={info.logo_dark} alt={info.name} className="h-12 w-12 object-contain" />
                             <p className="text-xs text-white/60">Una base para aprender construyendo.</p>
                         </div>
                     </div>

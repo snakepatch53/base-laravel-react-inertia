@@ -24,7 +24,7 @@ La documentación **es** el producto: la misma carpeta `docs/*.md` que se lee en
 - La portada resume el stack y enlaza a las guías; el índice `/docs` agrupa las guías por sección.
 - Cada guía tiene sidebar con todas las páginas, tabla de contenidos y navegación anterior/siguiente.
 - El blog lista y muestra entradas; las fechas se usan para ordenar pero no se muestran.
-- El panel vive bajo `/auth`, se entra desde `/login` y administra blog, imágenes, información, mensajes y usuarios.
+- El panel vive bajo `/auth`, se entra desde `/login` y administra blog, imágenes, información, leads y usuarios.
 - El panel incluye una biblioteca visual de componentes en `/auth/components`.
 - El contenido es evergreen: sin años, fechas de eventos ni datos que caduquen.
 
@@ -33,7 +33,7 @@ La documentación **es** el producto: la misma carpeta `docs/*.md` que se lee en
 - La fuente de verdad de la documentación es `docs/*.md` con frontmatter (`title`, `group`, `order`, `description`).
 - El backend lee, ordena y extrae la tabla de contenidos con `DocsService`.
 - El blog usa el modelo `Post` y demuestra el flujo de contenido administrable.
-- El panel reutiliza `Post`, `Image`, `Info`, `Mail` y `User` con CRUD y validación en `Requests/Session`.
+- El panel reutiliza `Post`, `Image`, `Info`, `Lead` y `User` con CRUD y validación en `Requests/Session`.
 - La UI del panel es propia: `components/common/ui` para primitivos y `components/session` para el shell, sin shadcn ni Radix.
 - El sitio debe ser responsive y accesible (WCAG AA).
 

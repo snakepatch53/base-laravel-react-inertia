@@ -31,7 +31,7 @@ app/
 │   │   └── Common/         controladores compartidos
 │   ├── Requests/           validación de formularios
 │   └── Middleware/         infraestructura
-├── Models/                 global: User, Post, Image, Info, Mail…
+├── Models/                 global: User, Post, Image, Info, Lead…
 ├── Services/
 │   ├── Guest/              DocsService
 │   ├── Session/            lógica del panel
@@ -71,7 +71,7 @@ resources/js/
 
 El sitio de docs no duplica contenido: `Services/Guest/DocsService` lee `docs/*.md`, ordena por frontmatter y extrae los títulos para el índice lateral. El controlador solo pasa esos datos a Inertia.
 
-El blog usa el modelo `Post` y demuestra el flujo de contenido administrable. El panel reutiliza ese modelo para listar, crear, editar y eliminar publicaciones, y suma imágenes, información del sitio, mensajes y usuarios. Los componentes visuales del panel están en `components/common/ui` y `components/session`; no hay librería externa de UI.
+El blog usa el modelo `Post` y demuestra el flujo de contenido administrable. El panel reutiliza ese modelo para listar, crear, editar y eliminar publicaciones, y suma imágenes, información del sitio, leads y usuarios. Los componentes visuales del panel están en `components/common/ui` y `components/session`; no hay librería externa de UI.
 
 La guía del panel está en [Panel](/docs/panel).
 

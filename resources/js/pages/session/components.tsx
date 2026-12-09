@@ -18,7 +18,7 @@ import { ThemeToggle } from '@/components/common/ui/theme-toggle';
 import { StatCard } from '@/components/session/dashboard/stat-card';
 import { TagsInput } from '@/components/session/form/tags-input';
 import DashboardLayout from '@/layouts/session/dashboard-layout';
-import { Blocks, Check, ChevronDown, FileText, Images, Mails, Plus, Save, Trash } from 'lucide-react';
+import { Blocks, Check, ChevronDown, FileText, Contact, Images, Plus, Save, Trash } from 'lucide-react';
 import { useState } from 'react';
 
 type DemoRow = { id: number; name: string; status: string; date: string };
@@ -129,7 +129,7 @@ export default function Components() {
             <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
                 <StatCard label="Publicaciones" value="12" hint="Entradas del blog" icon={FileText} />
                 <StatCard label="Imágenes" value="48" hint="Galería" icon={Images} />
-                <StatCard label="Mensajes" value="6" hint="Contactos" icon={Mails} />
+                <StatCard label="Leads" value="6" hint="Contactos" icon={Contact} />
                 <StatCard label="Usuarios" value="3" hint="Cuentas" icon={Blocks} />
             </div>
 

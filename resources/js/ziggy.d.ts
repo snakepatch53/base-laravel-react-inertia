@@ -61,10 +61,10 @@ declare module 'ziggy-js' {
             "binding": "id"
         }
     ],
-    "auth.mails.index": [],
-    "auth.mails.destroy": [
+    "auth.leads.index": [],
+    "auth.leads.destroy": [
         {
-            "name": "mail",
+            "name": "lead",
             "required": true,
             "binding": "id"
         }
@@ -114,11 +114,7 @@ declare module 'ziggy-js' {
             "required": true
         }
     ],
-    "web.get-reviews": [],
-    "web.get-captcha": [],
     "web.set-locale": [],
-    "web.chat-message.new": [],
-    "web.chat-message.delete": [],
     "storage.local": [
         {
             "name": "path",

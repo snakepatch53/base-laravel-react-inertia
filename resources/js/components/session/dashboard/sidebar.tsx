@@ -2,7 +2,7 @@ import { Avatar } from '@/components/common/ui/avatar';
 import { ThemeToggle } from '@/components/common/ui/theme-toggle';
 import useSidebar from '@/hooks/session/use-sidebar';
 import { cn } from '@/lib/utils';
-import type { SharedData } from '@/types';
+import type { InstituteInfo, SharedData } from '@/types';
 import { Link, usePage } from '@inertiajs/react';
 import {
     Blocks,
@@ -11,7 +11,7 @@ import {
     Info,
     LayoutDashboard,
     LogOut,
-    Mails,
+    Contact,
     Settings,
     Users,
     type LucideIcon,
@@ -29,7 +29,7 @@ const mainItems: Item[] = [
     { label: 'Blog', href: route('auth.posts.index'), icon: FileText },
     { label: 'Imágenes', href: route('auth.images.index'), icon: Images },
     { label: 'Información', href: route('auth.infos.index'), icon: Info },
-    { label: 'Mensajes', href: route('auth.mails.index'), icon: Mails },
+    { label: 'Leads', href: route('auth.leads.index'), icon: Contact },
     { label: 'Usuarios', href: route('auth.users.index'), icon: Users },
 ];
 
@@ -40,7 +40,7 @@ const systemItems: Item[] = [
 
 export function DashboardSidebar() {
     const { sidebarOpen, layout, isMobile, sidebarToggle } = useSidebar();
-    const { info, auth } = usePage<SharedData>().props;
+    const { info, auth } = usePage<SharedData & { info: InstituteInfo }>().props;
     const user = auth?.user;
     const brandName = info?.name?.replace(/^Instituto Superior Tecnológico\s+/i, 'IST ') ?? 'IST Sucúa';
 
@@ -57,7 +57,7 @@ export function DashboardSidebar() {
                 aria-label={info?.name || 'IST Sucúa'}
             >
                 <img
-                    src="/statics/logo-mark-white.webp"
+                    src={info.favicon_dark}
                     alt=""
                     className={cn('h-10 w-auto shrink-0 object-contain', !sidebarOpen && 'h-8')}
                 />

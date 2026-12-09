@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Session;
 
+use App\Enums\InfoAccessEnum;
 use App\Enums\InfoTypeEnum;
 use App\Http\Controllers\Controller;
 use App\Models\Info;
@@ -30,7 +31,7 @@ class InfoController extends Controller
         foreach ($request->input('infos', []) as $infoData) {
             $info = Info::find($infoData['id']);
 
-            if (! $info) {
+            if (! $info || $info->access === InfoAccessEnum::LOCKED->value) {
                 continue;
             }
 
@@ -44,9 +45,35 @@ class InfoController extends Controller
                 continue;
             }
 
+            if ($info->type === InfoTypeEnum::TAG->value) {
+                $values = collect(preg_split('/[\n,]+/', $infoData['value'] ?? ''))
+                    ->map(fn (string $value) => trim($value))
+                    ->filter()
+                    ->values();
+
+                if ($info->field === 'email_receivers') {
+                    $validator = Validator::make(
+                        ['values' => $values->all()],
+                        ['values.*' => ['email']],
+                    );
+
+                    if ($validator->fails()) {
+                        return back()->withErrors(["infos.{$info->id}.value" => $validator->errors()->first()]);
+                    }
+                }
+
+                $info->update(['value' => $values->implode("\n")]);
+
+                continue;
+            }
+
+            $rules = $info->type === InfoTypeEnum::NUMBER->value
+                ? ['nullable', 'numeric']
+                : ['nullable', 'string', 'max:5000'];
+
             $validator = Validator::make(
                 ['value' => $infoData['value'] ?? null],
-                ['value' => ['nullable', 'string', 'max:5000']],
+                ['value' => $rules],
             );
 
             if ($validator->fails()) {

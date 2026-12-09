@@ -2,9 +2,6 @@
 
 namespace App\Http\Requests\Guest;
 
-use App\Enums\UserTypeEnum;
-use App\Models\User;
-use App\Services\LBSupportAPI;
 use Illuminate\Auth\Events\Lockout;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;

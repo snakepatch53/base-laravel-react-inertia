@@ -1,6 +1,5 @@
 <?php
 
-use App\Http\Controllers\Common\MailController;
 use App\Http\Controllers\Guest\AuthenticatedSessionController;
 use App\Http\Controllers\Session\ConfirmablePasswordController;
 use App\Http\Controllers\Session\DashboardController;
@@ -8,6 +7,7 @@ use App\Http\Controllers\Session\EmailVerificationNotificationController;
 use App\Http\Controllers\Session\EmailVerificationPromptController;
 use App\Http\Controllers\Session\ImageController;
 use App\Http\Controllers\Session\InfoController;
+use App\Http\Controllers\Session\LeadController;
 use App\Http\Controllers\Session\PasswordController;
 use App\Http\Controllers\Session\PostController;
 use App\Http\Controllers\Session\ProfileController;
@@ -28,7 +28,7 @@ Route::middleware(['auth', 'verified'])->prefix('auth')->name('auth.')->group(fu
 
     Route::resource('/posts', PostController::class)->except(['create', 'show', 'edit']);
     Route::resource('/images', ImageController::class)->only(['index', 'store', 'update', 'destroy']);
-    Route::resource('/mails', MailController::class)->only(['index', 'destroy']);
+    Route::resource('/leads', LeadController::class)->only(['index', 'destroy']);
     Route::resource('/users', UserController::class)->except(['create', 'show', 'edit']);
 
     Route::get('/infos', [InfoController::class, 'index'])->name('infos.index');

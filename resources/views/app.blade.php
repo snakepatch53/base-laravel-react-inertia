@@ -42,24 +42,21 @@
         rel="stylesheet">
     {{-- fonts web | end --}}
 
-    <link rel="shortcut icon" href="{{ $info['favicon'] ?? '' }}" type="image/x-icon">
+    @isset($info['favicon'])
+        <link rel="icon" href="{{ $info['favicon'] }}" type="image/webp" media="(prefers-color-scheme: light)">
+    @endisset
+    @isset($info['favicon_dark'])
+        <link rel="icon" href="{{ $info['favicon_dark'] }}" type="image/webp" media="(prefers-color-scheme: dark)">
+    @endisset
 
     @routes
     @viteReactRefresh
     @vite(['resources/js/app.tsx', "resources/js/pages/{$page['component']}.tsx"])
     @inertiaHead
-
-    <!-- Custom Scripts - INI -->
-    {!! request()->attributes->get('scripts', '') !!}
-    <!-- Custom Scripts - END -->
 </head>
 
 <body class="font-primary antialiased">
     @inertia
-
-    <!-- Custom Body Scripts - INI -->
-    {!! request()->attributes->get('body_scripts', '') !!}
-    <!-- Custom Body Scripts - END -->
 </body>
 
 </html>

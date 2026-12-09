@@ -13,7 +13,7 @@ Esta base es un proyecto de ejemplo para la carrera de **Desarrollo de Software*
 
 - Un sitio público de documentación (este mismo sitio), que lee los archivos `docs/*.md`.
 - Un blog de ejemplo con contenido administrable.
-- Un panel de administración propio, sin shadcn, con blog, imágenes, información, mensajes y usuarios.
+- Un panel de administración propio, sin shadcn, con blog, imágenes, información, leads y usuarios.
 - Una biblioteca de componentes UI reutilizables para construir nuevas pantallas.
 - Seeders con contenido de ejemplo y una cuenta de acceso.
 

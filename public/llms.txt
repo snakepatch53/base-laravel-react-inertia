@@ -1,18 +1,13 @@
-# Top Roofing Solutions
+# Base Laravel + React + Inertia — IST Sucúa
 
-> Professional construction company specializing in residential and commercial roofing installation, repair, remodeling, renovation, and high-quality structural solutions.
+> Documentación y panel de administración de una base Laravel 12 + Inertia 2 + React 19 + Tailwind CSS 4 para la carrera de Desarrollo de Software del Instituto Superior Tecnológico Sucúa.
 
-## Key Information
-* **Core Services:** Roofing, Roof Repair, Rubber Roof, Siding, Windows, Gutters.
-* **Service Area:** Allegheny, Westmoreland, Fayette, and Washington counties, including surrounding areas in Pennsylvania (PA), USA.
-* **Value Focus:** Accurate budgeting, certified craftsmanship, strict compliance with deadlines, and structural safety standards.
+## Secciones
 
-## Site Links
-* [https://www.toproofingsolutions.com/]: Homepage featuring recent and featured project portfolios.
-* [https://www.toproofingsolutions.com/about]: Company history, engineering/construction certifications, and customer testimonials.
-* [https://www.toproofingsolutions.com/services]: Detailed breakdown of roofing services, remodeling, and technical specialties.
-* [https://www.toproofingsolutions.com/service-areas]: Detailed geographic coverage and service locations.
-* [https://www.toproofingsolutions.com/gallery]: Photo gallery and case studies of completed projects.
-* [https://www.toproofingsolutions.com/contact]: Free estimate form, phone numbers, office address, and business hours.
-* [https://www.toproofingsolutions.com/faqs]: Frequently asked questions about services, contracts, and workflow.
-* [https://www.toproofingsolutions.com/posts]: Blog section with maintenance tips, roofing recommendations, and project showcases.
+- [Documentación](https://istsucua.edu.ec/docs): instalación, arquitectura, páginas, estilos, estado, base de datos, testing y despliegue.
+- [Blog](https://istsucua.edu.ec/blog): notas y ejemplos de la base.
+- [Panel](https://istsucua.edu.ec/login): acceso al panel de administración.
+
+## Stack
+
+Laravel, Inertia, React, TypeScript, Tailwind CSS, MySQL y PHPUnit.

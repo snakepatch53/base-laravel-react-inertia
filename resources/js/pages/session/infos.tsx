@@ -1,59 +1,24 @@
-import { Button } from '@/components/common/ui/button';
+import { Button, IconButton } from '@/components/common/ui/button';
 import { FormSection } from '@/components/common/ui/form-field';
 import { Input, Textarea } from '@/components/common/ui/input';
+import { InputNumber } from '@/components/common/ui/input-number';
 import { ImageUpload } from '@/components/session/form/image-upload';
-import { MarkdownEditor } from '@/components/session/form/markdown-editor';
+import { TagsInput } from '@/components/session/form/tags-input';
 import DashboardLayout from '@/layouts/session/dashboard-layout';
-import type { InfosT } from '@/types';
+import { INFO_SECTIONS } from '@/lib/info';
+import type { InfoAccessT, InfosT } from '@/types';
 import { useForm } from '@inertiajs/react';
-import { ArrowUpRight, BadgeInfo, Contact, KeyRound, Save, Shapes } from 'lucide-react';
+import { ArrowUpRight, Lock, Save, Shapes, Unlock } from 'lucide-react';
+import { useState } from 'react';
 import { toast } from 'react-toastify';
-
-type Group = {
-    title: string;
-    description: string;
-    icon: typeof BadgeInfo;
-    fields: string[];
-};
-
-const groups: Group[] = [
-    {
-        title: 'Identidad',
-        description: 'Logo, favicon y datos base de la institución.',
-        icon: BadgeInfo,
-        fields: ['logo', 'favicon', 'name', 'founder', 'founded', 'license'],
-    },
-    {
-        title: 'Contacto',
-        description: 'Datos visibles en el sitio público.',
-        icon: Contact,
-        fields: ['phone', 'email', 'address', 'map_iframe_src', 'google_place_id'],
-    },
-    {
-        title: 'Integraciones',
-        description: 'Credenciales y claves de servicios externos.',
-        icon: KeyRound,
-        fields: [
-            'email_user',
-            'email_pass',
-            'lbsupp_api_url',
-            'lbsupp_api_key',
-            'google_place_api_key',
-            'google_captcha_secret_key',
-            'google_captcha_api_sitekey',
-        ],
-    },
-];
-
-const groupedFields = new Set(groups.flatMap((group) => group.fields));
 
 export default function Infos({ infos }: { infos: InfosT[] }) {
     const { data, setData, put, processing, errors } = useForm<{ infos: InfosT[] }>({ infos });
 
-    const update = (field: string, value: string | File) => {
+    const update = (id: number, value: string | File) => {
         setData(
             'infos',
-            data.infos.map((info) => (info.field === field ? { ...info, value } : info)),
+            data.infos.map((info) => (info.id === id ? { ...info, value } : info)),
         );
     };
 
@@ -66,78 +31,8 @@ export default function Infos({ infos }: { infos: InfosT[] }) {
         });
     };
 
-    const renderField = (info: InfosT) => {
-        const error = (errors as Record<string, string>)[`infos.${info.id}.value`];
-        const value = typeof info.value === 'string' ? info.value : '';
-
-        if (info.type === 'image') {
-            return (
-                <ImageUpload
-                    key={info.id}
-                    label={info.label}
-                    currentUrl={info.formatted}
-                    value={info.value instanceof File ? info.value : null}
-                    error={error}
-                    onChange={(file) => update(info.field, file ?? '')}
-                />
-            );
-        }
-
-        if (info.type === 'credential') {
-            return (
-                <Input
-                    key={info.id}
-                    label={info.label}
-                    type="password"
-                    autoComplete="new-password"
-                    value={value}
-                    error={error}
-                    disabled={processing}
-                    onChange={(event) => update(info.field, event.target.value)}
-                />
-            );
-        }
-
-        if (info.type === 'markdown') {
-            return (
-                <MarkdownEditor
-                    key={info.id}
-                    label={info.label}
-                    value={value}
-                    error={error}
-                    disabled={processing}
-                    onChange={(next) => update(info.field, next)}
-                />
-            );
-        }
-
-        if (info.type === 'textarea' || info.field === 'map_iframe_src') {
-            return (
-                <Textarea
-                    key={info.id}
-                    label={info.label}
-                    value={value}
-                    error={error}
-                    disabled={processing}
-                    onChange={(event) => update(info.field, event.target.value)}
-                    className="lg:col-span-2"
-                />
-            );
-        }
-
-        return (
-            <Input
-                key={info.id}
-                label={info.label}
-                value={value}
-                error={error}
-                disabled={processing}
-                onChange={(event) => update(info.field, event.target.value)}
-            />
-        );
-    };
-
-    const others = data.infos.filter((info) => !groupedFields.has(info.field));
+    const knownSections = new Set(INFO_SECTIONS.map((section) => section.key));
+    const others = data.infos.filter((info) => !knownSections.has(info.section));
 
     return (
         <DashboardLayout
@@ -150,26 +45,161 @@ export default function Infos({ infos }: { infos: InfosT[] }) {
             ]}
             actions={
                 <>
-                    <Button as="a" href={route('home')} target="_blank" rel="noreferrer noopener" variant="outline" icon={ArrowUpRight} label="Ver sitio" />
+                    <Button
+                        as="a"
+                        href={route('home')}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        variant="outline"
+                        icon={ArrowUpRight}
+                        label="Ver sitio"
+                    />
                     <Button icon={Save} label="Guardar cambios" type="submit" form="info-form" loading={processing} />
                 </>
             }
         >
             <form id="info-form" onSubmit={submit} className="flex flex-col gap-5" noValidate>
-                {groups.map((group) =>
-                    data.infos.some((info) => group.fields.includes(info.field)) ? (
-                        <FormSection key={group.title} title={group.title} description={group.description} icon={group.icon}>
-                            {data.infos.filter((info) => group.fields.includes(info.field)).map(renderField)}
+                {INFO_SECTIONS.map((section) => {
+                    const sectionInfos = data.infos.filter((info) => info.section === section.key);
+
+                    if (sectionInfos.length === 0) return null;
+
+                    return (
+                        <FormSection
+                            key={section.key}
+                            title={section.label}
+                            description={section.description}
+                            icon={section.icon}
+                            columns={section.columns}
+                        >
+                            {sectionInfos.map((info) => (
+                                <InfoField
+                                    key={info.id}
+                                    info={info}
+                                    error={(errors as Record<string, string>)[`infos.${info.id}.value`]}
+                                    processing={processing}
+                                    onChange={(value) => update(info.id, value)}
+                                />
+                            ))}
                         </FormSection>
-                    ) : null,
-                )}
+                    );
+                })}
 
                 {others.length > 0 && (
                     <FormSection title="Otros" description="Campos adicionales registrados en la tabla de información." icon={Shapes}>
-                        {others.map(renderField)}
+                        {others.map((info) => (
+                            <InfoField
+                                key={info.id}
+                                info={info}
+                                error={(errors as Record<string, string>)[`infos.${info.id}.value`]}
+                                processing={processing}
+                                onChange={(value) => update(info.id, value)}
+                            />
+                        ))}
                     </FormSection>
                 )}
             </form>
         </DashboardLayout>
+    );
+}
+
+function InfoField({
+    info,
+    error,
+    processing,
+    onChange,
+}: {
+    info: InfosT;
+    error?: string;
+    processing: boolean;
+    onChange: (value: string | File) => void;
+}) {
+    const [unlocked, setUnlocked] = useState(info.access !== 'unlockable');
+    const isLocked = info.access === 'locked' || !unlocked;
+    const disabled = processing || isLocked;
+
+    const lockAction = getLockAction(info.access, unlocked, () => setUnlocked((value) => !value));
+    const value = typeof info.value === 'string' ? info.value : '';
+
+    if (info.type === 'image') {
+        return (
+            <ImageUpload
+                label={info.label}
+                currentUrl={typeof info.formatted === 'string' ? info.formatted : undefined}
+                value={info.value instanceof File ? info.value : null}
+                tone={info.field.endsWith('_dark') ? 'dark' : 'light'}
+                error={error}
+                disabled={disabled}
+                onChange={(file) => onChange(file ?? '')}
+            />
+        );
+    }
+
+    if (info.type === 'tag') {
+        return (
+            <TagsInput
+                label={info.label}
+                value={value}
+                error={error}
+                hint={info.field === 'email_receivers' ? 'Se usan para avisar cuando entra un lead.' : undefined}
+                disabled={disabled}
+                action={lockAction}
+                placeholder={info.field === 'email_receivers' ? 'Escribí un correo y presioná Enter' : 'Escribí un valor y presioná Enter'}
+                onChange={onChange}
+            />
+        );
+    }
+
+    if (info.type === 'textarea') {
+        return (
+            <Textarea
+                label={info.label}
+                value={value}
+                error={error}
+                disabled={disabled}
+                action={lockAction}
+                onChange={(event) => onChange(event.target.value)}
+                className="lg:col-span-2"
+            />
+        );
+    }
+
+    if (info.type === 'number') {
+        return <InputNumber label={info.label} value={value} error={error} disabled={disabled} onChange={onChange} />;
+    }
+
+    return (
+        <Input
+            label={info.label}
+            type={info.type === 'password' ? 'password' : 'text'}
+            value={value}
+            error={error}
+            disabled={disabled}
+            action={lockAction}
+            autoComplete={info.type === 'password' ? 'new-password' : undefined}
+            onChange={(event) => onChange(event.target.value)}
+        />
+    );
+}
+
+function getLockAction(access: InfoAccessT, unlocked: boolean, toggle: () => void) {
+    if (access === 'unlocked') return undefined;
+
+    if (access === 'locked') {
+        return (
+            <span className="text-foreground-muted flex size-7 items-center justify-center dark:text-white/40" title="Solo lectura">
+                <Lock className="size-3.5" />
+            </span>
+        );
+    }
+
+    return (
+        <IconButton
+            label={unlocked ? 'Bloquear campo' : 'Desbloquear campo'}
+            icon={unlocked ? Lock : Unlock}
+            variant="ghost"
+            onClick={toggle}
+            className="size-7"
+        />
     );
 }
