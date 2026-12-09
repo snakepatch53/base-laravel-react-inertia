@@ -1,7 +1,6 @@
 import { cn } from '@/lib/utils';
 import { ServiceT } from '@/types';
 import { LucideIcon } from '../common/lucide-icon';
-import SingleService from './single-service';
 
 export default function ParentService({
     service,
@@ -41,11 +40,6 @@ export default function ParentService({
                 >
                     {service.name}
                 </span>
-            </div>
-            <div className="xs:grid-autofit-250 grid gap-5">
-                {service.sub_services.map((subService) => (
-                    <SingleService key={subService.id} service={subService} invert={invert} />
-                ))}
             </div>
         </div>
     );

@@ -31,7 +31,7 @@ export type ImageT = {
     name: string;
     alt: string;
     url: string;
-    date: string;
+    date?: string;
 };
 
 export type SlideT = {

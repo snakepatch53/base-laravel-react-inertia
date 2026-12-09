@@ -1,5 +1,4 @@
 import Button from '@/components/web/button';
-import FormLegalFooter from '@/components/web/form-legal-footer';
 import { cn } from '@/lib/utils';
 import type { ServiceAreaT, ServiceT } from '@/types';
 import { useForm, usePage } from '@inertiajs/react';
@@ -148,7 +147,6 @@ export default function Form({ className = '', classInput = '', withLabels = fal
                 className={cn('custom-col mx-auto mt-1 w-full sm:col-span-2', classInput)}
                 disabled={processing}
             />
-            <FormLegalFooter className="sm:col-span-2" />
         </form>
     );
 }

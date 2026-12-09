@@ -53,7 +53,7 @@ export default function Scripts({ scripts }: { scripts: ScriptT[] }) {
                     <FormContainer isShow={modeForm} onSubmit={handleSubmit} className="mx-auto flex w-full flex-col">
                         <div className="grid w-full gap-5">
                             <Input {...addField('name', 'Name')} />
-                            <Input {...addField('location', 'Location (head or body)', 'head')} />
+                            <Input {...addField('location', 'Location (head or body)')} />
                             <InputTextarea {...addField('content', 'Content')} />
                         </div>
                         <div className="col-span-2 flex gap-5">

@@ -1,5 +1,4 @@
 import InputError from '@/components/common/input-error';
-import { WidgetFlyer } from '@/components/common/widgets';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Input } from '@/components/ui/input';
@@ -38,7 +37,6 @@ export default function Login({ status }: LoginProps) {
         <>
             {/* <AppearanceToggleTab /> */}
             <div className="flex">
-                <WidgetFlyer className="hidden max-w-2xl flex-1 lg:block" />
                 <div className="flex-1">
                     <SimpleLayout title="Log in to your account" description="Enter your email and password below to log in">
                         <Head title="Log in" />

@@ -88,7 +88,7 @@ export default function ModalImages() {
                                                 <img
                                                     src={image.url}
                                                     alt={image.alt || 'Image from the gallery'}
-                                                    className="aspect-[4/3] object-cover transition-transform duration-300 group-hover:scale-105"
+                                                    className="aspect-4/3 object-cover transition-transform duration-300 group-hover:scale-105"
                                                 />
                                             </div>
                                             <div className="grid">
@@ -103,7 +103,6 @@ export default function ModalImages() {
                                         label="Select Images"
                                         icon={ArrowDownLeftIcon}
                                         className="mr-auto"
-                                        iconLeft
                                     />
                                 </div>
                             </div>

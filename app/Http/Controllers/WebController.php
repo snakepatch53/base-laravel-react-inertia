@@ -43,59 +43,6 @@ class WebController extends Controller
         $shareds = array_merge($shareds, compact('slides', 'partners', 'posts'));
         return inertia('web/home', [...$shareds, ...GeneralHelpers::seo('seo.home', $shareds)]);
     }
-    public function services()
-    {
-        $shareds = $this->load_common_web_layout();
-        return inertia('web/services', [...$shareds, ...GeneralHelpers::seo('seo.services', $shareds)]);
-    }
-    public function service(string $slug)
-    {
-        $shareds = $this->load_common_web_layout(['parent_service']);
-        extract($shareds);
-        $service = $allServices->firstWhere('slug', $slug);
-        if (!$service) abort(404);
-        $shareds = array_merge($shareds, compact('service'));
-        return inertia('web/service', [...$shareds, ...GeneralHelpers::seo('seo.service', $shareds)]);
-    }
-    public function claim_type(string $slug)
-    {
-        $shareds = $this->load_common_web_layout();
-        extract($shareds);
-        $claimType = $claimTypes->firstWhere('slug', $slug);
-        if (!$claimType) abort(404);
-        $shareds = array_merge($shareds, compact('claimType'));
-        return inertia('web/claim-type', [...$shareds, ...GeneralHelpers::seo('seo.claim-type', $shareds)]);
-    }
-    public function service_areas()
-    {
-        $shareds = $this->load_common_web_layout();
-        $serviceAreas = ServiceArea::all();
-        $shareds = array_merge($shareds, compact('serviceAreas'));
-        return inertia('web/service-areas', [...$shareds, ...GeneralHelpers::seo('seo.service-areas', $shareds)]);
-    }
-    public function service_area(string $slug)
-    {
-        $shareds = $this->load_common_web_layout();
-        $serviceArea = ServiceArea::firstWhere('slug', $slug);
-        if (!$serviceArea) abort(404);
-        $shareds = array_merge($shareds, compact('serviceArea'));
-        return inertia('web/service-area', [...$shareds, ...GeneralHelpers::seo('seo.service-area', $shareds)]);
-    }
-    public function gallery()
-    {
-        $shareds = $this->load_common_web_layout();
-        $partners = Partner::all();
-        $projects = Project::with(['image_before', 'image_after'])->get();
-        $shareds = array_merge($shareds, compact('partners', 'projects'));
-        return inertia('web/gallery', [...$shareds, ...GeneralHelpers::seo('seo.gallery', $shareds)]);
-    }
-    public function faqs()
-    {
-        $shareds = $this->load_common_web_layout();
-        $partners = Partner::all();
-        $shareds = array_merge($shareds, compact('partners'));
-        return inertia('web/faqs', [...$shareds, ...GeneralHelpers::seo('seo.faqs', $shareds)]);
-    }
     public function about()
     {
         $shareds = $this->load_common_web_layout();
@@ -125,15 +72,5 @@ class WebController extends Controller
     {
         $shareds = $this->load_common_web_layout();
         return inertia('web/contact', [...$shareds, ...GeneralHelpers::seo('seo.contact', $shareds)]);
-    }
-    public function privacy_policy()
-    {
-        $shareds = $this->load_common_web_layout();
-        return inertia('web/privacy-policy', [...$shareds, ...GeneralHelpers::seo('seo.privacy-policy', $shareds)]);
-    }
-    public function terms_and_conditions()
-    {
-        $shareds = $this->load_common_web_layout();
-        return inertia('web/terms-and-conditions', [...$shareds, ...GeneralHelpers::seo('seo.terms-and-conditions', $shareds)]);
     }
 }

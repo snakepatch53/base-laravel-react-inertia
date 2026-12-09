@@ -64,8 +64,6 @@ export default function Footer() {
                                 <LinkItem as="a" href={route('web.faqs')} label="FAQs" />
                                 <LinkItem as="a" href={route('web.service-areas')} label="Service Areas" />
                                 <LinkItem as="a" href={route('web.contact')} label="Free Estimate" />
-                                <LinkItem as="a" href={route('web.privacy-policy')} label="Privacy Policy" />
-                                <LinkItem as="a" href={route('web.terms-and-conditions')} label="Terms & Conditions" />
                             </Section>
                         </div>
                     </div>
@@ -86,8 +84,6 @@ export default function Footer() {
                             <LinkItem as="a" href={route('web.faqs')} label="FAQs" />
                             <LinkItem as="a" href={route('web.service-areas')} label="Service Areas" />
                             <LinkItem as="a" href={route('web.contact')} label="Free Estimate" />
-                                <LinkItem as="a" href={route('web.privacy-policy')} label="Privacy Policy" />
-                                <LinkItem as="a" href={route('web.terms-and-conditions')} label="Terms & Conditions" />
                         </Section>
                     </div>
 
@@ -138,12 +134,6 @@ export default function Footer() {
                         </a>
                     </div>
                     <div className="flex flex-wrap items-center justify-center gap-4 md:justify-end">
-                        <Link href={route('web.privacy-policy')} className="hover:text-c1 text-white/50 transition-colors">
-                            Privacy Policy
-                        </Link>
-                        <Link href={route('web.terms-and-conditions')} className="hover:text-c1 text-white/50 transition-colors">
-                            Terms &amp; Conditions
-                        </Link>
                         <span>Licensed &amp; Insured</span>
                     </div>
                 </div>
