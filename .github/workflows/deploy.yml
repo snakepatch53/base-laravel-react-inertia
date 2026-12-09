@@ -2,7 +2,7 @@ name: Build and Deploy
 on:
   push:
     branches:
-      - main # cambiá por la rama que uses para desplegar
+      - pending # cambiá por la rama que uses para desplegar
 env:
   # Valores de ejemplo. Reemplazalos por el dominio y el directorio reales.
   APP_DOMAIN: 'example.com'
