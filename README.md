@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="public/statics/logo.webp" alt="Instituto Superior Tecnológico Sucúa" width="180">
+</p>
+
 # Base Laravel + React + Inertia · IST Sucúa
 
 Base de ejemplo para la carrera de **Desarrollo de Software** del Instituto Superior Tecnológico Sucúa. Incluye un sitio público de documentación, un blog, un formulario de contacto y un panel de administración construido con componentes propios.
@@ -12,7 +16,7 @@ La documentación del proyecto vive en [`docs/`](docs/) y el sitio la lee direct
 - Tailwind CSS 4
 - MySQL 8
 - Vite 6
-- PHPUnit 11
+- PHPUnit 12
 - pnpm
 
 ## Requisitos
