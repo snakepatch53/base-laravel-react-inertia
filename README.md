@@ -51,7 +51,7 @@ php artisan migrate --seed
 composer dev
 ```
 
-Ese comando levanta Laravel, la cola, Vite y Ziggy. El sitio queda en:
+Ese comando abre la consola de desarrollo de Laravel con el servidor, la cola, los logs, Vite y Ziggy. El sitio queda en:
 
 ```text
 http://localhost:8000

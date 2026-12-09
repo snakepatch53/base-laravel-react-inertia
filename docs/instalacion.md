@@ -70,7 +70,7 @@ php artisan migrate --seed
 composer dev
 ```
 
-Ese comando levanta el servidor de Laravel, la cola, Vite y Ziggy. Si preferís hacerlo por separado:
+Ese comando abre la consola de desarrollo de Laravel con el servidor, la cola, los logs, Vite y Ziggy. Si preferís hacerlo por separado:
 
 ```bash
 php artisan serve

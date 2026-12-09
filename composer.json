@@ -54,7 +54,7 @@
         ],
         "dev": [
             "Composer\\Config::disableProcessTimeout",
-            "pnpm exec concurrently -c \"#93c5fd,#c4b5fd,#fdba74,#fbbf24\" \"php artisan serve --no-reload\" \"php artisan queue:listen --tries=1\" \"pnpm dev\" \"pnpm ziggy:watch\" --names='server,queue,vite,ziggy'"
+            "@php artisan dev"
         ],
         "dev:ssr": [
             "pnpm build:ssr",
