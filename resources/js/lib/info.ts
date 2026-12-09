@@ -52,6 +52,7 @@ export const LEAD_FIELD_LABELS: Record<string, string> = {
     email: 'Correo',
     phone: 'Teléfono',
     address: 'Dirección',
+    subject: 'Motivo',
     service: 'Servicio',
     servicearea: 'Zona',
     message: 'Mensaje',

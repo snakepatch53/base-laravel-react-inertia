@@ -16,10 +16,7 @@ const stack = ['Laravel 12', 'Inertia 2', 'React 19', 'Tailwind 4', 'TypeScript'
 
 export default function Home({ info, groups, posts }: HomeProps) {
     return (
-        <SiteLayout
-            title="Documentación"
-            description="Documentación de la base Laravel + React + Inertia del Instituto Superior Tecnológico Sucúa."
-        >
+        <SiteLayout title="Documentación" description="Documentación de la base Laravel + React + Inertia del Instituto Superior Tecnológico Sucúa.">
             <section className="bg-brand text-brand-foreground relative overflow-hidden">
                 <LeafMark className="pointer-events-none absolute top-10 -right-24 h-[38rem] w-[38rem] text-white/5" />
                 <div className="relative mx-auto grid max-w-7xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1.1fr_.9fr] lg:items-center lg:px-8 lg:py-20">
@@ -32,8 +29,8 @@ export default function Home({ info, groups, posts }: HomeProps) {
                             La base, explicada de punta a punta.
                         </h1>
                         <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/75">
-                            Laravel, Inertia, React y Tailwind con una arquitectura por ámbitos, un blog de ejemplo y guías para
-                            construir sobre la base sin empezar de cero.
+                            Laravel, Inertia, React y Tailwind con una arquitectura por ámbitos, un blog de ejemplo y guías para construir sobre la
+                            base sin empezar de cero.
                         </p>
                         <div className="mt-9 flex flex-wrap gap-3">
                             <Link
@@ -72,7 +69,7 @@ export default function Home({ info, groups, posts }: HomeProps) {
 }`}
                         />
                         <div className="mt-5 flex items-center justify-center gap-3">
-                            <img src={info.logo_dark} alt={info.name} className="h-12 w-12 object-contain" />
+                            <img src={info.logo} alt={info.name} className="size-12 object-contain brightness-0 invert" />
                             <p className="text-xs text-white/60">Una base para aprender construyendo.</p>
                         </div>
                     </div>

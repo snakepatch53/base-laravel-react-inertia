@@ -26,6 +26,7 @@ export type LeadContentT = {
     email?: string;
     phone?: string;
     address?: string;
+    subject?: string;
     service?: string;
     servicearea?: string;
     message?: string;

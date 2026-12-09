@@ -16,6 +16,8 @@ declare module 'ziggy-js' {
             "required": true
         }
     ],
+    "contact": [],
+    "contact.store": [],
     "guest.login": [],
     "guest.": [],
     "guest.password.request": [],

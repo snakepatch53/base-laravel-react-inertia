@@ -68,7 +68,7 @@ export default function Dashboard({
                 </div>
             ),
         },
-        { key: 'subject', header: 'Motivo', cell: (lead) => lead.content?.service || 'Consulta' },
+        { key: 'subject', header: 'Motivo', cell: (lead) => lead.content?.subject || lead.content?.service || 'Consulta' },
         { key: 'date', header: 'Fecha', cell: (lead) => <span className="panel-value text-xs">{formatDate(lead.created_at)}</span> },
     ];
 

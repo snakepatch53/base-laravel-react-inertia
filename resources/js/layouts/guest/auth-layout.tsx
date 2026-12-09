@@ -1,18 +1,10 @@
-import { LeafMark } from '@/components/guest/ist/leaf-mark';
 import { ThemeToggle } from '@/components/common/ui/theme-toggle';
+import { LeafMark } from '@/components/guest/ist/leaf-mark';
 import type { InstituteInfo, SharedData } from '@/types';
 import { Head, Link, usePage } from '@inertiajs/react';
 import { ArrowLeft } from 'lucide-react';
 
-export default function AuthLayout({
-    title,
-    description,
-    children,
-}: {
-    title: string;
-    description?: string;
-    children: React.ReactNode;
-}) {
+export default function AuthLayout({ title, description, children }: { title: string; description?: string; children: React.ReactNode }) {
     const { info } = usePage<SharedData & { info: InstituteInfo }>().props;
 
     return (
@@ -22,7 +14,7 @@ export default function AuthLayout({
                 <LeafMark className="pointer-events-none absolute -right-28 -bottom-24 h-[34rem] w-[34rem] text-white/5" />
                 <div className="relative z-10">
                     <Link href={route('home')} className="inline-flex items-center gap-3">
-                        <img src={info.favicon_dark} alt={info.name} className="h-10 w-10 shrink-0 object-contain" />
+                        <img src={info.favicon} alt={info.name} className="size-10 shrink-0 object-contain brightness-0 invert" />
                         <span className="text-sm leading-tight font-semibold text-white/80">
                             {info?.name || 'Instituto Superior Tecnológico Sucúa'}
                         </span>
@@ -57,9 +49,7 @@ export default function AuthLayout({
                 <div className="flex flex-1 items-center justify-center py-8">
                     <div className="panel-sheet w-full max-w-md p-6 sm:p-8">
                         <p className="panel-label">Panel de administración</p>
-                        <h2 className="text-brand mt-3 text-3xl leading-tight font-extrabold tracking-tight uppercase dark:text-white">
-                            {title}
-                        </h2>
+                        <h2 className="text-brand mt-3 text-3xl leading-tight font-extrabold tracking-tight uppercase dark:text-white">{title}</h2>
                         {description && <p className="text-foreground-muted mt-3 text-sm leading-relaxed dark:text-white/50">{description}</p>}
                         <div className="mt-7">{children}</div>
                     </div>

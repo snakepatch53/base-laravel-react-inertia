@@ -8,6 +8,7 @@ import { useState } from 'react';
 const navItems = [
     { label: 'Documentación', href: 'docs.index', path: '/docs' },
     { label: 'Blog', href: 'blog.index', path: '/blog' },
+    { label: 'Contacto', href: 'contact', path: '/contacto' },
 ] as const;
 
 export function SiteHeader({ info }: { info: InstituteInfo }) {
@@ -19,8 +20,7 @@ export function SiteHeader({ info }: { info: InstituteInfo }) {
         <header className="border-border-soft bg-background/90 dark:bg-background-dark/90 dark:border-border-dark sticky top-0 z-50 border-b backdrop-blur-md">
             <div className="mx-auto flex h-20 max-w-7xl items-center gap-6 px-4 sm:px-6 lg:px-8">
                 <Link href={route('home')} className="flex items-center gap-3" onClick={() => setOpen(false)}>
-                    <img src={info.logo} alt={info.name} className="h-11 w-11 object-contain dark:hidden" />
-                    <img src={info.logo_dark} alt={info.name} className="hidden h-11 w-11 object-contain dark:block" />
+                    <img src={info.logo} alt={info.name} className="h-11 w-11 object-contain dark:brightness-0 dark:invert" />
                     <span className="text-foreground dark:text-foreground-dark hidden text-sm leading-tight font-semibold sm:block">
                         Documentación
                         <br />

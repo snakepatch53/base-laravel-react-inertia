@@ -53,7 +53,7 @@ export default function Leads({ leads }: { leads: PaginationT<LeadT> }) {
         {
             key: 'service',
             header: 'Motivo',
-            cell: (lead) => lead.content?.service || lead.content?.servicearea || 'Consulta',
+            cell: (lead) => lead.content?.subject || lead.content?.service || lead.content?.servicearea || 'Consulta',
         },
         {
             key: 'date',

@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Guest\AuthenticatedSessionController;
 use App\Http\Controllers\Guest\BlogController;
+use App\Http\Controllers\Guest\ContactController;
 use App\Http\Controllers\Guest\DocsController;
 use App\Http\Controllers\Guest\NewPasswordController;
 use App\Http\Controllers\Guest\PasswordResetLinkController;
@@ -20,6 +21,9 @@ Route::get('/docs/{slug}', [DocsController::class, 'show'])->name('docs.show');
 
 Route::get('/blog', [BlogController::class, 'index'])->name('blog.index');
 Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('blog.show');
+
+Route::get('/contacto', [ContactController::class, 'create'])->name('contact');
+Route::post('/contacto', [ContactController::class, 'store'])->name('contact.store');
 
 // guest routes
 Route::middleware('guest')->name('guest.')->group(function () {

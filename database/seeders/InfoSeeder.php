@@ -24,15 +24,13 @@ class InfoSeeder extends Seeder
         $unlockable = InfoAccessEnum::UNLOCKEABLE->value;
 
         Info::insert([
-            ['label' => 'Logo (fondo claro)', 'field' => 'logo', 'value' => null, 'type' => $image, 'section' => $assets, 'access' => $unlocked],
-            ['label' => 'Logo (fondo oscuro)', 'field' => 'logo_dark', 'value' => null, 'type' => $image, 'section' => $assets, 'access' => $unlocked],
-            ['label' => 'Favicon (fondo claro)', 'field' => 'favicon', 'value' => null, 'type' => $image, 'section' => $assets, 'access' => $unlocked],
-            ['label' => 'Favicon (fondo oscuro)', 'field' => 'favicon_dark', 'value' => null, 'type' => $image, 'section' => $assets, 'access' => $unlocked],
+            ['label' => 'Logo', 'field' => 'logo', 'value' => null, 'type' => $image, 'section' => $assets, 'access' => $unlocked],
+            ['label' => 'Favicon', 'field' => 'favicon', 'value' => null, 'type' => $image, 'section' => $assets, 'access' => $unlocked],
             ['label' => 'Nombre', 'field' => 'name', 'value' => 'Instituto Superior Tecnológico Sucúa', 'type' => $text, 'section' => $info, 'access' => $unlocked],
             [
                 'label' => 'Destinatarios de leads',
                 'field' => 'email_receivers',
-                'value' => 'secretaria@istsucua.edu.ec',
+                'value' => 'test@test.com',
                 'type' => $tag,
                 'section' => $integrations,
                 'access' => $unlockable,
