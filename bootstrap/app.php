@@ -6,7 +6,7 @@ use App\Http\Middleware\SetLocale;
 use App\Models\Schedule;
 use App\Models\Service;
 use App\Models\Social;
-use App\Services\InfoFormatService;
+use App\Services\Common\InfoFormatService;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;

@@ -3,7 +3,7 @@ import { Head, useForm } from '@inertiajs/react';
 import { LoaderCircle } from 'lucide-react';
 import { FormEventHandler } from 'react';
 
-import TextLink from '@/components/auth/text-link';
+import TextLink from '@/components/session/text-link';
 import { Button } from '@/components/ui/button';
 import SimpleLayout from '@/layouts/common/simple-layout';
 

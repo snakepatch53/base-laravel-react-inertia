@@ -4,7 +4,7 @@ namespace App\Http\Middleware;
 
 use App\Helpers\PolicyMap;
 use App\Models\ChatMessage;
-use App\Services\InfoFormatService;
+use App\Services\Common\InfoFormatService;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Http\Request;
 use Inertia\Middleware;

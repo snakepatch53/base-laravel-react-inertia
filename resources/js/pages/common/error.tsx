@@ -1,5 +1,5 @@
-import Button from '@/components/web/button';
-import { DefaultLayout } from '@/layouts/web';
+import Button from '@/components/guest/button';
+import { DefaultLayout } from '@/layouts/guest';
 import { Link } from '@inertiajs/react';
 import { Home } from 'lucide-react';
 
