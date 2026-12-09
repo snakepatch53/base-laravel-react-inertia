@@ -49,7 +49,7 @@ const submit = (event: React.FormEvent) => {
 };
 ```
 
-Los errores de validación llegan en `errors` y se muestran con `InputError`.
+Los errores de validación llegan en `errors` y se pasan al campo con `error={errors.campo}`.
 
 ## Mensajes flash
 

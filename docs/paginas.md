@@ -74,7 +74,7 @@ El controlador va en `Controllers/Session` y la página en `pages/session`. Las 
 ```tsx
 import { Button } from '@/components/common/ui/button';
 import { FormActions, FormSection } from '@/components/common/ui/form-field';
-import { Input } from '@/components/common/ui/input';
+import { InputText } from '@/components/common/ui/input-text';
 import DashboardLayout from '@/layouts/session/dashboard-layout';
 
 export default function Ejemplo() {
@@ -89,7 +89,7 @@ export default function Ejemplo() {
         >
             <form>
                 <FormSection title="Datos" description="Campos del recurso.">
-                    <Input label="Nombre" />
+                    <InputText label="Nombre" />
                     <FormActions>
                         <Button label="Guardar" type="submit" />
                     </FormActions>

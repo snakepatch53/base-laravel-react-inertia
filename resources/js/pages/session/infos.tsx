@@ -1,9 +1,10 @@
 import { Button, IconButton } from '@/components/common/ui/button';
 import { FormSection } from '@/components/common/ui/form-field';
-import { Input, Textarea } from '@/components/common/ui/input';
+import { InputText } from '@/components/common/ui/input-text';
+import { InputTextarea } from '@/components/common/ui/input-textarea';
 import { InputNumber } from '@/components/common/ui/input-number';
-import { ImageUpload } from '@/components/session/form/image-upload';
-import { TagsInput } from '@/components/session/form/tags-input';
+import { InputImage } from '@/components/session/form/input-image';
+import { InputTags } from '@/components/session/form/input-tags';
 import DashboardLayout from '@/layouts/session/dashboard-layout';
 import { INFO_SECTIONS } from '@/lib/info';
 import type { InfoAccessT, InfosT } from '@/types';
@@ -123,7 +124,7 @@ function InfoField({
 
     if (info.type === 'image') {
         return (
-            <ImageUpload
+            <InputImage
                 label={info.label}
                 currentUrl={typeof info.formatted === 'string' ? info.formatted : undefined}
                 value={info.value instanceof File ? info.value : null}
@@ -137,7 +138,7 @@ function InfoField({
 
     if (info.type === 'tag') {
         return (
-            <TagsInput
+            <InputTags
                 label={info.label}
                 value={value}
                 error={error}
@@ -152,7 +153,7 @@ function InfoField({
 
     if (info.type === 'textarea') {
         return (
-            <Textarea
+            <InputTextarea
                 label={info.label}
                 value={value}
                 error={error}
@@ -169,7 +170,7 @@ function InfoField({
     }
 
     return (
-        <Input
+        <InputText
             label={info.label}
             type={info.type === 'password' ? 'password' : 'text'}
             value={value}
@@ -195,6 +196,7 @@ function getLockAction(access: InfoAccessT, unlocked: boolean, toggle: () => voi
 
     return (
         <IconButton
+            type="button"
             label={unlocked ? 'Bloquear campo' : 'Desbloquear campo'}
             icon={unlocked ? Lock : Unlock}
             variant="ghost"

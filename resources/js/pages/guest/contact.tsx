@@ -1,6 +1,7 @@
 import { Alert } from '@/components/common/ui/alert';
 import { Button } from '@/components/common/ui/button';
-import { Input, Textarea } from '@/components/common/ui/input';
+import { InputText } from '@/components/common/ui/input-text';
+import { InputTextarea } from '@/components/common/ui/input-textarea';
 import { LeafMark } from '@/components/guest/ist/leaf-mark';
 import SiteLayout from '@/layouts/guest/site-layout';
 import type { SharedData } from '@/types';
@@ -89,7 +90,7 @@ export default function Contact() {
 
                     <form onSubmit={submit} className="mt-6 flex flex-col gap-2" noValidate>
                         <div className="grid gap-x-4 sm:grid-cols-2">
-                            <Input
+                            <InputText
                                 label="Nombre"
                                 required
                                 autoComplete="name"
@@ -100,7 +101,7 @@ export default function Contact() {
                                 classInput="h-12 rounded-xl"
                                 onChange={(event) => setData('name', event.target.value)}
                             />
-                            <Input
+                            <InputText
                                 label="Correo"
                                 type="email"
                                 required
@@ -112,7 +113,7 @@ export default function Contact() {
                                 classInput="h-12 rounded-xl"
                                 onChange={(event) => setData('email', event.target.value)}
                             />
-                            <Input
+                            <InputText
                                 label="Teléfono"
                                 autoComplete="tel"
                                 value={data.phone}
@@ -122,7 +123,7 @@ export default function Contact() {
                                 classInput="h-12 rounded-xl"
                                 onChange={(event) => setData('phone', event.target.value)}
                             />
-                            <Input
+                            <InputText
                                 label="Motivo"
                                 value={data.subject}
                                 error={errors.subject}
@@ -132,7 +133,7 @@ export default function Contact() {
                                 onChange={(event) => setData('subject', event.target.value)}
                             />
                         </div>
-                        <Textarea
+                        <InputTextarea
                             label="Mensaje"
                             required
                             value={data.message}

@@ -1,5 +1,5 @@
 import { Button, IconButton } from '@/components/common/ui/button';
-import { Input } from '@/components/common/ui/input';
+import { InputText } from '@/components/common/ui/input-text';
 import { useImageViewer } from '@/hooks/common/use-image-viewer';
 import useCrud from '@/hooks/session/use-crud';
 import { cn } from '@/lib/utils';
@@ -50,7 +50,7 @@ export default function Cards() {
                             <div className="flex flex-col gap-2 p-3">
                                 {editing ? (
                                     <>
-                                        <Input
+                                        <InputText
                                             value={data.alt || ''}
                                             onChange={(event) => setField('alt', event.target.value)}
                                             error={errors.alt}

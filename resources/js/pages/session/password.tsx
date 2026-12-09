@@ -1,6 +1,6 @@
 import { Button } from '@/components/common/ui/button';
 import { FormActions, FormSection } from '@/components/common/ui/form-field';
-import { Input } from '@/components/common/ui/input';
+import { InputText } from '@/components/common/ui/input-text';
 import SettingsLayout from '@/layouts/session/settings-layout';
 import { useForm } from '@inertiajs/react';
 import { KeyRound, Save } from 'lucide-react';
@@ -29,7 +29,7 @@ export default function Password() {
         <SettingsLayout>
             <form onSubmit={submit} noValidate>
                 <FormSection title="Contraseña" description="Usá una contraseña larga y distinta a la de otros servicios." icon={KeyRound}>
-                    <Input
+                    <InputText
                         label="Contraseña actual"
                         type="password"
                         required
@@ -40,7 +40,7 @@ export default function Password() {
                         onChange={(event) => setData('current_password', event.target.value)}
                         className="lg:col-span-2"
                     />
-                    <Input
+                    <InputText
                         label="Nueva contraseña"
                         type="password"
                         required
@@ -50,7 +50,7 @@ export default function Password() {
                         disabled={processing}
                         onChange={(event) => setData('password', event.target.value)}
                     />
-                    <Input
+                    <InputText
                         label="Confirmar contraseña"
                         type="password"
                         required

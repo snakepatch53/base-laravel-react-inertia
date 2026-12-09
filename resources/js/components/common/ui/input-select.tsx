@@ -3,14 +3,14 @@ import { Check, ChevronDown, Search, type LucideIcon } from 'lucide-react';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { FormField } from './form-field';
 
-export type SelectOption = {
+export type InputSelectOption = {
     value: string | number;
     label: string;
     icon?: LucideIcon;
     disabled?: boolean;
 };
 
-export function Select({
+export function InputSelect({
     label,
     error,
     hint,
@@ -26,7 +26,7 @@ export function Select({
     label?: string;
     error?: string;
     hint?: string;
-    options: SelectOption[];
+    options: InputSelectOption[];
     value: string | number | null | undefined;
     onChange: (value: string | number) => void;
     placeholder?: string;

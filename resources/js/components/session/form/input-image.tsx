@@ -3,7 +3,7 @@ import { cn } from '@/lib/utils';
 import { ImagePlus } from 'lucide-react';
 import { useRef, useState } from 'react';
 
-export function ImageUpload({
+export function InputImage({
     label,
     currentUrl,
     value,

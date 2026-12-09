@@ -3,20 +3,23 @@ import { Avatar } from '@/components/common/ui/avatar';
 import { Badge, StatusBadge } from '@/components/common/ui/badge';
 import { Breadcrumbs } from '@/components/common/ui/breadcrumbs';
 import { Button } from '@/components/common/ui/button';
-import { Checkbox, Switch } from '@/components/common/ui/checkbox';
+import { InputCheckbox } from '@/components/common/ui/input-checkbox';
+import { InputSwitch } from '@/components/common/ui/input-switch';
 import { Dropdown, DropdownItem, DropdownSeparator } from '@/components/common/ui/dropdown';
 import { EmptyState } from '@/components/common/ui/empty-state';
 import { FormSection } from '@/components/common/ui/form-field';
-import { Input, SearchInput, Textarea } from '@/components/common/ui/input';
+import { InputText } from '@/components/common/ui/input-text';
+import { InputSearch } from '@/components/common/ui/input-search';
+import { InputTextarea } from '@/components/common/ui/input-textarea';
 import { Modal } from '@/components/common/ui/modal';
 import { Panel, SectionHeader } from '@/components/common/ui/panel';
 import { Pagination } from '@/components/common/ui/pagination';
-import { Select } from '@/components/common/ui/select';
+import { InputSelect } from '@/components/common/ui/input-select';
 import { Skeleton, Spinner } from '@/components/common/ui/spinner';
 import { DataTable, type DataTableColumn } from '@/components/common/ui/table';
 import { ThemeToggle } from '@/components/common/ui/theme-toggle';
 import { StatCard } from '@/components/session/dashboard/stat-card';
-import { TagsInput } from '@/components/session/form/tags-input';
+import { InputTags } from '@/components/session/form/input-tags';
 import DashboardLayout from '@/layouts/session/dashboard-layout';
 import { Blocks, Check, ChevronDown, FileText, Contact, Images, Plus, Save, Trash } from 'lucide-react';
 import { useState } from 'react';
@@ -86,9 +89,9 @@ export default function Components() {
             </Panel>
 
             <FormSection title="Formularios" description="Campos con etiqueta, ayuda y error." columns={2}>
-                <Input label="Nombre" placeholder="Ej. Blog del IST" />
-                <Input label="Correo" type="email" placeholder="hola@istsucua.edu.ec" />
-                <Select
+                <InputText label="Nombre" placeholder="Ej. Blog del IST" />
+                <InputText label="Correo" type="email" placeholder="hola@istsucua.edu.ec" />
+                <InputSelect
                     label="Tipo"
                     value={type}
                     onChange={setType}
@@ -97,12 +100,12 @@ export default function Components() {
                         { value: 'super', label: 'Superadministrador' },
                     ]}
                 />
-                <SearchInput placeholder="Buscar..." onSearch={() => {}} />
-                <Textarea label="Descripción" placeholder="Un resumen breve..." className="lg:col-span-2" />
-                <TagsInput value={tags} onChange={setTags} />
+                <InputSearch placeholder="Buscar..." onSearch={() => {}} />
+                <InputTextarea label="Descripción" placeholder="Un resumen breve..." className="lg:col-span-2" />
+                <InputTags value={tags} onChange={setTags} />
                 <div className="flex flex-col gap-4 lg:col-span-2 sm:flex-row sm:items-center sm:gap-10">
-                    <Checkbox label="Publicar al guardar" checked={checked} onChange={setChecked} />
-                    <Switch label="Destacar en la portada" checked={switched} onChange={setSwitched} />
+                    <InputCheckbox label="Publicar al guardar" checked={checked} onChange={setChecked} />
+                    <InputSwitch label="Destacar en la portada" checked={switched} onChange={setSwitched} />
                 </div>
             </FormSection>
 

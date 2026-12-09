@@ -1,7 +1,7 @@
 import { Alert } from '@/components/common/ui/alert';
 import { Button } from '@/components/common/ui/button';
-import { Checkbox } from '@/components/common/ui/checkbox';
-import { Input } from '@/components/common/ui/input';
+import { InputCheckbox } from '@/components/common/ui/input-checkbox';
+import { InputText } from '@/components/common/ui/input-text';
 import AuthLayout from '@/layouts/guest/auth-layout';
 import { Link, useForm } from '@inertiajs/react';
 import { LogIn } from 'lucide-react';
@@ -35,7 +35,7 @@ export default function Login({ status, canResetPassword }: { status?: string; c
             )}
 
             <form onSubmit={submit} className="flex flex-col gap-2" noValidate>
-                <Input
+                <InputText
                     label="Correo"
                     type="email"
                     required
@@ -47,7 +47,7 @@ export default function Login({ status, canResetPassword }: { status?: string; c
                     placeholder="admin@admin.com"
                     onChange={(event) => setData('email', event.target.value)}
                 />
-                <Input
+                <InputText
                     label="Contraseña"
                     type="password"
                     required
@@ -60,7 +60,7 @@ export default function Login({ status, canResetPassword }: { status?: string; c
                 />
 
                 <div className="flex flex-wrap items-center justify-between gap-3 py-1">
-                    <Checkbox label="Recordarme" checked={data.remember} onChange={(checked) => setData('remember', checked)} />
+                    <InputCheckbox label="Recordarme" checked={data.remember} onChange={(checked) => setData('remember', checked)} />
                     {canResetPassword && (
                         <Link
                             href={route('guest.password.request')}

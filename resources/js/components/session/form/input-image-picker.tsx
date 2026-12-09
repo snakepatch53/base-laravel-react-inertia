@@ -5,7 +5,7 @@ import type { ImageT } from '@/types';
 import { usePage } from '@inertiajs/react';
 import { ImagePlus } from 'lucide-react';
 
-export function ImagePicker({
+export function InputImagePicker({
     label = 'Imagen de portada',
     value,
     onChange,

@@ -1,6 +1,6 @@
 import { Button } from '@/components/common/ui/button';
 import { FormActions, FormSection } from '@/components/common/ui/form-field';
-import { Input } from '@/components/common/ui/input';
+import { InputText } from '@/components/common/ui/input-text';
 import SettingsLayout from '@/layouts/session/settings-layout';
 import type { SharedData } from '@/types';
 import { useForm, usePage } from '@inertiajs/react';
@@ -25,7 +25,7 @@ export default function Profile({ mustVerifyEmail }: { mustVerifyEmail: boolean;
         <SettingsLayout>
             <form onSubmit={submit} noValidate>
                 <FormSection title="Perfil" description="Nombre y correo con los que accedés al panel." icon={UserRound}>
-                    <Input
+                    <InputText
                         label="Nombre"
                         required
                         value={data.name}
@@ -34,7 +34,7 @@ export default function Profile({ mustVerifyEmail }: { mustVerifyEmail: boolean;
                         disabled={processing}
                         onChange={(event) => setData('name', event.target.value)}
                     />
-                    <Input
+                    <InputText
                         label="Correo"
                         type="email"
                         required

@@ -2,9 +2,10 @@ import { Avatar } from '@/components/common/ui/avatar';
 import { Badge } from '@/components/common/ui/badge';
 import { Button } from '@/components/common/ui/button';
 import { FormActions, FormSection } from '@/components/common/ui/form-field';
-import { Input, SearchInput } from '@/components/common/ui/input';
+import { InputText } from '@/components/common/ui/input-text';
+import { InputSearch } from '@/components/common/ui/input-search';
 import { Pagination } from '@/components/common/ui/pagination';
-import { Select } from '@/components/common/ui/select';
+import { InputSelect } from '@/components/common/ui/input-select';
 import { DataTable, type DataTableColumn } from '@/components/common/ui/table';
 import useCrud from '@/hooks/session/use-crud';
 import useListFilters from '@/hooks/session/use-list-filters';
@@ -69,7 +70,7 @@ export default function UsersPage({
             context={
                 !modeForm ? (
                     <>
-                        <SearchInput
+                        <InputSearch
                             defaultValue={filters.search || ''}
                             placeholder="Buscar por nombre o correo..."
                             onSearch={(value) => setFilter('search', value)}
@@ -125,7 +126,7 @@ export default function UsersPage({
             {modeForm && (
                 <form id="user-form" onSubmit={handleSubmit} noValidate>
                     <FormSection title="Cuenta" description="El correo se usa para iniciar sesión." icon={Users}>
-                        <Input
+                        <InputText
                             label="Nombre"
                             required
                             value={data.name ?? ''}
@@ -133,7 +134,7 @@ export default function UsersPage({
                             disabled={processing}
                             onChange={(event) => setField('name', event.target.value)}
                         />
-                        <Input
+                        <InputText
                             label="Correo"
                             type="email"
                             required
@@ -142,7 +143,7 @@ export default function UsersPage({
                             disabled={processing}
                             onChange={(event) => setField('email', event.target.value)}
                         />
-                        <Select
+                        <InputSelect
                             label="Tipo"
                             required
                             options={types}
@@ -150,7 +151,7 @@ export default function UsersPage({
                             error={errors.type}
                             onChange={(value) => setField('type', String(value))}
                         />
-                        <Input
+                        <InputText
                             label={editing ? 'Nueva contraseña' : 'Contraseña'}
                             type="password"
                             required={!editing}
@@ -161,7 +162,7 @@ export default function UsersPage({
                             hint={editing ? 'Dejala vacía para conservar la contraseña actual.' : undefined}
                             onChange={(event) => setField('password', event.target.value)}
                         />
-                        <Input
+                        <InputText
                             label="Confirmar contraseña"
                             type="password"
                             required={!editing}

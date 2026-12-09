@@ -1,0 +1,113 @@
+- generic [ref=f6e3]:
+  - complementary [ref=f6e4]:
+    - link "Instituto Superior Tecnológico Sucúa" [ref=f6e5] [cursor=pointer]:
+      - /url: http://127.0.0.1:8000/auth
+      - generic [ref=f6e6]:
+        - generic [ref=f6e7]: IST Sucúa
+        - generic [ref=f6e8]: Mesa de control
+    - generic [ref=f6e9]:
+      - generic [ref=f6e10]:
+        - generic [ref=f6e11]: Contenido
+        - generic [ref=f6e12]:
+          - link "Panel" [ref=f6e13] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/auth
+          - link "Blog" [ref=f6e20] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/auth/posts
+          - link "Imágenes" [ref=f6e25] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/auth/images
+          - link "Información" [ref=f6e32] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/auth/infos
+          - link "Leads" [ref=f6e36] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/auth/leads
+          - link "Usuarios" [ref=f6e42] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/auth/users
+      - generic [ref=f6e49]:
+        - generic [ref=f6e50]: Sistema
+        - generic [ref=f6e51]:
+          - link "Componentes" [ref=f6e52] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/auth/components
+          - link "Mi perfil" [ref=f6e57] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/settings/profile
+    - generic [ref=f6e62]:
+      - group "Tema de la interfaz" [ref=f6e63]:
+        - button "Tema Claro" [pressed] [ref=f6e64] [cursor=pointer]:
+          - generic [ref=f6e71]: Claro
+        - button "Tema Oscuro" [ref=f6e72] [cursor=pointer]:
+          - generic [ref=f6e75]: Oscuro
+        - button "Tema Sistema" [ref=f6e76] [cursor=pointer]:
+          - generic [ref=f6e79]: Auto
+      - generic [ref=f6e80]:
+        - generic [ref=f6e81]: A
+        - generic [ref=f6e82]:
+          - paragraph [ref=f6e83]: admin
+          - paragraph [ref=f6e84]: admin@admin.com
+        - button "Cerrar sesión" [ref=f6e85] [cursor=pointer]
+  - banner [ref=f6e89]:
+    - button "Alternar menú lateral" [ref=f6e90] [cursor=pointer]
+    - navigation "Migas de pan" [ref=f6e94]:
+      - link "Panel" [ref=f6e96] [cursor=pointer]:
+        - /url: http://127.0.0.1:8000/auth
+      - generic [ref=f6e99]: Información
+    - generic [ref=f6e101]:
+      - link "Ver sitio" [ref=f6e102] [cursor=pointer]:
+        - /url: http://127.0.0.1:8000/
+      - group "Tema de la interfaz" [ref=f6e107]:
+        - button "Tema Claro" [pressed] [ref=f6e108] [cursor=pointer]
+        - button "Tema Oscuro" [ref=f6e115] [cursor=pointer]
+        - button "Tema Sistema" [ref=f6e118] [cursor=pointer]
+      - button "A admin admin@admin.com" [ref=f6e123] [cursor=pointer]:
+        - generic [ref=f6e124]: A
+        - generic [ref=f6e125]:
+          - generic [ref=f6e126]: admin
+          - generic [ref=f6e127]: admin@admin.com
+  - main [ref=f6e130]:
+    - generic [ref=f6e131]:
+      - generic [ref=f6e132]:
+        - heading "Información" [level=1] [ref=f6e133]
+        - paragraph [ref=f6e138]: Datos del sitio que se comparten con el frontend público.
+      - generic [ref=f6e139]:
+        - link "Ver sitio" [ref=f6e140] [cursor=pointer]:
+          - /url: http://127.0.0.1:8000
+        - button "Guardar cambios" [ref=f6e144] [cursor=pointer]
+    - generic [ref=f6e149]:
+      - generic [ref=f6e150]:
+        - generic [ref=f6e151]:
+          - heading "Recursos de marca" [level=2] [ref=f6e152]
+          - paragraph [ref=f6e158]: Logo, favicon y archivos de identidad visual.
+        - generic [ref=f6e159]:
+          - generic [ref=f6e160]:
+            - generic [ref=f6e161]: Logo
+            - generic [ref=f6e163] [cursor=pointer]:
+              - img "Logo" [ref=f6e164]
+              - generic [ref=f6e165]: Cambiar imagen
+            - paragraph [ref=f6e166]
+          - generic [ref=f6e167]:
+            - generic [ref=f6e168]: Favicon
+            - generic [ref=f6e170] [cursor=pointer]:
+              - img "Favicon" [ref=f6e171]
+              - generic [ref=f6e172]: Cambiar imagen
+            - paragraph [ref=f6e173]
+      - generic [ref=f6e174]:
+        - generic [ref=f6e175]:
+          - heading "Información institucional" [level=2] [ref=f6e176]
+          - paragraph [ref=f6e179]: Datos base de la institución y contenido descriptivo.
+        - generic [ref=f6e181]:
+          - generic [ref=f6e182]: Nombre
+          - textbox "Nombre" [ref=f6e185]: Instituto Superior Tecnológico Sucúa
+          - paragraph [ref=f6e186]
+      - generic [ref=f6e187]:
+        - generic [ref=f6e188]:
+          - heading "Integraciones" [level=2] [ref=f6e189]
+          - paragraph [ref=f6e193]: Destinatarios y configuración de servicios externos.
+        - generic [ref=f6e195]:
+          - generic [ref=f6e196]:
+            - generic [ref=f6e197]: Destinatarios de leads
+            - button "Desbloquear campo" [ref=f6e198] [cursor=pointer]
+          - generic [ref=f6e202]:
+            - textbox "Escribí un correo y presioná Enter" [disabled] [ref=f6e203]
+            - button "Agregar" [disabled] [ref=f6e204] [cursor=pointer]
+          - generic [ref=f6e206]:
+            - button "snakepatch53@gmail.com" [disabled]
+          - paragraph [ref=f6e207]: Se usan para avisar cuando entra un lead.
+          - paragraph [ref=f6e208]
+  - region "Notifications Alt+T"

@@ -1,5 +1,5 @@
 import { Button } from '@/components/common/ui/button';
-import { FileArea } from '@/components/session/form/file-area';
+import { InputFileArea } from '@/components/session/form/input-file-area';
 import useGallery from '@/hooks/session/use-gallery';
 import { Upload as UploadIcon } from 'lucide-react';
 
@@ -12,7 +12,7 @@ export default function Upload({ className = '', label }: { className?: string; 
                 <p className="text-foreground-muted text-xs leading-relaxed dark:text-white/45">
                     {label || 'Subí varias imágenes a la vez. El nombre que escribas se usa como texto alternativo.'}
                 </p>
-                <FileArea value={images} onChange={setImages} error={error} />
+                <InputFileArea value={images} onChange={setImages} error={error} />
                 <Button type="submit" icon={UploadIcon} label="Subir imágenes" className="w-full justify-center" />
             </div>
         </form>

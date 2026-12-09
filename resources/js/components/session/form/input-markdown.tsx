@@ -7,7 +7,7 @@ import '@blocknote/mantine/style.css';
 import { useCreateBlockNote } from '@blocknote/react';
 import { useEffect } from 'react';
 
-export function MarkdownEditor({
+export function InputMarkdown({
     label = 'Contenido',
     error,
     value,

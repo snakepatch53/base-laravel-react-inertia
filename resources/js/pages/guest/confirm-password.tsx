@@ -1,5 +1,5 @@
 import { Button } from '@/components/common/ui/button';
-import { Input } from '@/components/common/ui/input';
+import { InputText } from '@/components/common/ui/input-text';
 import AuthLayout from '@/layouts/guest/auth-layout';
 import { useForm } from '@inertiajs/react';
 import { LockKeyhole } from 'lucide-react';
@@ -17,7 +17,7 @@ export default function ConfirmPassword() {
     return (
         <AuthLayout title="Confirmá tu contraseña" description="Es un área segura. Confirmá tu contraseña para continuar.">
             <form onSubmit={submit} className="flex flex-col gap-2" noValidate>
-                <Input
+                <InputText
                     label="Contraseña"
                     type="password"
                     required

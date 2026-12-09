@@ -10,7 +10,7 @@ function parseTags(value: string): string[] {
         .filter(Boolean);
 }
 
-export function TagsInput({
+export function InputTags({
     label = 'Etiquetas',
     value = '',
     onChange,

@@ -4,18 +4,7 @@ import useSidebar from '@/hooks/session/use-sidebar';
 import { cn } from '@/lib/utils';
 import type { InstituteInfo, SharedData } from '@/types';
 import { Link, usePage } from '@inertiajs/react';
-import {
-    Blocks,
-    FileText,
-    Images,
-    Info,
-    LayoutDashboard,
-    LogOut,
-    Contact,
-    Settings,
-    Users,
-    type LucideIcon,
-} from 'lucide-react';
+import { Blocks, Contact, FileText, Images, Info, LayoutDashboard, LogOut, Settings, Users, type LucideIcon } from 'lucide-react';
 
 type Item = {
     label: string;
@@ -56,11 +45,7 @@ export function DashboardSidebar() {
                 title={!sidebarOpen ? info?.name : undefined}
                 aria-label={info?.name || 'IST Sucúa'}
             >
-                <img
-                    src={info.favicon_dark}
-                    alt=""
-                    className={cn('h-10 w-auto shrink-0 object-contain', !sidebarOpen && 'h-8')}
-                />
+                <img src={info.favicon} alt="" className={cn('h-10 w-auto shrink-0 object-contain brightness-0 invert', !sidebarOpen && 'h-8')} />
                 {sidebarOpen && (
                     <span className="min-w-0">
                         <span className="block truncate text-xs leading-tight font-extrabold tracking-tight text-white uppercase">{brandName}</span>
@@ -69,7 +54,12 @@ export function DashboardSidebar() {
                 )}
             </Link>
 
-            <div className={cn('scroll-style mt-4 flex min-h-0 flex-1 flex-col gap-5 overflow-x-hidden overflow-y-auto', !sidebarOpen && 'items-center')}>
+            <div
+                className={cn(
+                    'scroll-style mt-4 flex min-h-0 flex-1 flex-col gap-5 overflow-x-hidden overflow-y-auto',
+                    !sidebarOpen && 'items-center',
+                )}
+            >
                 <SidebarGroup label="Contenido" collapsed={!sidebarOpen}>
                     {mainItems.map((item) => (
                         <SidebarItem key={item.href} item={item} collapsed={!sidebarOpen} />
@@ -114,9 +104,7 @@ export function DashboardSidebar() {
 function SidebarGroup({ label, collapsed, children }: { label: string; collapsed: boolean; children: React.ReactNode }) {
     return (
         <div className="flex w-full flex-col gap-1">
-            {!collapsed && (
-                <span className="px-2 text-[0.625rem] font-bold tracking-[0.16em] text-white/60 uppercase">{label}</span>
-            )}
+            {!collapsed && <span className="px-2 text-[0.625rem] font-bold tracking-[0.16em] text-white/60 uppercase">{label}</span>}
             <div className="flex flex-col gap-0.5">{children}</div>
         </div>
     );
@@ -136,7 +124,7 @@ function SidebarItem({ item, collapsed }: { item: Item; collapsed: boolean }) {
                 'group relative flex items-center gap-2 rounded-sm px-3 py-2 text-sm font-medium transition-colors',
                 collapsed && 'justify-center px-0',
                 active
-                    ? 'bg-white/10 text-white before:absolute before:inset-y-1 before:left-0 before:w-0.5 before:bg-brand-accent'
+                    ? 'before:bg-brand-accent bg-white/10 text-white before:absolute before:inset-y-1 before:left-0 before:w-0.5'
                     : 'text-white/70 hover:bg-white/8 hover:text-white',
             )}
         >

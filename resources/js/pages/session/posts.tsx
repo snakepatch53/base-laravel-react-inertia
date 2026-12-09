@@ -1,11 +1,11 @@
 import { Button } from '@/components/common/ui/button';
 import { FormActions, FormSection } from '@/components/common/ui/form-field';
-import { Input } from '@/components/common/ui/input';
+import { InputText } from '@/components/common/ui/input-text';
 import { Pagination } from '@/components/common/ui/pagination';
 import { DataTable, type DataTableColumn } from '@/components/common/ui/table';
-import { ImagePicker } from '@/components/session/form/image-picker';
-import { MarkdownEditor } from '@/components/session/form/markdown-editor';
-import { TagsInput } from '@/components/session/form/tags-input';
+import { InputImagePicker } from '@/components/session/form/input-image-picker';
+import { InputMarkdown } from '@/components/session/form/input-markdown';
+import { InputTags } from '@/components/session/form/input-tags';
 import useCrud from '@/hooks/session/use-crud';
 import DashboardLayout from '@/layouts/session/dashboard-layout';
 import { formatDate } from '@/lib/format';
@@ -103,7 +103,7 @@ export default function Posts({ posts }: { posts: PaginationT<PostT>; images: Im
             {modeForm && (
                 <form id="post-form" onSubmit={handleSubmit} noValidate>
                     <FormSection title="Publicación" description="El slug se genera desde el título y se puede ajustar." icon={FileText}>
-                        <Input
+                        <InputText
                             label="Título"
                             required
                             value={data.title ?? ''}
@@ -115,7 +115,7 @@ export default function Posts({ posts }: { posts: PaginationT<PostT>; images: Im
                                 if (!editing) setField('slug', slugify(value));
                             }}
                         />
-                        <Input
+                        <InputText
                             label="Slug"
                             required
                             value={data.slug ?? ''}
@@ -123,7 +123,7 @@ export default function Posts({ posts }: { posts: PaginationT<PostT>; images: Im
                             disabled={processing}
                             onChange={(event) => setField('slug', event.target.value)}
                         />
-                        <Input
+                        <InputText
                             label="Autor"
                             required
                             value={data.author ?? ''}
@@ -131,13 +131,13 @@ export default function Posts({ posts }: { posts: PaginationT<PostT>; images: Im
                             disabled={processing}
                             onChange={(event) => setField('author', event.target.value)}
                         />
-                        <ImagePicker
+                        <InputImagePicker
                             value={data.image_id}
                             error={errors.image_id}
                             required
                             onChange={(value) => setField('image_id', value ?? 0)}
                         />
-                        <Input
+                        <InputText
                             label="Descripción"
                             value={data.description ?? ''}
                             error={errors.description}
@@ -146,8 +146,8 @@ export default function Posts({ posts }: { posts: PaginationT<PostT>; images: Im
                             placeholder="Resumen que aparece en el listado del blog"
                             className="lg:col-span-2"
                         />
-                        <TagsInput value={data.tags ?? ''} error={errors.tags} disabled={processing} onChange={(value) => setField('tags', value)} />
-                        <MarkdownEditor
+                        <InputTags value={data.tags ?? ''} error={errors.tags} disabled={processing} onChange={(value) => setField('tags', value)} />
+                        <InputMarkdown
                             value={data.content ?? ''}
                             error={errors.content}
                             disabled={processing}

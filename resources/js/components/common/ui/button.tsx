@@ -102,5 +102,5 @@ export function IconButton({
     variant = 'ghost',
     ...props
 }: Omit<ButtonProps, 'label' | 'icon' | 'size'> & { label: string; icon: LucideIcon }) {
-    return <Button aria-label={label} tooltip={label} icon={icon} variant={variant} size="icon" className={className} {...props} />;
+    return <Button type="button" aria-label={label} tooltip={label} icon={icon} variant={variant} size="icon" className={className} {...props} />;
 }

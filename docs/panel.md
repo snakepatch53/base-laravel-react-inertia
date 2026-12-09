@@ -45,8 +45,9 @@ Los primitivos viven en `resources/js/components/common/ui` y se pueden usar en 
 | Componente | Uso |
 | --- | --- |
 | `Button`, `IconButton` | Acciones con variantes, tamaños, iconos y estado de carga. |
-| `Input`, `Textarea`, `SearchInput` | Campos de texto con etiqueta, ayuda y error. |
-| `Select`, `Checkbox`, `Switch` | Selección y opciones booleanas. |
+| `InputText`, `InputTextarea`, `InputSearch` | Campos de texto con etiqueta, ayuda y error. |
+| `InputSelect`, `InputCheckbox`, `InputSwitch` | Selección y opciones booleanas. |
+| `InputNumber`, `InputTags`, `InputImage`, `InputImagePicker`, `InputFileArea`, `InputMarkdown` | Controles especializados del panel. |
 | `FormField`, `FormSection`, `FormActions` | Estructura de formularios. |
 | `Panel`, `SectionHeader`, `PageHeader` | Hojas y encabezados. |
 | `DataTable`, `Pagination`, `TruncatedCell` | Tablas responsive y paginación. |
@@ -74,7 +75,7 @@ const { data, errors, processing, modeForm, editing, setField, setModeForm, setD
 - `setModeForm(row)` abre el formulario con una fila.
 - `setDeleteMode(row)` pide confirmación y elimina.
 - `handleSubmit(event)` crea o actualiza según `data.id`.
-- `register('title', 'Título')` devuelve las props listas para un `Input`.
+- `register('title', 'Título')` devuelve las props listas para un `InputText`.
 
 El controlador valida con un `FormRequest` y responde con `back()->with('success', ...)`. El hook muestra el mensaje con `react-toastify`.
 
@@ -83,7 +84,7 @@ El controlador valida con un `FormRequest` y responde con `back()->with('success
 ```tsx
 import { Button } from '@/components/common/ui/button';
 import { FormActions, FormSection } from '@/components/common/ui/form-field';
-import { Input } from '@/components/common/ui/input';
+import { InputText } from '@/components/common/ui/input-text';
 import DashboardLayout from '@/layouts/session/dashboard-layout';
 
 export default function Example() {
@@ -99,7 +100,7 @@ export default function Example() {
         >
             <form id="example-form">
                 <FormSection title="Datos" description="Campos del recurso.">
-                    <Input label="Nombre" />
+                    <InputText label="Nombre" />
                     <FormActions>
                         <Button label="Guardar" type="submit" />
                     </FormActions>

@@ -4,7 +4,7 @@ import type { FileAreaValueT } from '@/types';
 import { ImagePlus, Trash2 } from 'lucide-react';
 import { useRef, useState } from 'react';
 
-export function FileArea({
+export function InputFileArea({
     label = 'Imágenes',
     value,
     onChange,

@@ -1,5 +1,5 @@
 import { Button } from '@/components/common/ui/button';
-import { Input } from '@/components/common/ui/input';
+import { InputText } from '@/components/common/ui/input-text';
 import AuthLayout from '@/layouts/guest/auth-layout';
 import { useForm } from '@inertiajs/react';
 import { KeyRound } from 'lucide-react';
@@ -22,7 +22,7 @@ export default function ResetPassword({ token, email }: { token: string; email: 
     return (
         <AuthLayout title="Nueva contraseña" description="Elegí una contraseña nueva para tu cuenta.">
             <form onSubmit={submit} className="flex flex-col gap-2" noValidate>
-                <Input
+                <InputText
                     label="Correo"
                     type="email"
                     value={data.email}
@@ -30,7 +30,7 @@ export default function ResetPassword({ token, email }: { token: string; email: 
                     readOnly
                     onChange={(event) => setData('email', event.target.value)}
                 />
-                <Input
+                <InputText
                     label="Contraseña"
                     type="password"
                     required
@@ -41,7 +41,7 @@ export default function ResetPassword({ token, email }: { token: string; email: 
                     disabled={processing}
                     onChange={(event) => setData('password', event.target.value)}
                 />
-                <Input
+                <InputText
                     label="Confirmar contraseña"
                     type="password"
                     required

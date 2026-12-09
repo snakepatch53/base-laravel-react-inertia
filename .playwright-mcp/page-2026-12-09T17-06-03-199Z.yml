@@ -1,0 +1,50 @@
+- generic [ref=f5e3]:
+  - complementary [ref=f5e4]:
+    - generic [ref=f5e5]:
+      - link "Instituto Superior Tecnológico Sucúa Instituto Superior Tecnológico Sucúa" [ref=f5e6] [cursor=pointer]:
+        - /url: http://127.0.0.1:8000/
+        - img "Instituto Superior Tecnológico Sucúa" [ref=f5e7]
+        - generic [ref=f5e8]: Instituto Superior Tecnológico Sucúa
+      - paragraph [ref=f5e9]: Acceso / Mesa de control
+      - heading "La base, también se administra." [level=1] [ref=f5e10]
+      - paragraph [ref=f5e11]: Entrá al panel para gestionar el blog, la galería, los leads y la información del sitio.
+    - generic [ref=f5e12]:
+      - generic [ref=f5e13]: Documentación IST Sucúa
+      - generic [ref=f5e14]: Laravel · Inertia · React
+  - main [ref=f5e15]:
+    - generic [ref=f5e16]:
+      - link "Volver al sitio" [ref=f5e17] [cursor=pointer]:
+        - /url: http://127.0.0.1:8000/
+      - group "Tema de la interfaz" [ref=f5e20]:
+        - button "Tema Claro" [pressed] [ref=f5e21] [cursor=pointer]
+        - button "Tema Oscuro" [ref=f5e28] [cursor=pointer]
+        - button "Tema Sistema" [ref=f5e31] [cursor=pointer]
+    - generic [ref=f5e35]:
+      - paragraph [ref=f5e36]: Panel de administración
+      - heading "Iniciar sesión" [level=2] [ref=f5e37]
+      - paragraph [ref=f5e38]: Ingresá con tu cuenta para administrar el contenido del sitio.
+      - generic [ref=f5e40]:
+        - generic [ref=f5e41]:
+          - generic [ref=f5e43]:
+            - generic [ref=f5e44]: "*"
+            - text: Correo
+          - textbox "* Correo" [active] [ref=f5e46]:
+            - /placeholder: admin@admin.com
+          - paragraph [ref=f5e47]
+        - generic [ref=f5e48]:
+          - generic [ref=f5e50]:
+            - generic [ref=f5e51]: "*"
+            - text: Contraseña
+          - generic [ref=f5e52]:
+            - textbox "* Contraseña" [ref=f5e53]:
+              - /placeholder: ••••••••
+            - button "Mostrar contraseña" [ref=f5e54] [cursor=pointer]
+          - paragraph [ref=f5e58]
+        - generic [ref=f5e59]:
+          - generic [ref=f5e61] [cursor=pointer]:
+            - checkbox "Recordarme" [ref=f5e62]
+            - generic [ref=f5e66]: Recordarme
+          - link "¿Olvidaste tu contraseña?" [ref=f5e68] [cursor=pointer]:
+            - /url: http://127.0.0.1:8000/forgot-password
+        - button "Entrar al panel" [ref=f5e69] [cursor=pointer]
+    - paragraph [ref=f5e73]: Acceso restringido al equipo autorizado del IST Sucúa.
