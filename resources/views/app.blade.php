@@ -26,11 +26,11 @@
     {{-- Inline style to set the HTML background color based on our theme in app.css --}}
     <style>
         html {
-            background-color: oklch(1 0 0);
+            background-color: var(--color-background, #ffffff);
         }
 
         html.dark {
-            background-color: oklch(0.145 0 0);
+            background-color: var(--color-background-dark, #0a0e14);
         }
     </style>
 
@@ -38,13 +38,9 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@100;200;300;400;500;600;700;800;900&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
         rel="stylesheet">
     {{-- fonts web | end --}}
-
-    <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.bunny.net/css?family=instrument-sans:400,500,600" rel="stylesheet" />
 
     <link rel="shortcut icon" href="{{ $info['favicon'] ?? '' }}" type="image/x-icon">
 
@@ -58,7 +54,7 @@
     <!-- Custom Scripts - END -->
 </head>
 
-<body class="font-sans antialiased">
+<body class="font-primary antialiased">
     @inertia
 
     <!-- Custom Body Scripts - INI -->

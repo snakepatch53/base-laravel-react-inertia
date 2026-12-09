@@ -2,7 +2,7 @@ name: Build and Deploy
 on:
   push:
     branches:
-      - main
+      - main-pending # cuando ya se vaya a usar se coloca el nombre de la rama principal, por ejemplo main o master
 env:
   APP_DOMAIN: 'toproofingsolutions.com'
   SERVER_DIR: '/domains/toproofingsolutions.com/public_html'
